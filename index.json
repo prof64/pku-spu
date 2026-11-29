@@ -1258,6 +1258,30 @@
    "number": 157
   },
   {
+   "id": "black2-white2/0158-totodile",
+   "name": "Totodile",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0158-totodile.spu",
+   "thumb": "thumbs/black2-white2/0158-totodile.png",
+   "number": 158
+  },
+  {
+   "id": "black2-white2/0159-croconaw",
+   "name": "Croconaw",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0159-croconaw.spu",
+   "thumb": "thumbs/black2-white2/0159-croconaw.png",
+   "number": 159
+  },
+  {
+   "id": "black2-white2/0160-feraligatr",
+   "name": "Feraligatr",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0160-feraligatr.spu",
+   "thumb": "thumbs/black2-white2/0160-feraligatr.png",
+   "number": 160
+  },
+  {
    "id": "black2-white2/0161-sentret",
    "name": "Sentret",
    "game": "Pokémon Black 2 & White 2",
@@ -1272,6 +1296,54 @@
    "file": "black2-white2/0162-furret.spu",
    "thumb": "thumbs/black2-white2/0162-furret.png",
    "number": 162
+  },
+  {
+   "id": "black2-white2/0163-hoothoot",
+   "name": "Hoothoot",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0163-hoothoot.spu",
+   "thumb": "thumbs/black2-white2/0163-hoothoot.png",
+   "number": 163
+  },
+  {
+   "id": "black2-white2/0164-noctowl",
+   "name": "Noctowl",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0164-noctowl.spu",
+   "thumb": "thumbs/black2-white2/0164-noctowl.png",
+   "number": 164
+  },
+  {
+   "id": "black2-white2/0165-ledyba",
+   "name": "Ledyba",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0165-ledyba.spu",
+   "thumb": "thumbs/black2-white2/0165-ledyba.png",
+   "number": 165
+  },
+  {
+   "id": "black2-white2/0166-ledian",
+   "name": "Ledian",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0166-ledian.spu",
+   "thumb": "thumbs/black2-white2/0166-ledian.png",
+   "number": 166
+  },
+  {
+   "id": "black2-white2/0167-spinarak",
+   "name": "Spinarak",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0167-spinarak.spu",
+   "thumb": "thumbs/black2-white2/0167-spinarak.png",
+   "number": 167
+  },
+  {
+   "id": "black2-white2/0168-ariados",
+   "name": "Ariados",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0168-ariados.spu",
+   "thumb": "thumbs/black2-white2/0168-ariados.png",
+   "number": 168
   },
   {
    "id": "black2-white2/0169-crobat",
@@ -1338,12 +1410,68 @@
    "number": 176
   },
   {
+   "id": "black2-white2/0177-natu",
+   "name": "Natu",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0177-natu.spu",
+   "thumb": "thumbs/black2-white2/0177-natu.png",
+   "number": 177
+  },
+  {
+   "id": "black2-white2/0178-xatu",
+   "name": "Xatu",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0178-xatu.spu",
+   "thumb": "thumbs/black2-white2/0178-xatu.png",
+   "number": 178
+  },
+  {
+   "id": "black2-white2/0182-bellossom",
+   "name": "Bellossom",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0182-bellossom.spu",
+   "thumb": "thumbs/black2-white2/0182-bellossom.png",
+   "number": 182
+  },
+  {
    "id": "black2-white2/0185-sudowoodo",
    "name": "Sudowoodo",
    "game": "Pokémon Black 2 & White 2",
    "file": "black2-white2/0185-sudowoodo.spu",
    "thumb": "thumbs/black2-white2/0185-sudowoodo.png",
    "number": 185
+  },
+  {
+   "id": "black2-white2/0186-politoed",
+   "name": "Politoed",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0186-politoed.spu",
+   "thumb": "thumbs/black2-white2/0186-politoed.png",
+   "number": 186
+  },
+  {
+   "id": "black2-white2/0187-hoppip",
+   "name": "Hoppip",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0187-hoppip.spu",
+   "thumb": "thumbs/black2-white2/0187-hoppip.png",
+   "number": 187
+  },
+  {
+   "id": "black2-white2/0188-skiploom",
+   "name": "Skiploom",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0188-skiploom.spu",
+   "thumb": "thumbs/black2-white2/0188-skiploom.png",
+   "number": 188
+  },
+  {
+   "id": "black2-white2/0189-jumpluff",
+   "name": "Jumpluff",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0189-jumpluff.spu",
+   "thumb": "thumbs/black2-white2/0189-jumpluff.png",
+   "number": 189
   },
   {
    "id": "black2-white2/0190-aipom",
@@ -1360,6 +1488,38 @@
    "file": "black2-white2/0191-sunkern.spu",
    "thumb": "thumbs/black2-white2/0191-sunkern.png",
    "number": 191
+  },
+  {
+   "id": "black2-white2/0192-sunflora",
+   "name": "Sunflora",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0192-sunflora.spu",
+   "thumb": "thumbs/black2-white2/0192-sunflora.png",
+   "number": 192
+  },
+  {
+   "id": "black2-white2/0193-yanma",
+   "name": "Yanma",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0193-yanma.spu",
+   "thumb": "thumbs/black2-white2/0193-yanma.png",
+   "number": 193
+  },
+  {
+   "id": "black2-white2/0194-wooper",
+   "name": "Wooper",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0194-wooper.spu",
+   "thumb": "thumbs/black2-white2/0194-wooper.png",
+   "number": 194
+  },
+  {
+   "id": "black2-white2/0195-quagsire",
+   "name": "Quagsire",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0195-quagsire.spu",
+   "thumb": "thumbs/black2-white2/0195-quagsire.png",
+   "number": 195
   },
   {
    "id": "black2-white2/0196-espeon",
@@ -1590,7 +1750,7 @@
   {
    "id": "black2-white2",
    "name": "Pokémon Black 2 & White 2",
-   "count": 189,
+   "count": 209,
    "samples": [
     "black2-white2/0001-bulbasaur",
     "black2-white2/0004-charmander",
@@ -1612,11 +1772,11 @@
      "name": "Generation 2 · Johto",
      "from": 152,
      "to": 251,
-     "count": 26,
+     "count": 46,
      "samples": [
       "black2-white2/0152-chikorita",
       "black2-white2/0155-cyndaquil",
-      "black2-white2/0153-bayleef"
+      "black2-white2/0158-totodile"
      ]
     },
     {
