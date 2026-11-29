@@ -1210,6 +1210,22 @@
    "number": 151
   },
   {
+   "id": "black2-white2/0169-crobat",
+   "name": "Crobat",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0169-crobat.spu",
+   "thumb": "thumbs/black2-white2/0169-crobat.png",
+   "number": 169
+  },
+  {
+   "id": "black2-white2/0170-chinchou",
+   "name": "Chinchou",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0170-chinchou.spu",
+   "thumb": "thumbs/black2-white2/0170-chinchou.png",
+   "number": 170
+  },
+  {
    "id": "black2-white2/0171-lanturn",
    "name": "Lanturn",
    "game": "Pokémon Black 2 & White 2",
@@ -1218,12 +1234,84 @@
    "number": 171
   },
   {
+   "id": "black2-white2/0172-pichu",
+   "name": "Pichu",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0172-pichu.spu",
+   "thumb": "thumbs/black2-white2/0172-pichu.png",
+   "number": 172
+  },
+  {
+   "id": "black2-white2/0173-cleffa",
+   "name": "Cleffa",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0173-cleffa.spu",
+   "thumb": "thumbs/black2-white2/0173-cleffa.png",
+   "number": 173
+  },
+  {
+   "id": "black2-white2/0174-igglybuff",
+   "name": "Igglybuff",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0174-igglybuff.spu",
+   "thumb": "thumbs/black2-white2/0174-igglybuff.png",
+   "number": 174
+  },
+  {
+   "id": "black2-white2/0175-togepi",
+   "name": "Togepi",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0175-togepi.spu",
+   "thumb": "thumbs/black2-white2/0175-togepi.png",
+   "number": 175
+  },
+  {
+   "id": "black2-white2/0176-togetic",
+   "name": "Togetic",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0176-togetic.spu",
+   "thumb": "thumbs/black2-white2/0176-togetic.png",
+   "number": 176
+  },
+  {
+   "id": "black2-white2/0185-sudowoodo",
+   "name": "Sudowoodo",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0185-sudowoodo.spu",
+   "thumb": "thumbs/black2-white2/0185-sudowoodo.png",
+   "number": 185
+  },
+  {
+   "id": "black2-white2/0190-aipom",
+   "name": "Aipom",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0190-aipom.spu",
+   "thumb": "thumbs/black2-white2/0190-aipom.png",
+   "number": 190
+  },
+  {
    "id": "black2-white2/0191-sunkern",
    "name": "Sunkern",
    "game": "Pokémon Black 2 & White 2",
    "file": "black2-white2/0191-sunkern.spu",
    "thumb": "thumbs/black2-white2/0191-sunkern.png",
    "number": 191
+  },
+  {
+   "id": "black2-white2/0196-espeon",
+   "name": "Espeon",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0196-espeon.spu",
+   "thumb": "thumbs/black2-white2/0196-espeon.png",
+   "number": 196
+  },
+  {
+   "id": "black2-white2/0197-umbreon",
+   "name": "Umbreon",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0197-umbreon.spu",
+   "thumb": "thumbs/black2-white2/0197-umbreon.png",
+   "number": 197
   },
   {
    "id": "black2-white2/0208-steelix",
@@ -1422,7 +1510,7 @@
   {
    "id": "black2-white2",
    "name": "Pokémon Black 2 & White 2",
-   "count": 168,
+   "count": 179,
    "samples": [
     "black2-white2/0001-bulbasaur",
     "black2-white2/0004-charmander",
@@ -1444,11 +1532,11 @@
      "name": "Generation 2 · Johto",
      "from": 152,
      "to": 251,
-     "count": 5,
+     "count": 16,
      "samples": [
-      "black2-white2/0171-lanturn",
-      "black2-white2/0191-sunkern",
-      "black2-white2/0208-steelix"
+      "black2-white2/0169-crobat",
+      "black2-white2/0170-chinchou",
+      "black2-white2/0171-lanturn"
      ]
     },
     {
