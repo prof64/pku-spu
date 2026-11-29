@@ -1,0 +1,67 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "gen2",
+  "sprites": [
+    {
+      "id": "black2-white2/0198-murkrow",
+      "name": "Murkrow",
+      "file": "black2-white2/0198-murkrow.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0199-slowking",
+      "name": "Slowking",
+      "file": "black2-white2/0199-slowking.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0152-chikorita",
+      "name": "Chikorita",
+      "file": "black2-white2/0152-chikorita.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0153-bayleef",
+      "name": "Bayleef",
+      "file": "black2-white2/0153-bayleef.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0154-meganium",
+      "name": "Meganium",
+      "file": "black2-white2/0154-meganium.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0161-sentret",
+      "name": "Sentret",
+      "file": "black2-white2/0161-sentret.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0162-furret",
+      "name": "Furret",
+      "file": "black2-white2/0162-furret.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0155-cyndaquil",
+      "name": "Cyndaquil",
+      "file": "black2-white2/0155-cyndaquil.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0156-quilava",
+      "name": "Quilava",
+      "file": "black2-white2/0156-quilava.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0157-typhlosion",
+      "name": "Typhlosion",
+      "file": "black2-white2/0157-typhlosion.spu",
+      "note": "Made the approved way."
+    }
+  ]
+}
