@@ -1210,6 +1210,70 @@
    "number": 151
   },
   {
+   "id": "black2-white2/0152-chikorita",
+   "name": "Chikorita",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0152-chikorita.spu",
+   "thumb": "thumbs/black2-white2/0152-chikorita.png",
+   "number": 152
+  },
+  {
+   "id": "black2-white2/0153-bayleef",
+   "name": "Bayleef",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0153-bayleef.spu",
+   "thumb": "thumbs/black2-white2/0153-bayleef.png",
+   "number": 153
+  },
+  {
+   "id": "black2-white2/0154-meganium",
+   "name": "Meganium",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0154-meganium.spu",
+   "thumb": "thumbs/black2-white2/0154-meganium.png",
+   "number": 154
+  },
+  {
+   "id": "black2-white2/0155-cyndaquil",
+   "name": "Cyndaquil",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0155-cyndaquil.spu",
+   "thumb": "thumbs/black2-white2/0155-cyndaquil.png",
+   "number": 155
+  },
+  {
+   "id": "black2-white2/0156-quilava",
+   "name": "Quilava",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0156-quilava.spu",
+   "thumb": "thumbs/black2-white2/0156-quilava.png",
+   "number": 156
+  },
+  {
+   "id": "black2-white2/0157-typhlosion",
+   "name": "Typhlosion",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0157-typhlosion.spu",
+   "thumb": "thumbs/black2-white2/0157-typhlosion.png",
+   "number": 157
+  },
+  {
+   "id": "black2-white2/0161-sentret",
+   "name": "Sentret",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0161-sentret.spu",
+   "thumb": "thumbs/black2-white2/0161-sentret.png",
+   "number": 161
+  },
+  {
+   "id": "black2-white2/0162-furret",
+   "name": "Furret",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0162-furret.spu",
+   "thumb": "thumbs/black2-white2/0162-furret.png",
+   "number": 162
+  },
+  {
    "id": "black2-white2/0169-crobat",
    "name": "Crobat",
    "game": "Pokémon Black 2 & White 2",
@@ -1312,6 +1376,22 @@
    "file": "black2-white2/0197-umbreon.spu",
    "thumb": "thumbs/black2-white2/0197-umbreon.png",
    "number": 197
+  },
+  {
+   "id": "black2-white2/0198-murkrow",
+   "name": "Murkrow",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0198-murkrow.spu",
+   "thumb": "thumbs/black2-white2/0198-murkrow.png",
+   "number": 198
+  },
+  {
+   "id": "black2-white2/0199-slowking",
+   "name": "Slowking",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0199-slowking.spu",
+   "thumb": "thumbs/black2-white2/0199-slowking.png",
+   "number": 199
   },
   {
    "id": "black2-white2/0208-steelix",
@@ -1510,7 +1590,7 @@
   {
    "id": "black2-white2",
    "name": "Pokémon Black 2 & White 2",
-   "count": 179,
+   "count": 189,
    "samples": [
     "black2-white2/0001-bulbasaur",
     "black2-white2/0004-charmander",
@@ -1532,11 +1612,11 @@
      "name": "Generation 2 · Johto",
      "from": 152,
      "to": 251,
-     "count": 16,
+     "count": 26,
      "samples": [
-      "black2-white2/0169-crobat",
-      "black2-white2/0170-chinchou",
-      "black2-white2/0171-lanturn"
+      "black2-white2/0152-chikorita",
+      "black2-white2/0155-cyndaquil",
+      "black2-white2/0153-bayleef"
      ]
     },
     {
