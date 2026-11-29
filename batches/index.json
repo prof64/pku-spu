@@ -1,5 +1,222 @@
 {
  "format": "spu-waiting",
  "version": 1,
- "sprites": []
+ "sprites": [
+  {
+   "id": "black2-white2/0204-pineco",
+   "name": "Pineco",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0204-pineco.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0204-pineco.png"
+  },
+  {
+   "id": "black2-white2/0205-forretress",
+   "name": "Forretress",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0205-forretress.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0205-forretress.png"
+  },
+  {
+   "id": "black2-white2/0212-scizor",
+   "name": "Scizor",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0212-scizor.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0212-scizor.png"
+  },
+  {
+   "id": "black2-white2/0214-heracross",
+   "name": "Heracross",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0214-heracross.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0214-heracross.png"
+  },
+  {
+   "id": "black2-white2/0215-sneasel",
+   "name": "Sneasel",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0215-sneasel.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0215-sneasel.png"
+  },
+  {
+   "id": "black2-white2/0225-delibird",
+   "name": "Delibird",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0225-delibird.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0225-delibird.png"
+  },
+  {
+   "id": "black2-white2/0209-snubbull",
+   "name": "Snubbull",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0209-snubbull.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0209-snubbull.png"
+  },
+  {
+   "id": "black2-white2/0210-granbull",
+   "name": "Granbull",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0210-granbull.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0210-granbull.png"
+  },
+  {
+   "id": "black2-white2/0220-swinub",
+   "name": "Swinub",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0220-swinub.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0220-swinub.png"
+  },
+  {
+   "id": "black2-white2/0221-piloswine",
+   "name": "Piloswine",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0221-piloswine.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0221-piloswine.png"
+  },
+  {
+   "id": "black2-white2/0223-remoraid",
+   "name": "Remoraid",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0223-remoraid.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0223-remoraid.png"
+  },
+  {
+   "id": "black2-white2/0224-octillery",
+   "name": "Octillery",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0224-octillery.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0224-octillery.png"
+  },
+  {
+   "id": "black2-white2/0233-porygon2",
+   "name": "Porygon2",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0233-porygon2.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0233-porygon2.png"
+  },
+  {
+   "id": "black2-white2/0234-stantler",
+   "name": "Stantler",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0234-stantler.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0234-stantler.png"
+  },
+  {
+   "id": "black2-white2/0238-smoochum",
+   "name": "Smoochum",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0238-smoochum.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0238-smoochum.png"
+  },
+  {
+   "id": "black2-white2/0239-elekid",
+   "name": "Elekid",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0239-elekid.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0239-elekid.png"
+  },
+  {
+   "id": "black2-white2/0240-magby",
+   "name": "Magby",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0240-magby.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0240-magby.png"
+  },
+  {
+   "id": "black2-white2/0231-phanpy",
+   "name": "Phanpy",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0231-phanpy.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0231-phanpy.png"
+  },
+  {
+   "id": "black2-white2/0232-donphan",
+   "name": "Donphan",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0232-donphan.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0232-donphan.png"
+  },
+  {
+   "id": "black2-white2/0216-teddiursa",
+   "name": "Teddiursa",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0216-teddiursa.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0216-teddiursa.png"
+  },
+  {
+   "id": "black2-white2/0217-ursaring",
+   "name": "Ursaring",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0217-ursaring.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0217-ursaring.png"
+  },
+  {
+   "id": "black2-white2/0213-shuckle",
+   "name": "Shuckle",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0213-shuckle.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0213-shuckle.png"
+  },
+  {
+   "id": "black2-white2/0222-corsola",
+   "name": "Corsola",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0222-corsola.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0222-corsola.png"
+  },
+  {
+   "id": "black2-white2/0218-slugma",
+   "name": "Slugma",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0218-slugma.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0218-slugma.png"
+  },
+  {
+   "id": "black2-white2/0226-mantine",
+   "name": "Mantine",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0226-mantine.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0226-mantine.png"
+  },
+  {
+   "id": "black2-white2/0227-skarmory",
+   "name": "Skarmory",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0227-skarmory.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0227-skarmory.png"
+  },
+  {
+   "id": "black2-white2/0230-kingdra",
+   "name": "Kingdra",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2b",
+   "file": "gen2b/black2-white2/0230-kingdra.spu",
+   "thumb": "gen2b/thumbs/black2-white2/0230-kingdra.png"
+  }
+ ]
 }

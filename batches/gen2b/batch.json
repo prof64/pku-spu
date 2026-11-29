@@ -1,0 +1,169 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "gen2b",
+  "sprites": [
+    {
+      "id": "black2-white2/0204-pineco",
+      "name": "Pineco",
+      "file": "black2-white2/0204-pineco.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0205-forretress",
+      "name": "Forretress",
+      "file": "black2-white2/0205-forretress.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0212-scizor",
+      "name": "Scizor",
+      "file": "black2-white2/0212-scizor.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0214-heracross",
+      "name": "Heracross",
+      "file": "black2-white2/0214-heracross.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0215-sneasel",
+      "name": "Sneasel",
+      "file": "black2-white2/0215-sneasel.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0225-delibird",
+      "name": "Delibird",
+      "file": "black2-white2/0225-delibird.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0209-snubbull",
+      "name": "Snubbull",
+      "file": "black2-white2/0209-snubbull.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0210-granbull",
+      "name": "Granbull",
+      "file": "black2-white2/0210-granbull.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0220-swinub",
+      "name": "Swinub",
+      "file": "black2-white2/0220-swinub.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0221-piloswine",
+      "name": "Piloswine",
+      "file": "black2-white2/0221-piloswine.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0223-remoraid",
+      "name": "Remoraid",
+      "file": "black2-white2/0223-remoraid.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0224-octillery",
+      "name": "Octillery",
+      "file": "black2-white2/0224-octillery.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0233-porygon2",
+      "name": "Porygon2",
+      "file": "black2-white2/0233-porygon2.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0234-stantler",
+      "name": "Stantler",
+      "file": "black2-white2/0234-stantler.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0238-smoochum",
+      "name": "Smoochum",
+      "file": "black2-white2/0238-smoochum.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0239-elekid",
+      "name": "Elekid",
+      "file": "black2-white2/0239-elekid.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0240-magby",
+      "name": "Magby",
+      "file": "black2-white2/0240-magby.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0231-phanpy",
+      "name": "Phanpy",
+      "file": "black2-white2/0231-phanpy.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0232-donphan",
+      "name": "Donphan",
+      "file": "black2-white2/0232-donphan.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0216-teddiursa",
+      "name": "Teddiursa",
+      "file": "black2-white2/0216-teddiursa.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0217-ursaring",
+      "name": "Ursaring",
+      "file": "black2-white2/0217-ursaring.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0213-shuckle",
+      "name": "Shuckle",
+      "file": "black2-white2/0213-shuckle.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0222-corsola",
+      "name": "Corsola",
+      "file": "black2-white2/0222-corsola.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0218-slugma",
+      "name": "Slugma",
+      "file": "black2-white2/0218-slugma.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0226-mantine",
+      "name": "Mantine",
+      "file": "black2-white2/0226-mantine.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0227-skarmory",
+      "name": "Skarmory",
+      "file": "black2-white2/0227-skarmory.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0230-kingdra",
+      "name": "Kingdra",
+      "file": "black2-white2/0230-kingdra.spu",
+      "note": "Made the approved way."
+    }
+  ]
+}
