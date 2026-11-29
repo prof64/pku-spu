@@ -1874,6 +1874,14 @@
    "number": 234
   },
   {
+   "id": "black2-white2/0235-smeargle",
+   "name": "Smeargle",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0235-smeargle.spu",
+   "thumb": "thumbs/black2-white2/0235-smeargle.png",
+   "number": 235
+  },
+  {
    "id": "black2-white2/0236-tyrogue",
    "name": "Tyrogue",
    "game": "Pokémon Black 2 & White 2",
@@ -1914,12 +1922,44 @@
    "number": 240
   },
   {
+   "id": "black2-white2/0241-miltank",
+   "name": "Miltank",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0241-miltank.spu",
+   "thumb": "thumbs/black2-white2/0241-miltank.png",
+   "number": 241
+  },
+  {
    "id": "black2-white2/0242-blissey",
    "name": "Blissey",
    "game": "Pokémon Black 2 & White 2",
    "file": "black2-white2/0242-blissey.spu",
    "thumb": "thumbs/black2-white2/0242-blissey.png",
    "number": 242
+  },
+  {
+   "id": "black2-white2/0243-raikou",
+   "name": "Raikou",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0243-raikou.spu",
+   "thumb": "thumbs/black2-white2/0243-raikou.png",
+   "number": 243
+  },
+  {
+   "id": "black2-white2/0244-entei",
+   "name": "Entei",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0244-entei.spu",
+   "thumb": "thumbs/black2-white2/0244-entei.png",
+   "number": 244
+  },
+  {
+   "id": "black2-white2/0245-suicune",
+   "name": "Suicune",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0245-suicune.spu",
+   "thumb": "thumbs/black2-white2/0245-suicune.png",
+   "number": 245
   },
   {
    "id": "black2-white2/0246-larvitar",
@@ -1944,6 +1984,22 @@
    "file": "black2-white2/0248-tyranitar.spu",
    "thumb": "thumbs/black2-white2/0248-tyranitar.png",
    "number": 248
+  },
+  {
+   "id": "black2-white2/0249-lugia",
+   "name": "Lugia",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0249-lugia.spu",
+   "thumb": "thumbs/black2-white2/0249-lugia.png",
+   "number": 249
+  },
+  {
+   "id": "black2-white2/0250-ho-oh",
+   "name": "Ho-Oh",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0250-ho-oh.spu",
+   "thumb": "thumbs/black2-white2/0250-ho-oh.png",
+   "number": 250
   },
   {
    "id": "black2-white2/0251-celebi",
@@ -2126,7 +2182,7 @@
   {
    "id": "black2-white2",
    "name": "Pokémon Black 2 & White 2",
-   "count": 256,
+   "count": 263,
    "samples": [
     "black2-white2/0001-bulbasaur",
     "black2-white2/0004-charmander",
@@ -2148,7 +2204,7 @@
      "name": "Generation 2 · Johto",
      "from": 152,
      "to": 251,
-     "count": 93,
+     "count": 100,
      "samples": [
       "black2-white2/0152-chikorita",
       "black2-white2/0155-cyndaquil",
