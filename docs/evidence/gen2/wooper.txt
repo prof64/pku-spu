@@ -1,0 +1,31 @@
+WOOPER LINE (#194 Wooper, #195 Quagsire): lighting evidence
+Pokédex text from PokeAPI species data (game in brackets). "Art" = Sugimori art (refs/art-194.png, art-195.png); HOME = refs/home-194.png, home-195.png.
+
+#194 WOOPER
+Surface | Made of | Material | Evidence | Confidence
+Skin (blue: head, body, feet, tail) | smooth amphibian skin under a slimy film | Aquatic skin 0.5 / 0.08 (row "aquatic skin") | "When walking on land, it covers its body with a poisonous film that keeps its skin from dehydrating." (Black 2/White 2); "When it walks around on the ground, it coats its body with a slimy, poisonous film." (Silver); "A mucous membrane covers its body." (Crystal). Art: a large pale patch on the top of the head with a small hard near-white highlight inside it, and a pale patch on the tail; HOME soft all over. Text says wet and the art paints a hard highlight, so the wetter standard skin, not the Poliwag line's Frog skin (whose art paints none). | medium
+Belly stripes (dark blue) | pigment in the same skin | Aquatic skin, own row ("aquatic skin, stripes"), one color | No text. Art and HOME: three flat dark blue bars on the belly. Front view only in the sprite. | high
+Gills (mauve branches) | thin soft skin | Frog skin 0.3 / 0.1 (row "frog skin, gills") | No entry mentions them. Art: flat dusty mauve with a soft gradient toward the tips, no highlight anywhere on them; HOME flat lilac. Painted without the body's wet highlight, so the plain amphibian row. | medium
+Mouth interior and tongue | wet tissue | Mouth 0.8 / 0 | Art: dark red-brown inside, pink tongue. 38 pixels; the dark purple rim is its darkest shade. | high
+Eyes | eye | eye (line art) | Art: black bead with a white catchlight. The mid-blue ring the sprite draws round each eye is skin. | high
+Nothing glows: no entry says any part shines.
+
+#195 QUAGSIRE
+Surface | Made of | Material | Evidence | Confidence
+Skin (blue) | smooth, slimy salamander skin | Aquatic skin 0.5 / 0.08 (row "aquatic skin") | "Its body is always slimy. It often bangs its head on the river bottom as it swims but seems not to care." (Crystal, Shield). Black 2/White 2 says nothing of its skin: "It has an easygoing nature. It doesn't care if it bumps its head on boats and boulders while swimming." Art: small hard pale highlights on the top of the head, the raised hand and the arm, a pale streak on the belly; HOME soft. The sprite itself paints a pale patch with two white pixels on the head. | medium
+Pale patches on head and hand; white glint | the same skin at its most lit | Aquatic skin, own rows ("aquatic skin, lit patches", "aquatic skin, glint") | The sprite's palest blue is under 1% of the skin and the white is two pixels: separate rows so they darken with the body. | high
+Back markings (purple) | pigment in the same skin | Aquatic skin, own row ("aquatic skin, back markings") | No text. Art: a flat purple area on the back beside the tail; HOME does not show the back. Painted in one purple with a blue-violet soft edge. | medium
+Fin down the back and across the tail (dark teal; smaller on the female) | thin skin | Fin 0.3 / 0.15 (row "fin", as Poliwag's tail fin) | No text. Art: near-black with a flat gray-teal band, no highlight; HOME flat dark navy. | medium
+Sole of the lifted foot (back view) | the same skin in shadow | a shade of the skin's row | One darker blue used only there; see the choices below. | medium
+Eyes | eye | eye (line art) | Art: small black beads. One black pixel each. | high
+Mouth | shut in the sprite | none | The mouth line is the skin's contour color and black. | high
+Nothing glows.
+
+CHOICES TO KNOW ABOUT
+- Wetter skin than the Poliwag line. Both species get Aquatic skin 0.5 / 0.08 (Lapras's and Golduck's row) instead of Frog skin 0.3 / 0.1, because here the painted art shows hard highlights and the text says slimy. It is below 0.6, so it is still lit flat. If it reads too wet, Frog skin 0.3 / 0.1 is the fallback for both.
+- Wooper's gills are Frog skin, not the body's wet skin: the art paints them flat.
+- Wooper's base is the blue between the views (front head painted light, back painted mid).
+- Quagsire's skin row has the sole's shadow blue as the step between its blue and its navy contour. Without that step a sunlit chest fell toward the navy and went slate violet in the field; with it the shaded skin stays blue.
+- Quagsire's purple markings are one shade, so light only tints them; in the cave they stay a little rosier than the skin beside them. Given the navy contour as a darker shade, half of each marking turned navy in daylight, so that was not kept.
+- Quagsire's flat-painted chest and back show a few soft-edged steps under a lamp and in the cave (as Poliwhirl's back does).
+- Under the rain scene's lamp, which sits right at the sprite, both get a pale glare near the lamp, as Lapras does.

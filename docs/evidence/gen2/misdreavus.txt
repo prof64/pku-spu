@@ -1,0 +1,26 @@
+#200 Misdreavus, #201 Unown (Black 2/White 2 sprites). Not one evolution line: each decided on its own.
+Pokedex text is game text from PokeAPI species data. "Art" is the Sugimori painting, "HOME" the Pokemon HOME render.
+Related finished files matched: 0093-haunter.py (its "ghost body" row, -0.1 / 0), 0302-sableye.py and 0053-persian.py
+("gem, red", 1 / 0.6), 0137-porygon.py ("solid body", 0.1 / 0.05).
+
+== Misdreavus (#200) ==
+
+Surface | Made of | Material | Evidence | Confidence
+Head, flowing hair, ragged skirt (navy to blue) | ghost body, never named | "ghost body" -0.1 / 0 (Haunter's and Gengar's row) | No entry names a material: Black 2/White 2: "A Pokémon that startles people in the middle of the night. It gathers fear as its energy." Pearl: "In daytime, it sleeps in darkness." Art: broad cloudy lighter patches on the forehead and skirt, no highlight anywhere; HOME: soft everywhere. The sprite draws a hard contour, so it is solid, not the see-through Gas row. | material medium; matte high
+Pink ends of the hair (maroon, rose, pink) | the same body, colored | "ghost body, hair tips", same dials, own row | Art: the pink fades into the blue hair with the same soft brushwork. Silver: "It loves to bite and yank people's hair" is about people's hair, not its own. | high
+Red orbs at the neck (front: dark red, red, bright red, white glint) | polished red beads | "gem, red" 1 / 0.6 (Sableye's and Persian's name and dials), glow 0 | Ruby: "The POKéMON apparently uses its red spheres to absorb the fearful feelings of foes and turn them into nutrition." Pearl: "It gets nourishment from fear that it absorbs into its red orbs." Ultra Sun: "If you set your ear against the red orbs around its neck, you can hear shrieking." Art: each bead has a hard white glint and a paler pink middle, the only highlights in the painting: polished and a little clear. No entry uses the word gem. | polished high; gem dials medium
+The same orbs from behind (maroon, red, rose, pink) | the same beads | "gem, red, from behind", same dials, own row | Sprite only: the back view paints the visible orb with the hair tips' colors around the bead red. Its own row so those colors darken with the orb and never reach the front's beads. | medium
+Glow of the orbs | none at rest | 0 | Legends: Arceus: "As it observes the frightened travelers with glee, the red orbs upon its chest let off an eerie light." The only entry that mentions light, and it ties it to feeding on fright, like Golduck's forehead: an event, not its look at rest. AN OPEN CALL: Persian's 80 / 30 would be the values if the owner wants them lit. | medium
+Eyes (yellow whites and gold shade, red iris, white catchlight, black pupil) | eye | Eye (line art) | Art: yellow eyes with red irises. No entry says they glow. | high
+Smile, shut-eye strokes | lines on the face | Seams and wrinkles | Black strokes wholly inside the face. | high
+
+Base of the ghost body is the navy (2): the fill of the whole back view and the most-used shade of both views together. With the front's slate (3) as base the back sank to black patches in a field. Animations untouched (idle 288 ticks).
+
+== Unown (#201) ==
+
+Surface | Made of | Material | Evidence | Confidence
+Ring, stalk and legs (charcoal, grays) | unknown; a flat, thin solid | "solid body" 0.1 / 0.05 (Porygon's row) | Silver: "Its flat, thin body is always stuck on walls. Its shape appears to have some meaning." Gold: "Their shapes look like hieroglyphs on ancient tablets." Black 2/White 2: "When alone, nothing happens. However, if there are two or more, an odd power is said to emerge." Nothing names a material. Art: flat dark gray with one soft pale streak along each limb, no hard highlight; HOME: plain matte black. So matte and solid. | matte high; material low (none is named)
+Eye (white disc, gray edge, pupil with its light; shut: a line) | eye | Eye (line art) | Art: a white disc with a small pupil. No entry says it glows. | high
+Glow | none | 0 | No entry mentions light; the "odd power" needs two or more and is not a look. | high
+
+The pale gray (4) painted along the lit edges is kept in the body's row (KEEP_TOP): left out it stayed near white on a body gone dark. Base is the charcoal (9), most of both views; with the front ring's gray (8) the back went near black in a field. Animations untouched (idle 288 ticks).

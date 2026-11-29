@@ -1,0 +1,41 @@
+Hoppip line (#187 Hoppip, #188 Skiploom, #189 Jumpluff): what each surface is and why
+Pokédex quotes are game text from PokeAPI's species data (the game is named). "Art" is the Sugimori painting
+(refs/art-187, -188, -189), "HOME" the Pokémon HOME render (shape and color only). Dials are finish / body.
+Nothing in the line glows: no entry says any part shines or gives off light.
+The body row is the same in all three: "plant body" 0.1 / 0.15 (the standard Plant body), base the ramp's third
+shade. The darker base was tried on Hoppip and Skiploom: it carved the back into hard dark wedges in a field
+and the cave and dulled the front under a lamp.
+
+## Hoppip (#187)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Body, ears, arm stubs, feet, tail (pink) | a light, soft plant body | plant body 0.1 / 0.15 (Plant body) | Silver, FireRed, SoulSilver, X: "Its body is so light, it must grip the ground firmly with its feet to keep from being blown away." Black 2/White 2: "It drifts on winds. It is said that when Hoppip gather in fields and mountains, spring is on the way." No entry says what the surface is like. Art: flat pink, soft shading, one broad paler area on the brow, no highlight: matte. HOME: soft all over. | material medium; dials medium
+Pale area on the brow and ears (front view, 37 pixels) | the same body, the art's soft lit area | plant body, highlight (same dials, own row) | Art paints a broad paler area there. Its color is rare, so in the body's row the tool leaves it out and it would stay pale on a body gone dark; as its own row it darkens with the body (the same construction as Oddish's brow patch). | construction: medium
+Yellow spot under each foot (back view, 4 pixels each) | color in the same body | plant body, soles (same dials, no shades: light only tints it) | Drawn only by the sprite's back view; the art and HOME do not show the soles and no entry mentions them. The palette has no darker yellow, so as a shaded row the spots stayed bright under a body gone dark in the cave. | low
+Leaves (green) | thin leaves | leaf 0.15 / 0.35 (Leaf) | Ruby/Sapphire: "If it senses the approach of strong winds, HOPPIP links its leaves with other HOPPIP to prepare against being blown away." Art: flat green with soft darker halves, no pale patch or highlight: matte, not glossy. | high
+Midribs (a line a step darker inside each leaf) | a line in one flat leaf | seams and wrinkles | Art and HOME: one thin line down each leaf. The same greens along a leaf's edge are the leaf's own shades. | high
+Eyes (yellow, 4 pixels each) | eye | eye (line art) | Art: small round yellow eyes. Shut, they are black lines (outline) with a dark pink pixel where they fade out (seams and wrinkles). | high
+Mouth; ear inside | drawn black | outline | The sprite draws the mouth shut as a black line and the far ear's inside as a few black pixels (art: an open mouth, a black ear inside). No mouth interior is drawn. | high
+
+## Skiploom (#188)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Body, ears, arms, feet, tail (green) | the same light plant body | plant body 0.1 / 0.15 | No entry describes the body (Black 2/White 2: "It blooms when the weather warms. It floats in the sky to soak up as much sunlight as possible."). Art: flat green, soft shading, a broad paler area on the face and ears, no highlight: matte. The pale green is common here (10% of the body), so it stays in the body's row. | medium
+Petals (yellow) | flower petals | petals 0.2 / 0.25 (Petal) | Silver, FireRed, SoulSilver, Y: "It spreads its petals to absorb sunlight. It also floats in the air to get closer to the sun." LeafGreen, HeartGold, X: "The bloom on top of its head opens and closes as the temperature fluctuates up and down." Art: flat yellow, soft tan shading toward each petal's base, no highlight: matte. The brown along the outer edge is the petals' darkest shade; base is the mid yellow between the lighter front view and the darker back view. | high
+Lines between petals (brown, one pixel wide) | where petals overlap | outline (creases) | Art draws each petal as its own rounded piece overlapping the next (as Venusaur's petals). | high
+Flower center (white, pale blue-gray shade) | floral disk | flower center 0.2 / 0.25 (Petal) | Scarlet: "Skiploom enthusiasts can apparently tell where a Skiploom was born by the scent drifting from the flower on the Pokémon's head." Not described otherwise. Art: a white disk with pale green speckles and soft shading, no highlight; HOME: flat white. | medium-low
+Eyes (orange with a yellow catchlight) | eye | eye (line art) | Art: red eyes with a white catchlight. Shut, they are black lines (outline). | high
+Mouth | drawn line | outline; its soft ends seams and wrinkles | Art: a thin wavy line. The sprite draws it in black and the darkest green. | high
+
+## Jumpluff (#189)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Body, arms, feet, tail (blue) | the same light plant body | plant body 0.1 / 0.15 | No entry describes the body. Art: flat blue, soft shading, a broad paler area up left, no highlight: matte. With the sun behind it the blue stays blue at 0.15 (Oddish's blue root went gray there and was set to 0.1; this one did not). | medium
+Three cotton balls (cream; tan and brown dotted edge and loose fibers) | cotton fluff | fluff -0.1 / 0.2 (the standard Fluff is -1 / 0.2) | Black 2/White 2: "Blown by seasonal winds, it circles the globe, scattering cotton spores as it goes." LeafGreen: "Once it catches the wind, it deftly controls its cotton-puff spores to float, even around the world." Y: "Even in the fiercest wind, it can control its fluff to make its way to any place in the world it wants." Art: flat cream with a tan shadow below, fine stipple and stray fibers, no highlight: matte and soft. At the standard -1 balls this big broke into khaki speckle under a lamp and lost their roundness (the same fault as Fur at -0.7 on large areas); -0.1 keeps them soft and round. The brown and tan of the dotted edge and fibers are the cotton's own darkest shades (as outline they looked the same, without the faint lit rim against the sun). In the cave the balls stay the palest thing on the sprite, tinted orange: they are cream, not lit from inside (light through 0.1 and 0.2 looked the same). | cotton high; finish medium
+Two small leaves under the top ball (green) | leaves | leaf 0.15 / 0.35 (Leaf) | Not described in any entry. Art: two small flat green leaves, no highlight. The stalk the art draws between them is hidden on the sprite. | high
+Eyes (red, white catchlight, a darker blue ring) | eye | eye (line art), ring included | Art: red eyes with a white catchlight. Shut, they are black lines (outline). | high
+Inside of the open mouth (red, 6 pixels) | wet tissue | mouth 0.8 / 0 | Art: a small open mouth with a pink tongue. Shared rule for mouths; too small to speck. | high
+Upper lip; soft blue rim of the mouth | drawn line; its soft edge | outline; seams and wrinkles | Art: a thin line above the open mouth. | high

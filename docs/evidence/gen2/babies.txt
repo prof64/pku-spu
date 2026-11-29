@@ -1,0 +1,59 @@
+Baby Pokémon (Pichu, Cleffa, Igglybuff): what each surface is made of
+Pokédex text is game text from PokeAPI's species data (pokemon-species 172, 173, 174, English).
+Art = the painted official art (refs/art-172, art-173, art-174); HOME = the Pokémon HOME render
+(refs/home-172, home-173, home-174), which shades everything softly and proves no sheen.
+Each is matched to its filed evolution: Pikachu (#025), Clefairy (#035), Jigglypuff (#039).
+Nothing on any of the three glows: no entry says a part gives off light at rest.
+
+== #172 PICHU ==
+
+Surface | Made of | Material | Evidence | Confidence
+Pale yellow coat (head, body, arms, feet, inside the ears) | short, sleek fur | Short fur -0.2 / 0.05, row "short fur" | No entry describes the coat (all 17 distinct English entries are about electricity). Art: flat pale yellow with broad soft shading, no highlight anywhere. HOME: smooth, even. Same as Pikachu's coat. Brown contour colors are the row's darkest shades. | medium
+Black fur: ear rims and ear backs, the jagged collar, the tail | the same fur, black | Short fur -0.2 / 0.05, row "short fur, ear tips, collar and tail" | Art: black with soft blue-gray patches of light on the ears, collar and tail: broad and soft, not a highlight. HOME: flat black. Pikachu's black ear tips are the same kind of row. The sprite paints it navy with a dark gray where light falls; the two-pixel tail is drawn in the outline's black and stays line. | medium
+Cheeks (pink) | fur over the electric sacs | Short fur -0.2 / 0.05, row "short fur, cheeks" | Black 2/White 2: "The electric sacs in its cheeks are small. If even a little electricity leaks, it becomes shocked." Diamond: "The electric pouches on its cheeks are still small." Art: flat pink discs. No glow at rest (as Pikachu). | high
+Mouth inside | wet tissue | Mouth 0.8 / 0 | Shared rule. Five pixels; its corners, the lip under it and the one-pixel nose are drawn line (as on Pikachu). | high
+Eyes (pupil, brown iris, gray reflection, catchlight), shut lids | eye | Eye (line art) | Art: brown iris, white catchlight; the sprite already paints both. | high
+
+Base: the coat's base is the front's yellow (4). The front is painted in 4 (306 pixels), the back in the darker 5 (328);
+with 5 as base the whole face went a dull gold in the field.
+The pale forehead patch (12 pixels of the lightest yellow) is kept in the coat's row (KEEP_TOP): left out, it stayed
+pale on a face gone dark in the cave and against the light, and turned gray under the lamp.
+
+== #173 CLEFFA ==
+
+Surface | Made of | Material | Evidence | Confidence
+Pink coat (body, forehead curl, tail, hands, feet) | a short, smooth coat | Short fur -0.2 / 0.05, row "short fur" | No entry names fur or skin (all 18 distinct English entries are about shooting stars and its star shape: Black 2/White 2 "According to local rumors, Cleffa are often seen in places where shooting stars have fallen."). Art: flat soft pink with broad soft shadows, no highlight; smooth-edged, no tufts. HOME: evenly soft. Same as Clefairy's coat. | medium
+Ears (brown all over) | the same coat, brown | Short fur -0.2 / 0.05, row "short fur, ears" | Art: brown with one broad, soft paler band across each ear, no highlight. HOME: flat brown. Clefairy's brown ear tips are the same kind of row. | medium
+Blush marks under the eyes | pigment in the coat | Short fur -0.2 / 0.05, row "short fur, cheeks" | Art: flat orange-pink ovals. Own row with the coat's dials (as Clefairy). | high
+Eyes (pupil, catchlight) | eye | Eye (line art) | One pixel wide, as Clefairy's. The shut eyes' lash line is drawn line. | high
+Mouth line; red strokes inside the forehead curl and the tail | drawn in the coat's own pinks | stay in the coat's row | As on Clefairy, whose curl lines are the coat's shades. Tried as drawn line: they stayed bright red on a body gone dark against the light. Only the darkest stroke inside the forehead curl (two pixels) is a crease in the outline row. | medium
+
+No claws or teeth are drawn (Clefairy's claw row has nothing to go on here). No open mouth.
+Legends Arceus: "In silhouette, they resemble twinkling starlight." is about its shape, not light it gives off: no glow.
+Base: the coat's base is 3 (719 pixels against 257 of the lighter 2, which is only the face).
+
+== #174 IGGLYBUFF ==
+
+Surface | Made of | Material | Evidence | Confidence
+Pink coat (body, tuft, arms, feet) | a soft, very short coat over a soft, bouncy body | Short fur -0.2 / 0.05, row "short fur" | No entry names fur or skin; they describe how the body gives: Black 2/White 2 "Its body has a faintly sweet scent and is bouncy and soft. If it bounces even once, it cannot stop."; Sapphire "IGGLYBUFF has a soft and plushy body that feels very much like a marshmallow."; Silver "Its extremely flexible and elastic body makes it bounce continuously". Art: flat soft pink, one broad paler area on the forehead, no highlight on the body. HOME: one smooth matte ball. Matched to Jigglypuff's coat (whose fur comes from Wigglytuff's entries). | medium (fur is inferred from the line; matte is plain in the art)
+Forehead swirl | a marking in the coat | Short fur -0.2 / 0.05, row "short fur, forehead swirl" | Art and HOME: a thin dark spiral line drawn flat on the forehead, not a raised curl like Jigglypuff's. Own row with the coat's dials, in the coat's dark reds. | high
+Eyes (pupil, red iris, catchlight) | eye | Eye (line art) | Art: red iris with a white catchlight; the sprite already paints it. The dark red ring around each eye is the coat's contour and stays in the coat's row (as on Jigglypuff). | high
+Open mouth (two reds) | wet tissue | Mouth 0.8 / 0 | Shared rule. Its black top line is drawn line. | high
+Lines: black outline, creases between the tuft's lobes, the shut eyes' lash line | drawn line | Outline | | high
+
+Emerald "its body steadily turns a deepening pink color" and Shield "Its body turns a deep pink when its temperature rises"
+are about color while singing or hot, not a surface or a glow.
+Base: the coat's base is the front's pink (3). The front is painted in 3 (660 pixels), the back in the darker 5 (788);
+with 5 as base the face went dull in the field and the back speckled. As on Jigglypuff, the back then shows a darker
+band on its far side in the field.
+The pale patch on the forehead and tuft (66 pixels) is kept in the coat's row (KEEP_TOP): left out, it turned gray
+under the lamp and stayed pale in the cave.
+
+== Departures from the starting table ==
+None. Every row uses a table name and its dials.
+
+== Calls the owner might overrule ==
+- Igglybuff as Short fur: its own entries only say soft, elastic, marshmallow-like; Balloon skin (0.15 / 0.15) is the
+  other reading. Short fur keeps it the same as Jigglypuff, and both are matte.
+- KEEP_TOP on Pichu's and Igglybuff's coats (Pikachu's file leaves its forehead patch out of the row).
+- Cleffa's mouth line left in the coat's shades rather than the outline row (Pikachu's and Jigglypuff's are outline).

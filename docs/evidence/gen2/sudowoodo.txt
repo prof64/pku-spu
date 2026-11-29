@@ -1,0 +1,33 @@
+Sudowoodo and Aipom: lighting evidence
+Pokédex text is game text from PokeAPI's species data. "Art" is the Sugimori painting (refs/art-185, art-190);
+"HOME" is the Pokémon HOME render, used for shape and color only. Nothing on either glows (no entry says so).
+
+#185 Sudowoodo
+Surface | Made of | Material | Evidence | Confidence
+Trunk, head, arms, legs, the forked "branch" on the head (brown) | stone | Rock 0 / 0 (row "rock", as Onix and Geodude) | Gold: "Although it always pretends to be a tree, its composition appears to be closer to a rock than a plant." Diamond: "Despite appearing to be a tree, its body is closer to rocks and stones." Legends Arceus: "To the touch, its body feels more like rock than tree bark." Black 2/White 2 says nothing of the surface: "To avoid being attacked, it does nothing but mimic a tree. It hates water and flees from rain." Art: flat brown, soft shading, no highlight anywhere; HOME matte. Not Bark: the text says it only looks like a tree | high
+Yellow ovals down the trunk | pigment in the same stone | Rock (row "rock, spots") | No entry mentions them. Art and HOME: flat yellow ovals, no relief, no highlight | high
+Thin dark ring around each oval (back view) | a line drawn on the one stone | Seams and wrinkles (tinted) | Sprite: the back view outlines each oval in the stone's dark contour color; art draws a thin line there | medium
+Green balls on the hands | the same stone, green | Rock 0 / 0 (row "rock, green hands") | Ruby/Sapphire: "because the forelegs remain green throughout the year, the POKéMON is easily identified as a fake during the winter." Omega Ruby: "because its hands remain green throughout the year". Moon: "the larger the green parts of this Pokémon, the more collectors value it." They are part of the body, which is rock. Art: flat green with a soft broad lighter side, no hard highlight; HOME's brighter spot is its soft shading | medium (nothing names the balls' own material; matte is plain in the art)
+Mouth (red strip of the smile) | mouth inside | Mouth 0.8 / 0 (as Geodude) | Art: a pink open smile. Five pixels; the dark pixel at each corner is its shade | medium
+Eyes (black, a gray-brown pixel on top) | eye | Eye (line art) | Art: black upright ovals with a white dot. Closed, they are black lines (outline) | high
+
+Calls
+- Rock's base is the dark brown (color 4), not the brown between the two views: the front is painted pale and the
+  back dark in about equal amounts, and with the middle brown as base the whole back went near black in daylight.
+- The pale green on top of each ball is kept in its row (KEEP_TOP) so it goes dark with the ball.
+
+#190 Aipom
+Surface | Made of | Material | Evidence | Confidence
+Purple coat: head, tuft, ear backs and rims, body, arms, legs, tail shaft | a monkey's short coat | Short fur -0.2 / 0.05 (as Mankey's limbs, Meowth) | No entry in any game describes a surface (Black 2/White 2: "It lives high among the treetops. It can use its tail as freely and cleverly as its hands."). Art: flat purple, soft broad shading, no highlight, smooth silhouette (the tuft is three smooth spikes); HOME smooth and matte | medium
+Face (cream) | the same coat, pale | Short fur (row "short fur, face", Munchlax's row) | Art: flat cream, no highlight. The brown line of the grin and under the eye is its darkest shade | medium-low (could be bare skin: Hide)
+Belly patch (cream, front view) | the same coat, pale | Short fur (row "short fur, belly") | Art and HOME: a flat cream patch on the chest and belly | medium
+Ear insides (cream) | short coat or skin | Short fur (row "short fur, ear insides", as Mankey, Meowth, Rattata) | Art: flat cream ovals, no highlight | medium
+Feet (cream) | bare skin | Hide 0.25 / 0.08 (as Mankey's feet) | Art: smooth cream feet past the purple leg, soft shading, no highlight. Not stated in any entry | medium-low (could be cream short fur)
+Hand on the tail: palm and three fingers (cream) | bare skin | Hide 0.25 / 0.08 (as Mankey's hands and tail tip) | Ruby/Sapphire: "AIPOM's tail ends in a hand-like appendage that can be cleverly manipulated." Diamond: "It uses its tail to pluck fruits that are out of reach." Art: smooth bulbs with a soft broad lighter side, no hard highlight (the shape catching light, which the sprite's shades already paint); HOME matte | medium-low (could be cream short fur)
+Teeth | enamel | Claw and tooth 0.7 / 0.05 | Art: a wide grin of white teeth. White with the palette's gray | high
+Eyes (white, gray ring, black pupil) | eye | Eye (line art) | Art: round white eyes with a small ringed pupil. Closed, the lids are black lines (outline) | high
+
+Calls
+- Cream is two materials: face, belly and ear insides are the coat (matte Short fur); feet and the tail's hand are
+  bare skin (Hide), as on Mankey. Nothing but the art decides it.
+- The tuft is Short fur, not Fur: the art draws it as smooth spikes, and it is the same purple as the head.

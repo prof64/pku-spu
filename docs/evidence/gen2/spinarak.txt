@@ -1,0 +1,37 @@
+Spinarak line: #167 Spinarak, #168 Ariados (Black 2/White 2 sprites)
+Pokédex quotes are game text from PokeAPI's species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME
+render (shape and color only). Nothing on either glows: no entry says a part gives off light. No entry describes
+any surface of either (they are all about webs and thread), so every dial is read from the painted art and kept in
+step with the finished bugs (Kakuna, Beedrill, Paras: Insect shell 0.45 / 0).
+
+== Spinarak (#167) ==
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Head and abdomen (green) | a spider's hard outer shell | Insect shell 0.45 / 0 (same row as Kakuna, Beedrill, Paras) | Black 2/White 2: "It sets a trap by spinning a web with thin but strong silk. It waits motionlessly for prey to arrive." (nothing on the body). Art: one small crisp pale spot on the head beside the horn and a soft pale band across the abdomen, no white highlight: satin, like Kakuna's dome and Paras's nose. HOME: smooth. | medium
+Pale green on top of the abdomen and head (front view only) | the shell's lit top | kept as the shell's top shade (KEEP_TOP) | About 4% of the shell, in two broad patches. Left out of the row it turned gray-olive under the studio lamp and stayed pale in the cave. | high
+Face on the abdomen (two dots, a line) and the arc behind it | pigment in the same shell | Insect shell, own row "markings", no shades (only tinted) | Art: flat dark teal marks with no highlight on them. The sprite draws them in one flat black, so light only tints them; the dark green pixels softening their edge go with them. Black along the silhouette stays outline. | high
+Legs, yellow segments (brown contour) | the same hard shell, thin | Insect shell, own row "limbs" | Art: yellow with a soft lighter streak along each segment, no highlight. Smooth insect limbs are Insect shell in the standard table. | medium
+Legs, dark band on each (black, gray lit side) | pigment in the same shell | Insect shell, own row "limb bands" (black, gray, pale gray) | Art: dark teal bands with a soft paler patch. The sprite draws them black with a gray sheen, like Beedrill's limbs. The pale gray is kept in the row (KEEP_TOP): left out it stayed pale on legs gone dark with the sun behind. | medium
+Horn on the head (white, gray, dark gray edge) | hard horn | Claw and tooth 0.7 / 0.05 | Art: a white cone with flat gray facets, the hardest-looking part. Its dark gray edge is its darkest shade. | high
+Fangs (red, dark red, maroon contour) | hard fangs | Claw and tooth, own row "fangs" on the red ramp, 0.7 / 0.05 | Ultra Moon: "Although the poison from its fangs isn't that strong, it's potent enough to weaken prey that gets caught in its web." Art: flat salmon red with a soft lighter streak down the middle, no white highlight; set as Beedrill's yellow tail stinger was. 26 pixels. | medium-low (the art alone would also allow a satin 0.4)
+Eyes (black, gray ring, white catchlight) | eye | Eye (line art) | Art: black discs with a white pupil. A shut eye is a dark line on the head (outline). | high
+
+Base of the shell is the bright green (color 3): the front view is painted in it, the back view a step darker
+(color 4); there is no shade between. With it the back stays green in the field and the cave. One dark green
+pixel on the horn's edge stays as drawn.
+
+== Ariados (#168) ==
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Head and abdomen (red) | a spider's hard outer shell | Insect shell 0.45 / 0 | Black 2/White 2: "It attaches silk to its prey and sets it free. Later, it tracks the silk to the prey and its friends." (nothing on the body). Art: pale streaks on the top of the head and along the top of the abdomen: a clear satin sheen, no mirror. HOME: smooth. | medium
+Black band round the abdomen, black spots behind it (gray lit top in the front view) | pigment in the same shell | Insect shell, own row "stripes" (black and gray; Beedrill's row) | Art: black band with a gray highlight streak on top, the same sheen as the red. The sprite paints that streak as a gray patch behind the head. Black along the silhouette and round the leg stubs stays outline. | high
+Legs, the two legs on the back, the stub at the rear: yellow segments | the same hard shell, thin | Insect shell, own row "limbs" | Art: a crisp pale streak on each yellow segment. Ruby/Sapphire: "ARIADOS's feet are tipped with tiny hooked claws" (too small to be drawn). | medium
+Purple bands of the legs | pigment in the same shell | Insect shell, own row "limb bands" | Art: purple with the same crisp pale streaks as the yellow. Base is the middle purple: the front view is painted light, the back view dark. | medium
+Horn and the two fangs (white, gray) | hard horn and fangs | Claw and tooth 0.7 / 0.05 | Ultra Sun: "it bites into them with its fangs." Art: white with gray facets and a sharp edge. | high
+Eyes (purple, black pupil, white catchlight; from behind two purple pixels) | eye | Eye (line art) | Art: purple eyes with a black pupil and a white catchlight. The dark line round the eye that faces the viewer (the lid's edge when shut) is outline. | high
+
+Base of the shell is the bright red (color 3): most used with both views together (the head in front is painted
+a step darker, the abdomen from behind in it). Two stray pixels (a brown one on the head's edge, a gray one at
+the base of a back leg) stay as drawn.

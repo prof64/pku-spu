@@ -1,0 +1,47 @@
+Marill line: lighting evidence (Black 2/White 2 sprites). Pokédex text is game text from PokeAPI's species data.
+Painted art = refs/art-183.png, art-184.png (Sugimori); 3D = refs/home-183.png, home-184.png (shades everything
+softly, so it proves shape and color, never sheen).
+Nothing in this line glows: no entry says any part gives off light.
+Related finished files read and matched: 0025-pikachu.py and 0026-raichu.py (Short fur, "short fur, belly",
+"short fur, tail cord"), 0086-seel.py (Short fur on a water animal's coat), 0134-vaporeon.py (base between a light
+front and a dark back).
+
+MARILL (#183)
+
+Surface | Made of | Material | Evidence | Confidence
+Blue coat (head and body in one, ears' outsides, arms, feet) | short water-repellent fur | Short fur -0.2 / 0.05 (row "short fur") | Crystal / X: "The fur on its body naturally repels water. It can stay dry, even when it plays in the water." Emerald: "Its body is covered with water-repellent fur." Shield: "its water-repellent fur dries almost as soon as Marill leaves the water." Painted art: flat blue with broad soft pale patches and no hard highlight anywhere, a smooth outline with no tufts. HOME: smooth, no shine. Dry fur, so not the wet Aquatic skin. | high
+Ball of the tail | the same coat over an oil-filled float | Short fur (row "short fur") | Black 2/White 2: "The oil-filled tail functions as a buoy, so it's fine even in rivers with strong currents." Gold: "The tip of its tail, which contains oil that is lighter than water, lets it swim without drowning." Sword: "The ball of Marill's tail is filled with nutrients that have been turned into an oil." The oil is inside; the art paints the ball exactly like the head (same blue, one broad soft pale patch, no highlight), so the same matte coat, not a glossy or see-through float. | medium
+White belly | the same coat, white | Short fur (row "short fur, belly", as Raichu's) | No entry names it. Art: flat white with a soft pale-gray shadow, no highlight. HOME: flat white. Its shade is the palette's gray; base white (front view only: 77 pixels of each). | high
+Pale blue pixels round the belly (11 pixels) | the belly's rim against the coat | Short fur (row "short fur, belly edge": the pale blue, with the belly's gray as its shade) | Only the sprite draws them. Tinted only, they stayed pale dots on a belly gone gray with the sun behind. | medium
+Ear insides (red) | bare skin | Hide 0.25 / 0.08 (row "hide, ear insides", as Raticate's) | Azumarill, Silver / FireRed: "When it plays in water, it rolls up its elongated ears to prevent their insides from getting wet." So the insides are not the water-repellent coat. Art: flat orange-red with a soft darker lower part, no highlight. HOME: flat pink. | medium (the entry is Azumarill's; no Marill entry names the ears)
+Tail cord (thin black zigzag) | thin flexible tail | Short fur (row "short fur, tail cord", as Raichu's) | Sapphire: "This POKéMON's tail is flexible and configured to stretch." Art and HOME: an even flat black line, no highlight; nothing says it is bare. The sprite draws it in the outline's black with gray corners. | low
+Eyes | eye | Eye (line art) | Art: black ovals with a white catchlight and a blue reflection in the lower half; the sprite paints that reflection in navy. Black, navy and white are in the one row; the mid-blue corner pixels are coat. Closed look checked. | high
+Nose, mouth line, shut eyes' lashes | drawn line | Outline | Navy and black in the sprite. The lighter blues that soften the mouth line and the lashes stay coat: as line they stayed pale on a face gone dark with the sun behind. | high
+Glow | none | 0 | No entry mentions light. | high
+
+Base of the coat: the front is painted in 6 (the lightest full blue), the back in 8; the base is 7, the blue between
+them. With 6 as base the back went navy in the field and nearly black in the cave.
+The palest blue (15: 52 pixels on the ear tops and the ball) is kept as the coat's top shade (KEEP_TOP): left out of
+the row it stayed pale on a body gone dark with the sun behind.
+
+AZUMARILL (#184)
+
+Surface | Made of | Material | Evidence | Confidence
+Blue coat (body, ears' outsides, arms, feet) | the same short water-repellent fur | Short fur -0.2 / 0.05 (row "short fur") | No Azumarill entry describes its surface (Sword: "It spends most of its time in the water. On sunny days, Azumarill floats on the surface of the water and sunbathes."; Platinum / Black / White: "It can spend all day in water, since it can inhale and store a large volume of air."). The material is Marill's (Crystal: "The fur on its body naturally repels water."). Art: flat blue, broad soft pale areas, no highlight; HOME: smooth, no shine. | medium (fur is from the pre-evolution; matte is plain in the art)
+Ball of the tail | the same coat | Short fur (row "short fur") | Art: the coat's blue with one soft pale patch, no highlight. | medium
+White belly (wavy top) | the same coat, white | Short fur (row "short fur, belly") | Crystal / Y: "The bubble-like pattern on its stomach helps it camouflage itself when it's in the water." Emerald: "Its body color and pattern act as camouflage". Art: flat white with a soft gray shadow, no highlight. The sprite paints nearly all of it in the gray (base) and its wavy top in white from the front; the white is kept as its top shade (KEEP_TOP) so it darkens with the belly. | high
+Bubble spots | pigment in the same coat | Short fur (row "short fur, spots") | Same entries. Art: flat white discs. White from the front, the belly's gray from behind; base gray, as the belly's, so both light up and go dark together (with white as base the spots stayed dark gray beside a white belly in the field's back view). | high
+Pale blue pixels round the spots and along the belly's top | blending pixels | Short fur (row "short fur, belly and spot edges", no shades: only tinted, as Parasect's spot edges) | Only the sprite draws them. They are darker than the belly's gray, so they never stay pale on a dark body. | medium
+Ear insides (red) | bare skin | Hide 0.25 / 0.08 (row "hide, ear insides") | Silver / FireRed / SoulSilver: "When it plays in water, it rolls up its elongated ears to prevent their insides from getting wet." Art: flat pinkish red with a soft darker edge, no highlight. HOME: flat pink. | medium
+Tail cord (black zigzag) | thin tail | Short fur (row "short fur, tail cord") | No entry. Art and HOME: flat black, no highlight. Drawn in the outline's black. | low
+Open mouth and tongue (9 pixels, front view) | wet tissue | Mouth 0.8 / 0 | Shared rule. Small; it stays red in every place and does not break up. | high
+Eyes | eye | Eye (line art) | Art: black ovals with a white catchlight. Black, the navy reflection and the white are in the one row; the mid-blue corner pixels are coat. Closed look checked. | high
+Mouth line, shut eyes' lashes | drawn line | Outline | Navy and black in the sprite. The one-pixel nose is drawn in a mid blue and stays coat. | high
+Glow | none | 0 | No entry mentions light. | high
+
+Base of the coat: as Marill's, the blue between the front's 6 and the back's 8.
+Animations: untouched (Marill: idle; Azumarill: idle, alternate-1, alternate-2).
+
+Departures from the starting table: none in the dials. Calls the owner might overrule: ear insides as bare Hide
+rather than Short fur (as Raichu's ear insides are); the tail cord as Short fur (it could be bare Hide); the ball of
+the tail as plain coat although it is an oil-filled float.

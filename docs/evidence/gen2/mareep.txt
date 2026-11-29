@@ -1,0 +1,34 @@
+Mareep line (#179 Mareep, #180 Flaaffy, #181 Ampharos). Pokédex quotes are game text from PokeAPI's species data.
+"Art" is the Sugimori painting, "HOME" the Pokémon HOME render (shape and color only).
+
+== Mareep (#179) ==
+Surface | Made of | Material | Evidence | Confidence
+Fleece (cream: body, head tuft) | a sheep's wool, a whole coat | Fur, large areas (row "fur", -0.1 / 0.05) | Ruby/Sapphire: "MAREEP's fluffy coat of wool rubs together and builds a static charge." Crystal: "It stores lots of air in its soft fur". Silver: "Its fleece grows continually." Art: flat cream, soft shading, no highlight. A whole coat, so -0.1 (at -0.7 a coat turns grainy). Its brown contour and the lines between lobes are line (no step in the palette between the tan and that brown). Base is the tan of the underside: with the cream as base the underside went olive in daylight. | high
+Face and legs (blue) | bare skin | Hide (0.25 / 0.08) | No entry describes Mareep's skin (Flaaffy's is "rubbery", Black 2/White 2). Art: flat blue, one soft paler area on the forehead, no hard highlight; HOME soft. | medium
+Ear and tail bands, black | pigment in the same skin | Hide, own row "hide, black stripes" | Art: black bands with a soft gray streak, as it paints all black; no hard highlight. Sprite: dark gray, paler gray where lit. | medium
+Ear and tail bands, yellow | pigment in the same skin | Hide, own row "hide, yellow stripes" | Art and HOME: flat yellow bands. | medium
+Bulb at the tail's tip (amber, white highlight) | a light-giving organ, like a glass bulb | Light organ (0.5 / 0.5), glow 40 at the white core, 25 and 15 outward | Black 2/White 2: "When cold weather increases static electricity, its wool doubles in size and the tip of its tail glows slightly." Emerald: "The more energy is charged, the more brightly the lightbulb at the tip of its tail glows." Art: a clear ball with a hard white highlight (the only one on the design). "Glows slightly", so far below a lamp's 150 and up. Its tan and brown rim (the wool's colors) is line. | bulb: high; that it glows at rest: medium
+Eyes (black, white catchlight, a gray pixel) | eye | Eye (line art) | Art: black bead eyes with a catchlight. Closed, the lids are black lines. | high
+
+== Flaaffy (#180) ==
+Surface | Made of | Material | Evidence | Confidence
+Skin (pink: face, body, arms, legs, tail, ears) | bare rubbery skin | Hide (0.25 / 0.08) | Black 2/White 2: "Not even downy wool will grow on its rubbery, nonconductive patches of skin that prevent electrical shock." Silver: "Its rubbery hide keeps it from being electrocuted." Ruby/Sapphire: "The bare and slick parts of its hide are shielded against electricity." Art: flat pink, soft broad shading, no highlight anywhere; HOME matte. "Slick" is not painted as a sheen, so plain Hide, not raised. Dark red contour is its darkest shade. | medium
+Wool (white: head, neck ruff) | fleece | Fur, large areas (row "fur", -0.1 / 0.05; seen from behind its own row "fur, from behind", same dials) | Silver: "Its fluffy fleece easily stores electricity." Gold: "patches where even downy wool won't grow." Art: flat white with pale blue-gray shading, no highlight. Contour colors (gray-violet, dark gray) are line: with them as shades white wool goes gray. Front is painted white, back gray; one base for both left the back dark gray in daylight or the front without its white, so the back view has its own row. | high (material); medium (two rows)
+Ear and tail bands, tail stalk (black) | pigment in the same skin | Hide, own row "hide, black stripes" | Art: black bands on ears and tail, soft gray streak, no hard highlight. | medium
+Foot tips (white) | hoof | Hooves (0.7 / 0.05, the dials of Claw and tooth, as on Ponyta) | No entry mentions them. Art and HOME: a white pointed tip on each foot, with a gray shade. 6 to 8 pixels each. | medium-low
+Ball at the tail's tip (blue, white highlights) | the same light-giving organ as Mareep's bulb, not lit at rest | Light organ (0.5 / 0.5), glow 0 | Black/White: "If its coat becomes fully charged with electricity, its tail lights up." It lights only at full charge, so no glow at rest (as Golduck's gem). Art: a clear blue ball with hard white highlights. | body: medium; no glow: medium
+Eyes (white, black, a dark gray corner) | eye | Eye (line art) | Art: black eyes with a catchlight. | high
+
+== Ampharos (#181) ==
+Surface | Made of | Material | Evidence | Confidence
+Skin (yellow) | bare skin, no wool left | Hide (0.25 / 0.08) | No entry describes Ampharos's skin; it is Flaaffy's bare hide all over (Gold, Flaaffy: "it developed patches where even downy wool won't grow"). Art: flat yellow, soft paler areas on arm and thigh, no hard highlight; HOME matte. Brown contour is its darkest shade, as on Pikachu and Electabuzz. | medium
+Belly (white) | the same skin, pale | Hide, own row "hide, belly" | Art: white with soft pale gray streaks, no hard highlight; HOME flat white. Its dark gray edge is line. | medium
+Ear, neck and tail bands (black) | pigment in the same skin | Hide, own row "hide, black stripes" | Art: flat black bands, a soft gray streak on the ear tips. Sprite draws them in the line's black, gray where lit: black wider than a line is band. | medium
+Claws (white, one on each foot) | keratin | Claw and tooth (0.7 / 0.05) | Art and HOME: a white nail on each foot. 3 pixels each; the palette's unused pale gray is the shade. | medium
+Orb at the tail's tip (red, white highlight) | light-giving organ | Light organ (0.5 / 0.5), glow 255 at the white core, 230, 190, 120 at the rim | Black 2/White 2: "The tip of its tail shines so brightly it can be used to send sea-navigation beacons to distant foreign shores." Gold: "The tail's tip shines brightly and can be seen from far away." Silver: "The bright light on its tail can be seen far away." Art: a red ball with a hard white highlight. (Ultra Sun: "it usually keeps the light off": the Black 2/White 2 entry is followed.) | high
+Orb on the forehead (red, white highlight) | the same kind of orb, not lit | "orb, forehead" (0.5 / 0.5, the Light organ's dials), glow 0 | No entry mentions it; every entry about light names the tail. Art paints it exactly like the tail's orb. | body: medium; no glow: medium
+Eye (black round a white pupil) | eye | Eye (line art) | Art: black eye with a white pupil. Closed, lid lines. | high
+
+Departures from the starting table: none in dials. Mareep's glow is 40 ("glows slightly"), below the Light organ row's 180 to 255.
+Flaaffy's ball and Ampharos's forehead orb carry the Light organ dials with no glow. New row names: "hooves" (Ponyta's), "orb, forehead",
+"fur, from behind".
