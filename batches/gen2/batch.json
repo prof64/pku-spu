@@ -1,0 +1,73 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "gen2",
+  "sprites": [
+    {
+      "id": "black2-white2/0185-sudowoodo",
+      "name": "Sudowoodo",
+      "file": "black2-white2/0185-sudowoodo.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0190-aipom",
+      "name": "Aipom",
+      "file": "black2-white2/0190-aipom.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0175-togepi",
+      "name": "Togepi",
+      "file": "black2-white2/0175-togepi.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0176-togetic",
+      "name": "Togetic",
+      "file": "black2-white2/0176-togetic.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0172-pichu",
+      "name": "Pichu",
+      "file": "black2-white2/0172-pichu.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0173-cleffa",
+      "name": "Cleffa",
+      "file": "black2-white2/0173-cleffa.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0174-igglybuff",
+      "name": "Igglybuff",
+      "file": "black2-white2/0174-igglybuff.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0196-espeon",
+      "name": "Espeon",
+      "file": "black2-white2/0196-espeon.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0197-umbreon",
+      "name": "Umbreon",
+      "file": "black2-white2/0197-umbreon.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0169-crobat",
+      "name": "Crobat",
+      "file": "black2-white2/0169-crobat.spu",
+      "note": "Made the approved way."
+    },
+    {
+      "id": "black2-white2/0170-chinchou",
+      "name": "Chinchou",
+      "file": "black2-white2/0170-chinchou.spu",
+      "note": "Made the approved way."
+    }
+  ]
+}

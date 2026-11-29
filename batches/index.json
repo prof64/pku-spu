@@ -1,5 +1,94 @@
 {
  "format": "spu-waiting",
  "version": 1,
- "sprites": []
+ "sprites": [
+  {
+   "id": "black2-white2/0185-sudowoodo",
+   "name": "Sudowoodo",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0185-sudowoodo.spu",
+   "thumb": "gen2/thumbs/black2-white2/0185-sudowoodo.png"
+  },
+  {
+   "id": "black2-white2/0190-aipom",
+   "name": "Aipom",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0190-aipom.spu",
+   "thumb": "gen2/thumbs/black2-white2/0190-aipom.png"
+  },
+  {
+   "id": "black2-white2/0175-togepi",
+   "name": "Togepi",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0175-togepi.spu",
+   "thumb": "gen2/thumbs/black2-white2/0175-togepi.png"
+  },
+  {
+   "id": "black2-white2/0176-togetic",
+   "name": "Togetic",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0176-togetic.spu",
+   "thumb": "gen2/thumbs/black2-white2/0176-togetic.png"
+  },
+  {
+   "id": "black2-white2/0172-pichu",
+   "name": "Pichu",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0172-pichu.spu",
+   "thumb": "gen2/thumbs/black2-white2/0172-pichu.png"
+  },
+  {
+   "id": "black2-white2/0173-cleffa",
+   "name": "Cleffa",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0173-cleffa.spu",
+   "thumb": "gen2/thumbs/black2-white2/0173-cleffa.png"
+  },
+  {
+   "id": "black2-white2/0174-igglybuff",
+   "name": "Igglybuff",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0174-igglybuff.spu",
+   "thumb": "gen2/thumbs/black2-white2/0174-igglybuff.png"
+  },
+  {
+   "id": "black2-white2/0196-espeon",
+   "name": "Espeon",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0196-espeon.spu",
+   "thumb": "gen2/thumbs/black2-white2/0196-espeon.png"
+  },
+  {
+   "id": "black2-white2/0197-umbreon",
+   "name": "Umbreon",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0197-umbreon.spu",
+   "thumb": "gen2/thumbs/black2-white2/0197-umbreon.png"
+  },
+  {
+   "id": "black2-white2/0169-crobat",
+   "name": "Crobat",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0169-crobat.spu",
+   "thumb": "gen2/thumbs/black2-white2/0169-crobat.png"
+  },
+  {
+   "id": "black2-white2/0170-chinchou",
+   "name": "Chinchou",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen2",
+   "file": "gen2/black2-white2/0170-chinchou.spu",
+   "thumb": "gen2/thumbs/black2-white2/0170-chinchou.png"
+  }
+ ]
 }
