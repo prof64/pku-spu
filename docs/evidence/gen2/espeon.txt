@@ -1,0 +1,27 @@
+Espeon and Umbreon (#196, #197): what each surface is and why
+Pokédex quotes are game text from PokeAPI's species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render
+(shape and color only). Dials are finish / body. Rows and dials follow the Eevee line (0133-eevee.py, 0135-jolteon.py)
+and, for the orb, Golduck's and Persian's gem row.
+
+ESPEON (#196)
+Surface | Made of | Material | Evidence | Confidence
+Lilac coat: head, ears' outsides, cheek tufts, body, legs, forked tail | fine velvety short fur | Short fur -0.2 / 0.05 | Diamond/Pearl: "Its fur has the look and feel of velvet." Gold: "It uses the fine hair that covers its body to sense air currents and predict its enemy's actions." Black 2/White 2: "Its fur is so sensitive, it can feel minute shifts in the air and predict the weather...and its foes' thoughts." Art: flat lilac, soft shading, smooth edges, no light patch anywhere. Same row and dials as Eevee and Jolteon. | high
+Far-side legs (each painted in one flat dark mauve: far hind leg in front, far foreleg from behind) | the same coat in the body's shadow | Short fur, own row "short fur, far legs" (Tauros's and Jolteon's row) | Sprite only. | high
+Ear insides: dark navy with a blue streak | the same coat, dark | Short fur, own row "short fur, ear insides" | Art: dark blue-black inside with a lighter blue streak, flat. HOME: flat blue. | high
+Orb on the forehead (red, dark red, white catchlight) | a polished gem | Crystal, gem 1 / 0.6, row "gem, red" (Golduck's row) | Moon: "It unleashes psychic power from the orb on its forehead. When its power is exhausted, the orb grows dull and dark." Art: red with a crisp white highlight, the only highlight on the animal besides the eyes. | high (kind), medium (dials)
+Orb: does it glow? | no light at rest | glow 0 | Diamond/Pearl: "The orb on its forehead glows when it uses psycho-power." Legends Arceus: "When bathed in sunshine, the scarlet orb on its brow glows and builds energy." Both are conditions, not rest; the same call as Golduck's gem. | medium: the owner may want it lit like Persian's jewel (80 / 30)
+Eyes: black pupil and lid, purple iris, gray and white | eye | Eye (line art) | Art: pale lavender eyes with a white highlight. Shut, the near lid is a drawn line (outline). | high
+Nose | drawn black pixel | Outline | One pixel. | high
+Base of the coat | - | color 4 (the front view's lilac), not the more-used color 5 | The front is painted in 4 with the face a step lighter, the back view in 5. With 5 as base the front went dull and speckled in the field; with 4 the front is clean and the back view reads a step darker in the field, with a shadow band under the head. | medium
+
+UMBREON (#197)
+Surface | Made of | Material | Evidence | Confidence
+Black coat (blue-grays): head, ears, body, legs, tail | sleek short fur | Short fur -0.2 / 0.05 | Moon: "With its black fur, it blends into the darkness." Art: flat charcoal with soft shading and no highlight; HOME: smooth and matte. Same row and dials as Eevee and Jolteon. The far legs are painted one step darker and stay in this row. | high
+Yellow rings: forehead, ears, legs, tail | pigment in the same coat | Short fur, own row "short fur, rings" | Art: flat yellow bands, no highlight. Their olive edge at the silhouette is their darkest shade. | high
+Rings: do they glow? | a faint light of their own | glow 12 (olive edge 4) | Black 2/White 2: "When exposed to the moon's aura, the rings on its body glow faintly and it's filled with a mysterious power." Silver: "When darkness falls, the rings on the body begin to glow, striking fear in the hearts of anyone nearby." Ultra Moon: "the rings on its body glow dimly but ominously." Read like Raichu's and Electabuzz's "glow in darkness" entries, which got a faint glow. | medium: Ruby/Sapphire says "The rings on its body glow when it leaps to attack", so the owner may want none at rest
+Eyes: red iris, dark red, cream catchlight, black pupil | eye | Eye (line art) | Art: red eyes with a dark pupil. Ultra Sun: "Even in total darkness, its large eyes can spot its prey clearly!" says nothing of light, so no glow. Shut, the lid is a drawn black line (outline). | high
+Nose, mouth | drawn black lines | Outline | A few pixels. | high
+
+Measured in the cave (rings): any glow at all, from 1 to 40, brightens the cave picture by the same amount (background about
+30 -> 54 of 255) and leaves the rings looking the same; only at 90 did it rise further. Approved Raichu (glow 4 on the coat)
+gives about 63, Persian (gem 80) about 40. So the value 12 was chosen for what the text says ("faintly"), not by eye.

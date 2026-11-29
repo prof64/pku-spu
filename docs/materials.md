@@ -619,6 +619,18 @@ What that pass taught:
 - **Glow only where an entry says so at rest:** Persian's jewel, Kabuto's eyes, Starmie's core, Electabuzz and Magmar faintly, and fire. Clefairy's moonlit wings, Golduck's gem and Dragonair's orbs do not glow at rest.
 - **Metal only where a source says metal:** Kadabra's and Alakazam's spoons, Hypno's ring, Primeape's shackles (from the art). Meowth's coin, Machoke's belt and Kingler's "hard as steel" claw are painted flat and stay dull.
 
+## Part 1, continued: #152 to #201
+
+The first fifty of Gen 2, made the same way on 2026-11-29 (Lanturn and Sunkern were already done). Each line's table is in `docs/evidence/gen2/`. Babies and later stages reuse their Gen 1 relatives' rows (Pichu, Cleffa, Igglybuff, Crobat, Bellossom, Politoed, Slowking, Espeon, Umbreon).
+
+What it added:
+
+- **A back painted a step darker than the front.** Where no one base serves both views (Togetic's white front went gray, or its back got slate patches), the back view gets its own row with the same dials, named "<row>, seen from behind", through a rule with `view="back"`, each with its own view's main shade as base.
+- **Glow:** Ampharos's tail orb (bright), Mareep's bulb and Umbreon's rings (faint), Chinchou's bulbs (soft at rest, bright only on its drawn flash), and the Cyndaquil line's fire. Espeon's and Misdreavus's gems, Flaaffy's ball and Togetic's "glowing down" do not glow at rest.
+- **Wet skin with a source:** Wooper and Quagsire ("slimy", and the art's hard highlights) and the Totodile line use Aquatic skin; Politoed stays Frog skin.
+- **Cotton** (Jumpluff's balls) is -0.1 like large fur: Fluff at -1 broke into speckle.
+- **Unown** is one sprite, the letter A: the game's source has no other letters.
+
 ## Part 2: a general guide
 
 Typical values for the kinds of surface Pokémon are made of. Quotes are game text and name the game.

@@ -1,0 +1,48 @@
+Chikorita line (#152 Chikorita, #153 Bayleef, #154 Meganium), Black 2/White 2 sprites: what each surface is and why
+Pokédex quotes are game text from PokeAPI's species data (the game is named). "Art" is the Sugimori painting
+(refs/art-152, -153, -154), "HOME" the Pokémon HOME render (shape and color only). Dials are finish / body.
+Nothing in the line glows: no entry says any part shines or gives off light. No entry in any game describes the
+skin of any of the three (they speak of the leaf, the buds, the petals, their scent and Meganium's breath), so
+the body is set from the art alone. All three are painted flat and soft; only the eyes carry a highlight.
+In all three the front view is painted in the body's light shade and the back a step darker; the base is the
+darker one, the most used where it shows, both views together (Chikorita 480 to 443, Bayleef 1077 to 478,
+Meganium 1487 to 700).
+
+## Chikorita (#152)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Head, body, legs, tail (pale green) | plain bare skin | hide 0.25 / 0.08 (Hide) | No entry describes the skin. Art: flat pale green, soft shading, one faint paler spot on the brow, no highlight; HOME smooth and soft. Not Bulbasaur's Frog skin: nothing says amphibian; not Plant body: it is an animal that carries a leaf. | material medium; dials medium
+Pale patch on the brow (front view) | the same skin, the art's soft lit spot | hide, highlight (same dials, own row) | Art paints a faint paler spot there. Its color is rare, so in the hide's row it would be left out and stay pale on a head gone dark; as its own row it darkens with the head (as Oddish's brow). | construction: medium
+Leaf on the head, its stalk | a thin leaf | leaves 0.15 / 0.35 (Leaf) | Black 2/White 2: "It uses the leaf on its head to determine the temperature and humidity. It loves to sunbathe." Gold: "A sweet aroma gently wafts from the leaf on its head." Ruby: "CHIKORITA waves its leaf around to keep the foe at bay." Art: flat green with soft darker washes, no highlight: matte. | high
+Midrib (dark green line inside the leaf) | a line in one flat leaf | seams and wrinkles | Art and HOME: one line down the leaf. The same greens along the leaf's edge are its shades. | high
+Buds round the neck (four pixels each) | small closed buds | buds 0.1 / 0.25 (Bud and bulb) | No Chikorita entry mentions them; Bayleef, Black 2/White 2: "The buds that ring its neck give off a spicy aroma that perks people up." Art: small dark green knobs, flat, no highlight. The dark pixel under each is the bud's own shade. | medium
+Toenails (white, gray) | nail | claws and teeth 0.7 / 0.05 (Claw and tooth) | Art: one pale gray-white nail on each foot. Not in any entry. Base is the gray most of them are painted in. | medium
+Open mouth (three pink and red pixels) | wet tissue | mouth 0.8 / 0 | Shared rule. The dark line above it is drawn line (outline). | high
+Eyes (red iris, white, dark rim and pupil) | eye | eye (line art) | Art: large red eyes with a white catchlight. Shut, they are dark lines (outline). | high
+
+## Bayleef (#153)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Head, neck, body, legs, tail (yellow) | plain bare skin | hide 0.25 / 0.08 (Hide) | No entry describes the skin. Art: flat cream yellow, soft shading, no highlight anywhere; HOME smooth. The brown contour is its darkest shade: lit in the field the yellow stays yellow. | material medium; dials medium
+Pale patch on the snout (front view, 6 pixels) | the same skin at its most lit | hide, highlight (same dials, own row) | As Chikorita's brow. | construction: medium
+Leaf on the head | a thin, curved leaf | leaves 0.15 / 0.35 (Leaf) | No Bayleef entry describes it; it is Chikorita's leaf grown (quotes above). Art: flat dull green, soft shading, no highlight. | high
+Leaves round the neck | curled-up, tubular leaves: thick rolls | buds 0.1 / 0.25 (Bud and bulb) | Ruby/Sapphire: "BAYLEEF's neck is ringed by curled-up leaves. Inside each tubular leaf is a small shoot of a tree." Black 2/White 2: "The buds that ring its neck give off a spicy aroma that perks people up." Crystal: "The scent that wafts from the leaves on its neck". Art: flat dark green, soft shading, no highlight: matte. A rolled leaf round a shoot is thick, so a bud's light through (0.25), not a flat leaf's (0.35). | matte: high; bud rather than leaf: medium
+Ribs drawn across each neck leaf | lines in one surface | seams and wrinkles | Art and HOME: a midrib and cross lines on every neck leaf. The same green along a leaf's lit edge stays its shade. | medium
+Toenails (white, grays) | nail | claws and teeth 0.7 / 0.05 (Claw and tooth) | Art: white nails with a gray shade. Not in any entry. | medium
+Eyes (red iris, white, gray shadow, black pupil and lashes) | eye | eye (line art) | Art: red eyes with a white catchlight. Shut, they are lines (hide's dark shade and black). | high
+
+## Meganium (#154)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Head, neck, body, legs, tail (green) | plain bare skin | hide 0.25 / 0.08 (Hide) | No entry describes the skin. Art: flat green with broad soft paler areas on the head and down the neck (the shape catching light), no hard highlight; HOME smooth. | material medium; dials medium
+Pale patch on top of the head and on the lower lip (front view) | the same skin at its most lit | hide, highlight (same dials, own row) | Art: the broad soft pale area on the head. As Chikorita's brow. | construction: medium
+Petals (pink; a step darker from behind and under the neck) | large flower petals | petals 0.2 / 0.25 (Petal, as Venusaur and Vileplume) | Gold: "The aroma that rises from its petals contains a substance that calms aggressive feelings." Ruby/Sapphire: "The fragrance of MEGANIUM's flower soothes and calms emotions." Art: flat pink, soft mottled shading, no highlight: matte. Lines between petals are creases (outline). | high
+Petals' frilled edge (white; pale pink from behind) | the same petals, white along the rim | petals, white edge (petal dials, own row) | Art and HOME: every petal has a white ruffled rim. Its only darker step is the pale pink, so it stays pale in the dark. | high
+Stamens at the flower's center (yellow, front view) | floral organ | flower center 0.2 / 0.25 (Petal) | Not in any entry. Art and HOME: yellow pointed stamens where the neck comes out of the flower, flat. | medium
+Antennae (yellow, knobbed) | stamen-like feelers | antennae 0.2 / 0.25 (Petal dials; a row of their own) | Not in any entry. Art: thin, flat yellow, a darker yellow toward the knobs, no highlight. Set as a flower part. Their brown contour is outline: the stalks are one yellow pixel between two brown ones. | material low; matte high
+Toenails (grays, a white pixel) | nail | claws and teeth 0.7 / 0.05 (Claw and tooth) | Art: gray nails, three on each foot. Not in any entry. | medium
+Open mouth (red) and tongue (pale pink) | wet tissue | mouth 0.5 / 0, tongue 0.5 / 0 (the standard Mouth is 0.8) | The art and HOME show the mouth shut; only the sprite opens it. At 0.8 it broke into specks under the lamp and stayed bright orange in the cave; at 0.5 (as Haunter's mouth and Lickitung's tongue) it is clean and darkens with the head. | medium
+Eyes (yellow iris, white, gray, black pupil) | eye | eye (line art) | Art: yellow eyes with a black pupil and a white catchlight. Shut, they are lines (outline). | high

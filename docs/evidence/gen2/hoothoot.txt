@@ -1,0 +1,33 @@
+Hoothoot line (#163 Hoothoot, #164 Noctowl): what each surface is made of
+Pokédex text from PokeAPI (game named); art = the Sugimori painting, HOME = the 3D render.
+
+#163 Hoothoot
+No entry in any game describes a surface (Black 2/White 2: "It marks time precisely. Some countries consider it
+to be a wise friend, versed in the world's ways."; Gold: "It always stands on one foot."), so every surface is
+set from the art.
+
+Surface | Made of | Material | Evidence | Confidence
+Brown body, wings, tail | body plumage | Feathers -0.2 / 0.05 | Art: flat tan-brown with soft shading and fine speckles, no light patch; HOME flat. | high
+Cream belly and the tuft under it | plumage, paler | Feathers (own row) | Art: flat cream oval, soft edge, no highlight. Row holds only the two creams; the brown edge under it stays with the body. | high
+Black rings and lashes round the eyes, the two crests | black plumage (marking) | Feathers (own row, "feathers, mask") | Art: flat black, no highlight; the sprite paints it black with dark gray as its light. | high
+Beak | horn | Beak 0.4 / 0.05 | Art: pale pink-gray with a lighter upper side. | medium
+Leg and foot | bare bird skin | Dry hide 0.05 / 0.03 | Art: flat pink, rings drawn as lines, no highlight; HOME flat. Gold: "It always stands on one foot." | medium
+Claws | keratin | Claw and tooth 0.7 / 0.05 | Art: white with a gray shade. | medium
+Eyes (red disc, darker rim, pupil; closed: the lid lines) | eye | Eye (line art) | Art: flat orange-red discs with a black pupil, no glow; no entry says they shine. | high
+Glow | none | | No entry mentions light. | high
+
+#164 Noctowl
+Crystal: "Its extremely soft feathers make no sound in flight." Ruby/Sapphire: "its soft, supple wings that make
+no sound in flight." Black 2/White 2: "Its eyes are specially developed to enable it to see clearly even in murky
+darkness and minimal light." (the eyes see in the dark; nothing says they shine).
+
+Surface | Made of | Material | Evidence | Confidence
+Brown head and body | soft plumage | Feathers -0.2 / 0.05 | Crystal: "extremely soft feathers". Art: flat pinkish brown, soft shading, no highlight. | high
+Dark wings and tail | soft flight feathers | Feathers (own row) | Ruby/Sapphire: "soft, supple wings". Art: flat dark brown with drawn feather lines; lines between feathers are creases. | high
+Cream crest, its point between the eyes, the pale rings round the eyes | plumage, paler | Feathers (own row) | Art: flat cream-tan, soft shading. Its brown contour is line (no step in the palette between cream and brown). | high
+Dark triangles on the chest | pigment in the plumage | Feathers (own row, "feathers, chest marks") | Art: flat dark brown triangles on the chest. | high
+Beak | horn | Beak 0.4 / 0.05 | Art: small pink hooked beak, lighter top. The sprite paints it in the crest's cream. | medium
+Legs and feet | bare bird skin | Dry hide 0.05 / 0.03 | Art: flat cream-tan, toe joints drawn as lines, no highlight. | medium
+Claws | keratin | Claw and tooth 0.7 / 0.05 | Art: pale pink-white claws with a light tip. | medium
+Eyes (ring, white, red, brow shadow; closed: lids and lash line) | eye | Eye (line art) | Art: white with a red ring and black pupil; entries speak of sight, not of light. | high
+Glow | none | | "see in the dark" is not giving off light. | high

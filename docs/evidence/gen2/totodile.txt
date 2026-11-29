@@ -1,0 +1,49 @@
+Totodile line (#158 Totodile, #159 Croconaw, #160 Feraligatr): lighting evidence
+Pokédex quotes are game text from PokeAPI's species data. "Art" is the Sugimori painting (refs/art-158.png,
+art-159.png, art-160.png); "HOME" is the Pokémon HOME render, used for shape and color only.
+No entry in any game describes a surface of any of the three: they are all about jaws, fangs, weight and legs.
+Silver's "It is small but rough and tough" (Totodile) is about its temper, not its skin. So every surface is
+set from the art, and from the Squirtle line, the other swimming reptiles (owner-approved): Squirtle and
+Wartortle are Turtle skin 0.5 / 0.08, Blastoise Thick hide 0.4 / 0.06.
+
+== Totodile (#158) ==
+Surface | Made of | Material | Evidence | Confidence
+Skin (blue): head, body, arms, legs, tail | smooth skin of a small crocodile that swims | Turtle skin's dials 0.5 / 0.08, row "aquatic skin" (as Golduck, Lapras; not a turtle) | Black 2/White 2: "It has the habit of biting anything with its developed jaws. Even its Trainer needs to be careful." (nothing on the skin). Art: smooth blue with soft pale patches on the brow, the snout tip and the raised arm, the way Squirtle's skin is painted; no hard highlight. HOME smooth. | medium (that it is smooth skin: high; satin rather than matte: medium-low)
+Palest blue patches (color 2, 2.4%: brow, snout tip, hands) | the same skin at its most lit | same dials, own row "aquatic skin, lit patches" | As painted glints they stayed pale on a dark head with the sun behind; kept in the main row they spread over the back under a lamp. | high
+Chest patch (yellow V, ochre shade) | pigment in the same skin | "aquatic skin, chest" 0.5 / 0.08 | Art: a flat yellow V under the jaw, soft shading, no line of its own material. Own row with the skin's dials. | high
+Spines (red: one behind the head, a row down the back, one on the tail) | hard pointed scutes | Spines 0.4 / 0 (row "spines") | No entry names them. Art: flat red with a soft darker base, no highlight. The table's Spines row is for barbs and horns painted flat. The few pale red pixels are their own row "spines, lit edges". | medium (dials: medium-low)
+Teeth (white, gray) | enamel | Claw and tooth 0.7 / 0.05 | Gold: "Its well-developed jaws are powerful and capable of crushing anything." Art: small white fangs. | high
+Mouth (pinks; its dark corners are drawn in the spines' dark red) | wet tissue | Mouth 0.8 / 0 | Art: flat pink tongue and darker throat. About 25 pixels, so 0.8 did not break into specks. | high
+Eyes (white, gray, red iris) | eye | Eye (line art) | Art: white eyes with red irises. Closed eyes are drawn in the skin's shades. | high
+Nothing glows.
+
+== Croconaw (#159) ==
+Surface | Made of | Material | Evidence | Confidence
+Skin (blue): head, arms, legs, tail, the blue patches in the belly | the same smooth skin as Totodile | "aquatic skin" 0.5 / 0.08 | Black 2/White 2: "Once it bites down, it won't let go until it loses its fangs. New fangs quickly grow into place." (nothing on the skin). Art: smooth blue with soft pale patches on the thigh, foot and arm; no hard highlight. | medium
+Palest blue (color 2, 14 pixels: snout, one hand) | the same skin at its most lit | own row "aquatic skin, lit patches" | As Totodile. | high
+Belly (yellow, wrapping round the body; pale yellow where lit, olive contour) | pigment in the same skin | "aquatic skin, belly" 0.5 / 0.08 | Art: flat yellow with soft shading; the blue patches in it are the body's own blue, so they stay in the skin row. The olive contour is the row's darkest shade (the yellow has a real step above it, and it did not speckle). | high
+Lower jaw (yellow) | the same | "aquatic skin, jaw" 0.5 / 0.08 | Art: flat yellow, soft shading. | high
+Crest on the head, back spines, tail spine (red) | hard pointed scutes | Spines 0.4 / 0 | Art: flat red, a soft lighter streak up each point, no hard highlight. The streak (color 8, 5%) is its own row "spines, lit edges". Base is the darker red the back spines are painted in: with the crest's lighter red as base they went maroon in the field. | medium
+Fangs (white) | enamel | Claw and tooth 0.7 / 0.05 | Gold: "If it loses a fang, a new one grows back in its place. There are always 48 fangs lining its mouth." The palette has no gray and its first color is a green, so the white's shade is the palest blue (as Butterfree's fangs took a pale lavender). | high (the shade color: medium)
+Eyes (white, its blue shade under the brow, red iris, dark red ring) | eye | Eye (line art) | Art: white eye, red iris. | high
+Nothing glows. The mouth is closed: no mouth row.
+
+== Feraligatr (#160) ==
+Surface | Made of | Material | Evidence | Confidence
+Hide (blue): head, body, limbs, tail, the raised plates on arms, thighs and tail | heavy, thick crocodile hide | Thick hide 0.4 / 0.06 (Blastoise's row: the line's skin, heavier and less wet) | Silver: "It is hard for it to support its own weight out of water, so it gets down on all fours." Crystal: "Although it has a massive body, its powerful hind legs enable it to move quickly, even on the ground." Black 2/White 2: "It usually moves slowly, but it goes at blinding speed when it attacks and bites prey." Art: flat mottled blue with broad soft lighter areas on thigh and belly side, plates drawn with lines only, no highlight anywhere. The navy lines between plates are the hide's darkest shade. | medium
+Palest blue (color 3, 3.7%: plate tops, snout tip, a flank patch) | the same hide at its most lit | own row "thick hide, lit patches" | As painted glints the arm plates stayed pale on a dark body with the sun behind. | high
+Belly V (yellow, olive contour and middle seam) | pigment in the same hide | "thick hide, belly" 0.4 / 0.06 | Art: flat pale yellow V with a line down the middle, soft shading. | high
+Lower jaw (yellow) | the same | "thick hide, jaw" 0.4 / 0.06 (Blastoise's row name) | Art: flat yellow. Front paints it pale, back a step darker: base is the darker. | high
+Three crests (red: head, back, tail) | hard pointed scutes | Spines 0.4 / 0 | Art: flat red, a lighter streak up each point, no hard highlight. The streaks (color 7, 5.6%) are their own row "spines, lit edges": kept in the row they turned the crest pink under the lamp, left as glints they stayed pale with the sun behind. | medium
+Claws and fangs (white, gray) | keratin, enamel | Claw and tooth 0.7 / 0.05 | Gold: "When it bites with its massive and powerful jaws, it shakes its head and savagely tears its victim up." Art: white claws on every finger and toe with a gray underside; white fangs. | high
+Eyes (white, gray, yellow iris, olive pupil, two blue pixels of the white's shade) | eye | Eye (line art) | Art: white eye, yellow-orange iris. The white pixel under the eye is a fang. | high
+Nothing glows. The sprite's mouth is closed: no mouth row.
+
+Checks: all three apply "ok" (0 misses in normal, shiny, eyes closed; no unused rows). Bases: skin and hide take
+the shade the back view is painted in (Totodile 4, Croconaw 4, Feraligatr 5); the front is a step lighter and
+no shade lies between. With the lighter one the back fell to navy in the field and washed pale under a side lamp.
+Totodile chest 13, spines 9, mouth 11; Croconaw belly and jaw 13, spines 10; Feraligatr belly 11, jaw 12, spines 9.
+Left as is: with the darker base the front view is a little duller than the art under the studio lamp; the yellow
+and the red stay warmer than the blue in the cave (as Squirtle's belly plate does).
+Calls the owner might overrule: skin at 0.5 / 0.08 and 0.4 / 0.06 (to match the Squirtle line) rather than
+matte Hide 0.25 / 0.08; the red spines at Spines 0.4 / 0 rather than the skin's own dials.

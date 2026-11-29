@@ -1,0 +1,32 @@
+Togepi line: what each surface is made of
+Pokédex text from PokeAPI (pokemon-species 175 and 176, English). Painted art = refs/art-175.png, art-176.png;
+3D model = refs/home-175.png, home-176.png. No entry for either species names the body covering, so the
+coat is set from the painted art alone, as for Clefairy and Chansey.
+
+TOGEPI (#175)
+
+Surface | Made of | Material | Evidence | Confidence
+Eggshell (white, gray in shade) | a hard eggshell, still worn | Hard shell 0.2 / 0 (row "hard shell, egg", as Chansey's egg and Exeggcute's shells) | Black 2/White 2: "It transforms the kindness and joy of others into happiness, which it stores in its shell." Gold: "The shell seems to be filled with joy." Legends Arceus: "frequently mistaken for a moving egg". Painted art: white with one soft gray wash on the lower right, no highlight anywhere; HOME: evenly soft. Dull, solid. (The older hints list guessed polished 0.8 "eggshell" from knowledge; the art shows no sheen.) | high
+Red and blue shapes on the shell | pigment in the shell | Hard shell 0.2 / 0, own rows "hard shell, red marks", "hard shell, blue marks" | Painted art: flat red and blue rings with a darker edge, no relief, no highlight. The white inside each ring is shell. | high
+Body: head with its five spikes, arms (cream) | a short, smooth coat | Short fur -0.2 / 0.05 | No entry names skin or fur. Painted art: flat soft cream with a mottled wash and broad soft shadow, no highlight; smooth-edged, no tufts. HOME: evenly soft. Matte, like Clefairy's and Chansey's coats. | medium (bare skin, Hide 0.25 / 0.08, is the other reading)
+Feet (cream, painted in shadow) | the same coat | Short fur -0.2 / 0.05, own row "short fur, feet" (as Chansey's) | Painted art: the body's cream, darker under the shell. The sprite paints them almost wholly in the coat's tan shade, so that is their base. | medium
+Brown zigzag along the shell's broken edge, slate pixels on its rim | drawn line where the head sits in the shell | Outline | The art draws the broken edge as line. White has no step down to the brown; with the slate as the shell's darkest shade its whole shaded side went slate in a field. | high
+Mouth inside | wet tissue | Mouth 0.8 / 0 | Shared rule. Painted art: open mouth, pink inside. One dark red on the sprite. | high
+Eyes | eyeball | Eye (line art) | Painted art: black ovals with a white catchlight. On the sprite each is a dark ring (tan, brown, black) around a catchlight painted in the body's cream; all of it, and the shut eyes' lines, in the one row. | high
+
+Nothing glows. Shell base is its gray (color 4): most of both views together; the front's white is its lit side.
+
+TOGETIC (#176)
+
+Surface | Made of | Material | Evidence | Confidence
+Body: head and its three spikes, neck, body, arms, feet (white) | a short, smooth, downy coat | Short fur -0.2 / 0.05 | Diamond/Pearl: "It is said to appear in front of kindly people to scatter a glowing down called 'joy dust.'" (the only text on its covering: down). Painted art: white with broad soft gray-green shadows and soft pale bands, no hard highlight; smooth-edged, no tufts. HOME: evenly soft. Matte. Fluff (-1 / 0.2) is for tufts; a whole body at a strong fuzz turns grainy. | medium
+Wings (white) | the same coat | Short fur (in the coat's row) | Silver: "It can float in midair without moving its wings." Crystal: "Although it does not flap its wings very much, it can stay up in the air". Painted art: the body's white, smooth, shaded as softly as the body, opaque, no feather lines. | medium
+Red and blue shapes on the belly | pigment in the coat | Short fur, own rows "short fur, red marks", "short fur, blue marks" | Painted art: flat red and blue rounded triangles with a paler middle, no relief. | high
+Gray line: lit-side contour, between the head's spikes, the loop inside each wing, between the toes, the shut mouth | drawn line; overlapping pieces | Outline | One pixel wide everywhere on the sprite. The palette has no step between the pale coat and this gray: as the coat's darkest shade it grayed and speckled the lit side under a lamp. | medium
+Eyes | eyeball | Eye (line art) | Painted art: small dark ovals with a catchlight. On the sprite each is one pixel wide: a gray top over two black pixels; shut, a short lid line. | high
+Mouth | (drawn as a line) | Outline | The art paints an open pink mouth; the sprite draws only a gray smile line. | high (for this sprite)
+
+Nothing glows at rest: the Diamond/Pearl entry says the scattered down glows, not the body, and no entry says the body or wings shine.
+Coat base is its gray-green (color 3): the back view is painted almost wholly in it (646 pixels against 612 of white, mostly in front). With the step between (color 4) or white as base, the back fell to dark slate patches in a field. The cost: under a lamp from the front the white front reads a shade grayer than the art.
+
+No departure from the starting table in either sprite.

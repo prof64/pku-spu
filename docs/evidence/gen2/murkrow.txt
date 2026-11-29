@@ -1,0 +1,44 @@
+MURKROW and SLOWKING: evidence for the lighting (Black 2/White 2 sprites)
+Pokédex quotes are game text from PokeAPI's species data. "Art" is the official painted artwork
+(refs/art-198.png, art-199.png); "HOME" is the Pokémon HOME render (shape and color only).
+The two are not one line; each was decided on its own. Slowking follows the filed Slowpoke and Slowbro.
+
+#198 MURKROW
+Surface | Made of | Material (finish/body) | Evidence | Confidence
+Hat-shaped crest, head, body, tail (dark blue) | body plumage | Feathers -0.2/0.05 | No entry describes the plumage (Black 2/White 2: "If spotted, it will lure an unwary person into chasing it then lose the pursuer on mountain trails."). The entries about shine are about what it collects, not about itself ("This POKéMON shows strong interest in anything that sparkles or glitters.", Ruby). Art: flat dark blue, soft shading, paler drawn streaks on the tail (feather texture), no highlight anywhere. HOME flat. Matte, like Spearow; not Pidgeot's glossy row. | high
+Face under the hat's brim (darkest blue) | the same plumage in the brim's shadow | Feathers (same row) | Art and HOME: the face is the same blue as the rest; the sprite paints it one step darker. Kept in the one row as shade, not a marking. | medium
+Lines between the hat's spikes and the tail's feathers | lines | Outline | Overlapping tufts and feathers: one-pixel strokes of the darkest blue there. | high
+Red band at the root of the tail | plumage, red | Feathers, tail band -0.2/0.05 | Art: a short red stub joining tail and body, painted flat. No entry names it. Given the dials of the plumage it sits in. | low
+Beak (both halves) | horn | Beak 0.4/0.05 | Art: pale yellow, a lighter upper side, no hard highlight. Base is the mid yellow most of it is painted in. | medium
+Legs and toes | bare bird skin | Dry hide, legs 0.05/0.03 | Art: flat pale yellow with drawn scutes; HOME flat. | medium
+Claws (one white pixel per toe) | keratin | Claws and teeth 0.7/0.05 | Art: small white-gray claws. The white's shade is the palette's unused first color (a pale gray in the normal and the shiny palette). | medium
+Inside of the beak (seen when the lower half drops) | wet tissue | Mouth 0.8/0 | Sprite: red behind the lower half of the beak, both views. Art shows the beak shut. | medium
+Eye (red ring, white, red pupil, pale pink and dark red of the ring) | eye | Eye (line art) | Art: red-ringed white eye with a red pupil. Closed: black lines on the face. | high
+Glow | none | 0 | No entry says any part gives off light. | high
+
+#199 SLOWKING
+Surface | Made of | Material (finish/body) | Evidence | Confidence
+Body, arms, legs, tail (pink) | plain bare skin | Hide 0.25/0.08 | Same animal as Slowpoke and Slowbro ("When its head was bitten, toxins entered SLOWPOKE's head and unlocked an extraordinary power.", Silver). No entry names the skin. Art: flat soft shading, no highlight. Same row as the filed Slowpoke and Slowbro. | medium
+Muzzle (cream) | the same skin, paler | Hide, muzzle 0.25/0.08 | Art: flat cream, soft shading under the lip. | medium
+Belly (cream, ribbed) | the same skin, paler, grooved | Hide, belly 0.25/0.08 | Art: cream belly with thin drawn lines, painted flat. Ribs are drawn a step darker and stay the belly's own shades (as on Slowbro). | medium
+Frill round the neck, red sections | the same skin, red | Hide, frill red 0.25/0.08 | Art: stiff fluted collar in red and white sections, painted flat, no highlight. No entry names it; it is part of the body, so skin, not cloth. | low
+Frill, white sections | the same skin, white | Hide, frill white 0.25/0.08 | Same. White with light gray; one gray pixel of it in shadow under the chin. | low
+Shellder on the head (gray spiral shell, horns, spikes) | bivalve shell | Hard shell 0.2/0 | "this POKéMON apparently forgets everything it has learned if the SHELLDER on its head comes off." (Ruby); "Being bitten by Shellder gave it intelligence comparable to that of award-winning scientists." (Black 2/White 2). Art: dull pale gray, speckled, soft shading, no highlight. Same row as Slowbro's and Cloyster's shell. Black lines between whorls stay outline. | high
+Red gem in the front of the shell | a polished stone | Gem, red 1/0.6 | Art: a round red jewel with a white catchlight and a dark rim, the only highlight on the whole animal. No entry mentions it, so no glow. Same row as Golduck's gem. | medium
+Teeth (two, under the upper lip) | enamel | Claws and teeth 0.7/0.05 | Art: two small white teeth pointing down from the lip. | high
+Claws (one per foot; the hand's from behind) | keratin | Claws and teeth 0.7/0.05 | Art: white claws. Their contour is drawn in dark gray (as on Slowbro's back view). | high
+Slowking's eyes (white, gray edge, pupils) | eye | Eye (line art) | Art: round white eyes with dot pupils. Closed: lines on the skin. | high
+The Shellder's eyes, seen from behind (white, black pupil) | eye | Eye (line art) | Sprite, back view: two slanted white eyes low on the shell that blink. The brows are outline. | high
+Glow | none | 0 | "It has full control of its psychic powers." (Sun): nothing gives off light at rest. | high
+
+CHOICES WORTH A SECOND LOOK
+- Murkrow's plumage is matte Feathers although it is a crow: no entry or art gives it a sheen.
+- Murkrow's face is the plumage row's darkest shade (brim shadow), not a separate dark marking.
+- Murkrow's red tail band is called feathers; nothing official says what it is.
+- Slowking's frill is Hide (skin), not Cloth.
+- Slowking's gem is polished (Gem, red 1/0.6) on the art's catchlight alone; its white catchlight is left
+  out of the row's shades (with white in the row the gem washed out to pale pink under the studio lamp).
+  It stays vivid red in the cave and with the sun behind, as a stone that lets light through does.
+- Muzzle base is the middle cream: with the lightest as base the muzzle fell to ochre in the field.
+- Hard shell (body 0) reads about a step darker than the art in the field, as Slowbro's does.
+- White eyes turn gray under the studio lamp and in the cave (line art is only tinted), as on Slowbro.

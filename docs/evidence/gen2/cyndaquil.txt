@@ -1,0 +1,50 @@
+Cyndaquil line (#155, #156, #157): Black 2/White 2 battle sprites. Pokédex quotes are game text from PokeAPI's
+species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render (shape and color only).
+Only the fire glows. Rows and dials match the finished fire-and-fur relatives (Vulpix, Ponyta, Pikachu, Magmar).
+
+CYNDAQUIL (#155)
+
+Surface | Made of | Material | Evidence | Confidence
+Blue-green back and head top | a sleek short coat | Short fur -0.2 / 0.05 | No Cyndaquil entry names its covering; its evolution's does: Quilava, Silver: "This POKéMON is fully covered by nonflammable fur." Art: smooth clean edge, flat soft shading; the paler area on the crown is a broad soft patch (shape catching light), no hard highlight. HOME: smooth and matte. | medium
+Cream face, belly and limbs | the same coat, paler | Short fur (own row) | Art: flat cream with soft tan shading, no highlight. | medium
+Fire on the back | fire | Flame 0 / 0, glow 245 (yellow core), 220, 195, 180 (red tongues) | Black 2/White 2: "It has a timid nature. If it is startled, the flames on its back burn more vigorously." Ruby/Sapphire: "CYNDAQUIL protects itself by flaring up the flames on its back." The sprite draws the fire lit at rest. | high
+Toe claws (white and gray, 6 pixels) | keratin | Claw and tooth 0.7 / 0.05 | Art: small gray nubs at the tips of the hind feet, too small to show a highlight; the sprite paints them white with a gray shade. Standard value kept. | medium
+Shut eyes | a drawn line | Outline | Art, HOME and sprite: the eyes are always shut, a slanted stroke. The sprite's "eyes open" and "eyes closed" drawings are identical. | high
+Glow of the body | none | 0 | No entry says the body shines; only the fire is a light. | high
+
+QUILAVA (#156)
+
+Surface | Made of | Material | Evidence | Confidence
+Dark blue back, head top, ears | a sleek short coat | Short fur -0.2 / 0.05 | Silver/SoulSilver: "This Pokémon is fully covered by nonflammable fur. It can withstand any kind of fire attack." Violet: "The fur covering this Pokémon's body never burns, no matter what." Art: smooth edges, flat shading, no highlight. HOME: matte. | high
+Cream face, belly and legs | the same coat, paler | Short fur (own row) | Same entries ("fully covered"). Art: flat cream, the lower body a darker tan painted as soft shading. | high
+Ear insides (red) | the same coat inside the ear | Short fur (own row: red, with the navy edge of the hollow as its dark shade) | Art: one flat red inside a blue rim. With the red alone as its only shade the hollow stayed bright red on a head gone dark. | medium
+Fire on the head and the rump | fire | Flame 0 / 0, glow 245, 220, 195, 180 | Black 2/White 2: "It intimidates foes with the heat of its flames. The fire burns more strongly when it readies to fight." Gold: "it will attack with the fire on its back." | high
+Eye (black rim, white, red iris, orange lower iris, gray corner) | eye | Eye (line art) | Art: red iris, white, black rim. No entry or art shows glowing eyes. Shut, it is black line on the blue. | high
+Glow of the body | none | 0 | No entry says the body shines. | high
+
+TYPHLOSION (#157)
+
+Surface | Made of | Material | Evidence | Confidence
+Dark blue back, head top, tail | a sleek short coat | Short fur -0.2 / 0.05 | Silver: "It rubs its blazing fur together to cause huge explosions." Quilava, Silver: "fully covered by nonflammable fur." Art: smooth edges, flat soft shading, no highlight. HOME: matte. | high
+Cream face, chest, belly, limbs | the same coat, paler | Short fur (own row) | Same entries. Art: flat cream with broad soft paler patches on belly and thigh (shape, not sheen). | high
+Collar of fire | fire | Flame 0 / 0, glow 245, 220, 195, 180 | Black 2/White 2: "It attacks using blasts of fire. It creates heat shimmers with intense fire to hide itself." Ruby/Sapphire: "its intensely hot flames". | high
+Fangs (white, 1 or 2 pixels each) | enamel | Claw and tooth 0.7 / 0.05 (the palette has no gray: the unused first color, a pale gray in both palettes, is the shade) | Art: two upper and two lower fangs in the open mouth. | high
+Mouth interior and tongue | wet tissue | Mouth 0.5 / 0 (not 0.8) | Art: wide open mouth, dark red inside with a pink tongue, painted flat. A big open mouth: at 0.8 it went near black under the studio lamp; 0.5 keeps the red. | medium
+Eye (black, brown lid, white, red iris) | eye | Eye (line art) | Art: red iris, white corner. Shut, a drawn line. | high
+Tan flecks drawn inside the fire (12 pixels, front view) | drawn marks | Outline | Not a surface; left as painted. | medium
+Glow of the body | none | 0 | Gold: "If its rage peaks, it becomes so hot that anything that touches it will instantly go up in flames": only when enraged, and heat, not light. Crystal: "heat from its body causes the air around it to shimmer": heat haze, not a glow. | high
+
+Notes on the rows
+- Base of the cream coat: Cyndaquil's front is painted in the pale cream and its back view in the tan, so
+  the shade between them is the base; Quilava's belly and forelegs are in the middle cream; Typhlosion is
+  mostly the pale cream (the whole front), and with the back view's darker cream as base the front went tan
+  under the lamp, so its base is the pale cream.
+- Base of the blue coat: Cyndaquil the mid blue; Quilava and Typhlosion the darker blue, which the back
+  view is painted in. Typhlosion's pale blue is under 7% of the coat but a broad band along the head's top,
+  so it stays in the row (KEEP_TOP): left out, it stayed pale on a head gone dark with the sun behind.
+- Fire: each fire has two drawings of the same size that swap every 3 ticks, one with the yellow core and
+  one without. The glow is set by color, so it already follows the drawn flicker; job.flicker would set
+  every drawing to 1.0 and is not called.
+- Typhlosion's large blue back shows a light grain in the cave at Short fur's -0.2. The standard value is
+  kept so the line matches its relatives; -0.1 was tried and is a little smoother.
+- Animations are untouched.

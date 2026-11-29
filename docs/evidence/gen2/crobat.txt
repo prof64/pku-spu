@@ -1,0 +1,31 @@
+Crobat and Chinchou: what each surface is made of, and why
+Sources: Pokédex text from PokeAPI species data (every game, English); the Sugimori art (refs/art-169, art-170);
+the Pokémon HOME renders (refs/home-169, home-170); the Black 2/White 2 sprites read pixel by pixel.
+Related filed sprites matched: Zubat and Golbat (Crobat's line), Aerodactyl (a wing's outer side), Lanturn (Chinchou's line).
+
+CROBAT (#169)
+
+Surface | Made of | Material (finish / body) | Evidence | Confidence
+Body, ears, feet, the arm and fingers of each wing (purple) | bare skin | Hide (0.25 / 0.08), the row of Zubat and Golbat | Same animal as Zubat (Ultra Moon, Zubat: "Their skin is so thin that they'll be burned if sunlight hits them."). Crobat's own entries name no surface. Art: flat purple with soft darker shading low on the body, no highlight anywhere. | medium
+Wing membrane, inner side (teal, two shades) | thin skin stretched between the fingers | Bat wing, as "wing membrane" (0.3 / 0.3), Golbat's row | Sapphire: "wings that barely make a sound." Art: flat teal panels, a darker fold line in each, no highlight. Lights up a little with the sun behind. | medium
+Finger lines across the pale membrane (dark teal, one pixel wide) | drawn line | Outline row | The wing is panels of skin between the fingers, so the lines are creases (as on Golbat). Only in the four pictures that draw them. | high
+A wing seen from its outer side (the pictures with no teal: front lower wings at rest, back upper wings, the down-stroke) | the same membrane, skin-colored side; arm and membrane drawn as one purple sheet | "wing membrane, outer side" (0.3 / 0.2), Aerodactyl's row | Art: the lower left wing, seen from above, is plain purple like the body. Less light through than the teal side, as Aerodactyl's file found. | low (which purple is arm and which is membrane is not drawn apart)
+Teeth (white, two grays in the gaps) | tooth | Claw and tooth (0.7 / 0.05) | Ultra Sun: "Its fangs are so sharp, if it bites you in the dark and sucks your blood, you won't notice any pain". Art: a row of plain white teeth. | high
+Eyes (yellow, ochre corner, red pupil; front view) | eye | Eye (line art) | Art and HOME render: yellow eyes with small red pupils. The shut eye is drawn in the hide's own colors and stays hide. | high
+Nothing on Crobat gives off light: no glow.
+
+CHINCHOU (#170)
+
+Surface | Made of | Material (finish / body) | Evidence | Confidence
+Body and the two small feet (blue) | smooth fish skin | Fish skin (0.15 / 0.08), Lanturn's row | Emerald: "It lives in depths beyond sunlight's reach." No entry calls the skin wet or slimy. Art: one soft pale patch on the brow, no hard highlight. | medium
+Antenna stalks (blue, a step lighter) | the same skin on a thin stalk | "fish skin, antenna" (0.4 / 0.08), Lanturn's row | Crystal: "Its antennae, which evolved from a fin". Art: a pale line along the top of each stalk. Dials taken from Lanturn's approved file. | medium
+Side fins (pale blue, blue where they join the body) | thin fin skin | Fin (0.3 / 0.15), Lanturn's row | Art: pale gray-blue, flat and soft, no highlight. | medium
+Bulb at the end of each antenna, at rest (yellow, paler core, brown rim) | light organ | Light organ (0.5 / 0.5), glow 80 at the core down to 15 at the rim | Ultra Sun: "Its two antennae glow softly to lure in prey". Moon: "It flashes lights on its antennae to communicate". Art: yellow drops with a near-white round core. Softer than Lanturn's 255 because the text says "softly". | high (that it glows); medium (how much)
+The same bulb in its flash picture (pale yellow, white core) | the light at its brightest | "light organ, flash" (0.5 / 0.5), glow 255 at the core down to 90 at the rim | Silver: "its only means of communication is its constantly flashing lights." Ultra Moon: "Chinchou blink their shining antennae at one another". The sprite draws the flash itself. | high
+The same bulb in its dim picture (ochre) | the light nearly out | "light organ, dim" (0.5 / 0.5), glow 25 and 15 | The sprite draws the bulb ochre between flashes. Its brown rim is drawn line here: as shades it spread in brown patches over the dim bulb in the cave. | medium
+Eyes (yellow, black cross pupil, brown rim and lid lines; front view) | eye | Eye (line art) | Art and HOME render: yellow eyes with cross-shaped pupils. Eyes do not glow: no entry says so. | high
+Mouth (one red pixel, front view) | wet tissue | Mouth (0.8 / 0) | Art: a tiny open pink mouth. | medium
+Electricity is discharged only in attack (Black 2/White 2: "It discharges positive and negative electricity from its antenna tips to shock its foes."): nothing but the bulbs glows.
+
+Looks checked: Crobat normal, shiny, eyes closed (both views, every wing picture); Chinchou normal, shiny, eyes closed
+(both views; bulbs at rest, flashing and dim). 0 misses in every look.

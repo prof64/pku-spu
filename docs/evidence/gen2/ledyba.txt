@@ -1,0 +1,34 @@
+LEDYBA LINE (#165 Ledyba, #166 Ledian): what each surface is made of, and why
+
+No Pokédex entry of either species describes a surface (they are about scent, swarms and starlight), so
+every row is set from the painted art, with the finished bug sprites (Beedrill, Scyther, Butterfree) as the
+reference for row names and dials. Nothing glows.
+
+== Ledyba (#165) ==
+Surface | Made of | Material | Evidence | Confidence
+Head and wing cases (red-orange) | a ladybug's hard shell | Insect shell 0.45 / 0 | No entry names the shell. Sun: "The pattern on their backs differs slightly from one to another." Art: a soft pale patch on top of the head, and a gray sheen band on the black spot; HOME: smooth. Same row as Beedrill's body and Scyther's. Base is the darker red most of the back is painted in; the orange on top of the head is kept as the row's top shade (KEEP_TOP), or it stayed bright on a head gone dark with the sun behind. | medium
+Black spots on the back | pigment in the same shell | Insect shell, spots (shell dials, no shades) | Art: flat black with one gray sheen band. The sprite draws them flat black (three gray pixels on the one spot the front view shows, left as painted). With the gray as a shade, a lamp put hard gray wedges on the big spots of the back, so light only tints them. | medium
+Antennae (thick, black, gray lit side) | the same hard shell | Insect shell, antennae 0.45 / 0 (black with its gray) | Art: black with a gray-blue streak along each. Same treatment as Beedrill's black limbs. | medium
+Underside and face (cream) | soft underside | Insect body, belly 0.2 / 0.05 | Art: flat cream, soft shading, no highlight; HOME: matte. Base is the tan between the pale front and the olive the back view paints the chin in. | high
+Line down the belly | seam on one surface | Seams and wrinkles | Art: one thin line down the middle of the belly. | medium
+Six fists (white, gray shading) | round soft knobs | Insect body, hands 0.2 / 0.05 | Ruby/Sapphire: "LEDYBA secretes an aromatic fluid from where its legs join its body." (nothing on the surface). Art: off-white balls with flat soft gray shading, no highlight. The dark gray contour is the row's darkest shade, so the fists darken with the body. | medium
+Arms (blue-violet, thin) | soft limbs | Insect body, limbs 0.2 / 0.05 | Art: flat periwinkle, one darker shade, no highlight. (Beedrill's black limbs are shell because its art paints a lit side on them.) | medium
+Eyes (white, gray ring, black pupil, catchlight) | eye | Eye (line art) | Art: white with a black pupil and white catchlight. Includes the gray rim that shows past the eye picture on the head, and the sliver seen from behind. | high
+
+== Ledian (#166) ==
+Surface | Made of | Material | Evidence | Confidence
+Head, back, tops of the wing cases, feet (red) | hard shell | Insect shell 0.45 / 0 | No entry names the shell. Art: a soft pale patch on the upper left of the head and a pale streak on each red foot; HOME: smooth. The pink top shade is kept in the row (KEEP_TOP) for the same reason as Ledyba's. | medium
+Black spots: forehead, back of the head, wing cases | pigment in the same shell | Insect shell, spots (shell dials, no shades) | Diamond/Pearl/Black 2/White 2: "When more stars appear at night, the patterns on its back grow larger." SoulSilver/Y: "The spot patterns on its back grow larger or smaller depending on the number of stars in the night sky." Pattern, not light: no glow. Drawn flat black. | high
+Antennae, neck, arms, legs (black, gray lit side) | the same hard shell, thin | Insect shell, limbs 0.45 / 0 | Art: dark gray limbs with a soft lighter side. Same row as Beedrill's limbs. | medium
+Belly and face (yellow) | soft underside | Insect body, belly 0.2 / 0.05 | Art: flat yellow-cream, soft shading, no highlight. | high
+Line down the belly | seam on one surface | Seams and wrinkles | Art: one thin line down the belly. | medium
+Inside of the raised wing cases (yellow) | the underside of a hard shell | Wing case underside 0.15 / 0 (new name; the dials of Belly plate, "the pale underside of a shell") | Art: flat cream with no highlight; hard, so solid. | medium
+Four fists (white, gray shading) | gloved hands | Insect body, hands 0.2 / 0.05 | Moon: "In battle, it throws punches with all four arms." Art: white with flat gray shading; a highlight cannot be read on white, so matte. | medium
+Wings (pale gray-white) | thin insect wing | Insect wing 0.4 / 0.3 | Gold/X: "When the stars flicker in the night sky, it flutters about, scattering a glowing powder." Ultra Moon: "It flies through the night sky, sprinkling sparkly dust." The powder glows when scattered in flight at night, not the wing at rest: no glow. Art: pale greenish white, flat; HOME: translucent white. Same dials as Beedrill's and Scyther's wings. | medium
+Eyes (blue, navy, white catchlight) | eye | Eye (line art) | Art: large blue eyes with a white catchlight. Both eyes in front, the one at the edge from behind. Eyes closed is drawn the same as open in this sprite. | high
+
+Calls the owner might overrule
+- Shell at 0.45 rests on the related bugs and on soft patches in the art, not on any Pokédex text; matte hide-like 0.2 would be the other reading.
+- Spots are tint-only (no gray sheen under a lamp), unlike Beedrill's black bands.
+- Ledian's "glowing powder": no glow given.
+- Ledian's wings stay paler than the body in the cave (light through, as on Beedrill).

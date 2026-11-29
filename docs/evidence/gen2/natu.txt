@@ -1,0 +1,52 @@
+Natu line: evidence for every surface
+=====================================
+Pokedex text is game text from PokeAPI (pokemon-species 177 and 178). "Art" is the Sugimori artwork
+(refs/art-177.png, art-178.png); "HOME" the Pokemon HOME render (refs/home-177.png, home-178.png; shape and
+color only). No entry of either species names a material or says that any part shines or glows at rest, so
+nothing glows and every dial is the standard table's value for what the part is. Related finished files
+followed: 0016-pidgey, 0083-farfetch-d, 0144-articuno (rows "feathers", "feathers, <part>", "beak",
+"dry hide, legs", "claws and teeth", "eye (line art)", and their dials; a painted-black row with no shades as
+Farfetch'd's brow mark).
+
+#177 Natu
+Surface | Made of | Material | Evidence | Confidence
+Green ball of a body | body plumage | Feathers -0.2 / 0.05 ("feathers") | "Because its wings aren't yet fully grown, it has to hop to get around." (Gold, LeafGreen, HeartGold, X): a small bird. Art: flat green, one broad soft lighter patch on top (the ball catching light, which the sprite's shades already paint), no hard highlight; HOME the same. | high
+Yellow patch at the root of the wing | wing plumage | Feathers ("feathers, yellow") | Art: flat yellow, soft shading, no highlight. | high
+Red bars of the wing, red tail feathers, the red crest feather | plumage | Feathers ("feathers, red") | "NATU cannot fly because its wings are not yet fully grown." (Ruby). Art: flat pink-red, soft shading, no highlight. The black lines between the tail feathers are creases. | high
+Black of the wing between the red bars | pigment in the plumage | Feathers, own row with no shades ("feathers, black bars": drawn black, light only tints it) | Art and HOME: black bands across the wing with red bars between. Black wholly inside the wing is the bars; black on its edge stays outline. | high
+Beak | horn | Beak 0.4 / 0.05 | "...hop onto branches to peck at shoots." (Silver, FireRed, SoulSilver, Y). Art: yellow with a soft lighter top, darker underside, no hard highlight. | medium
+Legs and toes | bare bird skin | Dry hide 0.05 / 0.03 ("dry hide, legs") | Art: flat red, soft shading, no highlight; HOME flat. | medium
+Claws | keratin | Claw and tooth 0.7 / 0.05 | Art: white claws with a gray shade. Sprite: white with the palette's light gray. | medium
+Eyes (near eye, and the far eye at the head's edge) | eye | Eye (line art) | "It is always staring at something." (Gold). White, gray catchlight, pupil and the dark green lid line in one row; the closed lids too. | high
+Glow | none | | No entry says any part gives off light. | high
+
+#178 Xatu
+Surface | Made of | Material | Evidence | Confidence
+Green head and body | body plumage | Feathers -0.2 / 0.05 ("feathers") | No entry describes the plumage (Black 2/White 2: "This odd Pokemon can see both the past and the future. It eyes the sun's movement all day."). Art: flat green, a broad soft lighter patch on the head, no hard highlight; HOME the same. | high
+Paler face patch on the chest | pigment in the plumage | Feathers, own row ("feathers, chest face") | Art: a paler green face shape on the chest, flat. | high
+Two red eye marks on the chest | pigment (a pattern, not eyes) | Feathers, own row ("feathers, chest eyes") | Art: two flat pink-red eye shapes with a dark rim and a pupil dot; "In South America, it is said that its right eye sees the future and its left eye views the past." (Silver) is about its real eyes. Shaded as plumage, not kept as line art. | medium
+Gold bars round the lower body (three on a male, two on a female) | pigment in the plumage | Feathers, own row ("feathers, bars") | Art: flat yellow-orange bars on the green. The sprite paints them in one gold; the palette's brown under it is the row's shadow shade so they darken with the body (with one shade they stayed bright with the sun behind). | high (feathers), medium (the added shadow shade)
+Black jagged collar, black strip down the front, black hem of the wings | black plumage | Feathers, own row with no shades ("feathers, black": light only tints it) | Art: flat black collar and hem, no gray highlight. The strip down the front shows only when the wings open; nothing official describes it. | high (collar, hem), low (strip)
+White wings | wing plumage | Feathers ("feathers, white") | Art: white, soft blue-gray shading, drawn lines between the long feathers, no highlight; HOME flat white. Lines between the feathers are creases. | high
+Red band above the hem, red stripe at the shoulder | pigment in the wing plumage | Feathers, own row ("feathers, wing band") | Art: flat pink-red band and shoulder stripe. | high
+Yellow inside the shoulder stripe | pigment in the wing plumage | Feathers, own row ("feathers, wing stripe") | Art: flat yellow-orange inside the red stripe. | high
+Two long red plumes from the back of the head | long feathers | Feathers ("feathers, red") | Art: flat pink-red ribbons, soft shading, no highlight; HOME flat. | medium (nothing official says what they are; they are drawn like Natu's crest feather)
+Beak | horn | Beak 0.4 / 0.05 | Art: yellow-orange with a darker underside and tip, no hard highlight. | medium
+Legs and toes | bare bird skin | Dry hide 0.05 / 0.03 ("dry hide, legs") | Art: flat red; HOME flat. | medium
+White toe tips | keratin | Claw and tooth 0.7 / 0.05 | Art and HOME: each foot ends in a white pointed tip. | medium
+Eyes | eye | Eye (line art) | "XATU is known to stand motionless while staring at the sun all day long." (Sapphire). White, grays, pupil and the dark green lid line in one row, both views, open and closed. | high
+Glow | none | | Its powers are foresight ("It has the enigmatic power of foreseeing the future.", Emerald); no entry says any part gives off light. | high
+
+Departures from the starting table: none (every row is a standard material with its dials).
+Choices of shades and base worth knowing:
+- Xatu "feathers, white": base is the light gray, not the white most of it is painted in. With white as base
+  the shaded near wing went mid gray in daylight (field); with the light gray it stays as painted.
+- Xatu "feathers": base is the green between the light head (front) and the dark body.
+- Xatu "feathers, bars": the art uses one gold; the palette's brown was added below it as its shadow shade.
+- The gray edge down the left of Xatu's front body, and the dark gray rim of its claws and chest eye marks, are outline.
+Calls the owner might overrule:
+- Xatu's chest eye marks shaded as plumage rather than kept as drawn like real eyes;
+- the black strip down Xatu's front taken as black plumage (it could be read as shadow between the wings);
+- Xatu's plumes as Feathers rather than bare skin or ribbon (no source says);
+- the spread-wing frames of Xatu's idle show a few stray pixels on the rotated wings in the "misses" view;
+  at rest every look has 0 misses.

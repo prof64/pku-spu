@@ -1,0 +1,30 @@
+Sunflora (#192) and Yanma (#193): not one evolution line, each decided on its own.
+Quotes are game text from PokeAPI's species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render
+(shape and color only).
+
+SUNFLORA (#192)
+
+Surface | Made of | Material | Evidence | Confidence
+Petals (yellow; the back view almost wholly in the darker orange) | sunflower petals | Petal 0.2 / 0.25 | Gold: "In the darkness after sunset, it closes its petals and becomes still." Crystal: "the petals on this POKéMON's face become more vivid and lively." Art: flat yellow, a soft darker fold on each petal, no highlight; HOME matte. Base is the bright mid yellow (color 6), the shade between the front (painted in 6 and 7) and the back (painted in 5): with 5 as base the front went dull gold in the field. | high
+Brown lines between petals, round the face and round the mouth | where petals overlap; drawn lines | Outline (creases) | Every one-pixel stroke of the brown; the few broader brown patches (a petal in shadow, back view) stay the petals' darkest shade. Same treatment of this brown as Sunkern's crown. | medium
+Face (pale yellow disk) | the flower's center | Petal 0.2 / 0.25, row "flower center" | Crystal: "the petals on this POKéMON's face". Art: flat pale cream, soft shadow at the lower right, no highlight; HOME the same. Same row name and dials as Venusaur's and Vileplume's flower center. | medium
+Two curved lines down the face (orange), the shut smiling eyes (black arcs) | lines drawn inside one surface | Seams and wrinkles | Art draws both as thin lines on the face. The sprite has no open eye (its "eyes open" and "eyes closed" drawings are the same), so there is no eye row. As Bellsprout's shut eyes. | high
+Mouth (red, 8 pixels) | mouth interior | Mouth 0.8 / 0 | Art: an open laughing mouth, pink. One color, so light cannot break it into specks; it stays flat red in every place. Same as Sunkern. | high
+Leaves (the two arms) | leaves | Leaf 0.15 / 0.35 | Black 2/White 2: "Since it converts sunlight into energy, it is always looking in the direction of the sun." Art: flat green with one broad soft pale patch, no hard highlight. Sunkern's row and dials. Midribs are seams. | high
+Neck, legs, feet (thin green stalks) | plant stalk | row "stem" 0.1 / 0.25, as Sunkern's sprout | Art and HOME: flat matte green. Same name and dials as Sunkern's stalk (its own line, owner-approved). | medium
+Round body, and the green cup behind the flower (back view) | thick plant flesh | Plant body 0.1 / 0.15 | Not described in any entry. Art: one broad soft pale patch on the body, no hard highlight: shape, not sheen. Thick, so less light through than the stalks (the dials of Sunkern's seed and Victreebel's bell). | medium
+
+Nothing glows (it takes in sunlight; no entry says it gives off light).
+
+YANMA (#193)
+
+Surface | Made of | Material | Evidence | Confidence
+Crest and horns, jaws, thorax, ringed tail, tail fins and ball (red) | hard dragonfly shell | Insect shell 0.45 / 0 | No entry names the body's surface. Art: a pale patch on the crest (with a small white dot at its base), on each jaw, on each ring of the tail and on the tail's ball (a small white dot again), so a real sheen, as on Beedrill and Scyther; HOME smooth. Base is the dark red (color 2) nearly all of both views is painted in. The dark brown contour is its darkest shade. | medium
+Dark brown lines between the tail's rings and the thorax's plates | where rings overlap | Outline (creases) | Art and HOME draw the tail as separate rings. | medium
+Compound eyes, whole: green domes, dark green rim, black pupil, white catchlight, gray reflection | compound eyes | Eye (line art) | Silver: "Its large eyes can scan 360 degrees." Crystal: "It can see in all directions without moving its big eyes." Art: green domes with soft shading, a black pupil with a white catchlight and a blue reflection. Whole eye in the one eye row, as Venonat and Butterfree. They are about half the head: they dim in the cave but stay bright green when the sun is behind and the body goes dark. Tried as a lit surface (0.45 / 0) they darken with the body; the rule and the two filed insects decided for line art. | material high; treatment medium
+Legs (slate, a paler lit side) | hard insect limbs | Insect shell 0.45 / 0, row "insect shell, limbs" | Not described in any entry. Art: slate, a soft paler stretch toward each foot, no hard highlight. Beedrill's row and dials. The palest gray (lit knee of the near legs, about 5%) is kept in the row (KEEP_TOP): left out it stayed pale blue on legs gone dark with the sun behind. | medium
+Wings (white, blue-gray rim, no dark line) | thin clear insect wing | Insect wing 0.4 / 0.3 | Legends: Arceus: "Its frail wings are so thin that one can see clear through them." Black 2/White 2: "By flapping its wings at high speed, it can fly freely through the air." Art: white with pale streaks, the body and the far wing showing through; HOME see-through. Same dials as Beedrill and Scyther. In the cave they are the brightest part, as white wings are in the art. | high
+Wing bands (pale orange; blue on the shiny) | color in the same sheet | Insect wing 0.4 / 0.3, own row "insect wing, bands" | Art: an orange band across each wing, flat. One color in the sprite. | high
+Two white spikes on the ball of the tail | small hard spikes | Claw and tooth 0.7 / 0.05 | Not described in any entry. Art: two small white points with a gray shade on the tail's ball; HOME white. About ten pixels. | medium
+
+Nothing glows.

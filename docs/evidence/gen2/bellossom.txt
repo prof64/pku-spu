@@ -1,0 +1,41 @@
+Bellossom (#182) and Politoed (#186): what each surface is and why
+Pokédex quotes are game text from PokeAPI's species data (the game is named). "Art" is the Sugimori painting
+(refs/art-182, art-186), "HOME" the Pokémon HOME render (shape and color only). Dials are finish / body.
+Nothing on either glows: no entry says any part shines or gives off light.
+
+## Bellossom (#182)  (relatives matched: Oddish, Gloom, Vileplume)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Body, head, hands (pale green) | the same plant body as the Oddish line | plant body 0.1 / 0.1 | No entry describes the body. Art: flat pale green, soft shading, no highlight; HOME matte. Its olive contour color is in the outline row, not the body's darkest shade: as a shade, the whole body went olive in daylight beside its vivid leaves. | medium
+Cheek marks (orange) | color in the same body | plant body, cheeks (same dials, own row) | Art: two flat red-orange ovals. | high
+Flower petals (red, orange where lit) | petals | petals 0.2 / 0.25 (Petal, as Vileplume) | Silver: "When it dances, its petals rub together and make a pleasant ringing sound." Emerald: "Its flower petals deepen in color through exposure to sunlight." Sapphire: "At night, this POKéMON closes its petals and goes to sleep." Art: flat red with soft orange areas, no highlight: matte. Lines between petals are creases (outline). | medium
+Flower centers (yellow ring, black hole) | floral organ | flower center 0.2 / 0.25 (Petal) | Not described in any entry. Art: a flat yellow ring with a dark hollow. The hollow stays black line. | low
+Skirt, green leaves | leaves | leaves 0.15 / 0.35 (Leaf, as Gloom) | Ruby: "When BELLOSSOM gets exposed to plenty of sunlight, the leaves ringing its body begin to spin around." Art: flat green with a soft broad darker side, no highlight: matte. Thin, so they light up with the sun behind. | high
+Skirt, yellow leaves | leaves | leaves, yellow (Leaf dials, own row) | The same entry ("the leaves ringing its body"). Art: flat yellow, soft tan shading, no highlight. | medium
+Dark leaves under the skirt | leaves in shadow | leaves, inner layer (Leaf dials, one shade) | Art: dark green points showing under the skirt. The sprite paints them in one flat dark green, so they stay as painted. | medium
+Mouth (red, 4 pixels) | wet tissue | mouth 0.8 / 0 | Art: a small open pink mouth. Shared rule. | high
+Eyes | eye | eye (line art) | Art: black eyes with a white catchlight. Shut, they are black lines (outline). | high
+
+## Politoed (#186)  (relatives matched: Poliwag, Poliwhirl, Poliwrath)
+
+Surface | Made of | Material | Evidence | Confidence
+---|---|---|---|---
+Skin (green) | frog skin | frog skin 0.3 / 0.1 | No entry describes its skin (they are about its cry: Crystal, "When it expands its throat to croak out a tune, nearby POLIWAG and POLIWHIRL gather immediately."). Art: flat green, soft shading, one soft paler area on the brow, no hard highlight; HOME matte. Kept as the line's skin. | medium
+Belly patch (yellow) | the same skin | frog skin, belly | Art: flat yellow, soft tan shading on one side, no highlight. | medium
+Swirl (green, inside the belly patch) | pattern in the belly skin | frog skin, belly swirl (own row) | Poliwhirl, Black 2/White 2: "The spiral pattern on its belly subtly undulates." Art: the body's green drawn as a spiral in the patch. Marking: color, never a bump. | high
+Throat and chin (yellow) | the same skin | frog skin, throat | Crystal: "it expands its throat to croak out a tune". Art: flat yellow, tan under the chin, no highlight. | medium
+Hands and toes (yellow) | its own skin | frog skin, hands and toes | No text. Art and HOME: yellow, soft shading, matte, round finger and toe tips. Two white pixels on the front foot's toes are the same skin (own row, so they darken with it). | medium
+Cheeks (pink, orange and red rim) | color in the same skin | frog skin, cheeks (own row) | Art: a flat pink disc on each cheek. The female sprite draws them smaller. | high
+Curl on the head (blue) | one long hair | hair 0.1 / 0.05 (a new row name; the dials of Whiskers: smooth single hairs, matte) | Ruby: "The curled hair on POLITOED's head is proof of its status as a king. It is said that the longer and more curled the hair, the more respect this POKéMON earns from its peers." Ultra Moon: "The longer and more luxurious the curled hair on its head..." Art: flat gray-blue, no highlight. | hair high; dials medium
+Eyes | eye | eye (line art) | Art: white with a dark red iris, black pupil and a white catchlight. Includes the far eye at the head's edge. Shut, the lids are skin. | high
+Mouth line, nostrils | drawn line; marks in the skin's darkest green | outline; frog skin | Art: thin lines. No open mouth is drawn. | high
+
+CHOICES TO KNOW ABOUT
+- Bellossom's body contour (olive) and Politoed's yellow contour (brown) are outline, not the surface's darkest shade
+  (the rule for a pale surface whose only darker color is its contour): as shades, the body went olive and the
+  throat, hands and belly went muddy brown in a field.
+- Politoed's skin base is the front's green (7), not the back's (8): there is no shade between. With 8 the face was a
+  step dark under a lamp and the back banded dark in the cave.
+- Politoed's yellow rows have the tan as base (about half of each is painted tan, and all of it from behind).
+- Politoed's hair uses Whiskers' dials under the name "hair".

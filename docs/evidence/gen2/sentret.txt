@@ -1,0 +1,31 @@
+Sentret line (#161 Sentret, #162 Furret): Black 2/White 2 sprites
+Pokédex text from PokeAPI (pokemon-species 161, 162). Painted art: refs/art-161.png, art-162.png; HOME: home-161.png, home-162.png.
+No entry for either species describes a surface, so every dial is set from the painted art, which shades both flat and
+soft with no light patch or highlight anywhere except Furret's eyes. Nothing glows, nothing is polished, metal or clear.
+
+#161 Sentret
+Surface | Made of | Material | Evidence | Confidence
+Coat (tan): the round head-and-body, arms, feet, light bands of the tail | a short sleek coat | Short fur (-0.2 / 0.05), row "short fur" | No entry describes the coat. Scarlet: "Its supple tail is well muscled and firm to the touch." (so the tail is a firm limb in the same coat, not a brush). Art: flat soft shading, smooth silhouette, no highlight. HOME: the same, soft. | medium
+Ear backs and the dark bands of the tail (dark brown) | the same coat, darker | Short fur, own row "short fur, ears and stripes" | Art: flat dark brown, no highlight. Markings take the dials of what they sit on. | medium
+Belly ring (cream) | the same coat, pale | Short fur, own row "short fur, belly ring" | Art: a flat cream ring, no highlight; the sprite paints it white with a gray shade. | medium
+Ear insides (pink) | thin fur inside the ear | Short fur, own row "short fur, ear insides" (as Rattata and Eevee) | Art: flat pink, no highlight. | medium-low
+Paw pads (pink, back view only, 12 pixels) | bare skin | Hide (0.25 / 0.08), row "hide, paw pads" (as Rattata) | Not in the art or any entry; the back sprite draws pink under the hind feet. | low
+Mouth (4 dark red pixels under one darker one) | wet tissue | Mouth (0.8 / 0) | Shared rule. The art draws only a small frown line; the sprite draws it open. | medium
+Eyes | eye | Eye (line art) | Two black dashes, no catchlight in art or sprite. Shut, they are lid lines (outline). | high
+Other decisions: the coat's base is the front's shade (3), not the back's (4, the most used): with 4 the broad flat back
+broke into dark specks in daylight. The palest tan is kept in the coat row (KEEP_TOP): it is the soft light on the top of
+the head and the tail bands, and left out it sat gray under the lamp. In the tail every dark brown is a band except the
+plain contour pixels of a light band.
+
+#162 Furret
+Surface | Made of | Material | Evidence | Confidence
+Cream coat: face, throat, belly, arms, feet, inside of the ears, pale bands of the tail | a short sleek coat | Short fur (-0.2 / 0.05), row "short fur" | No entry describes the coat. Ruby: "FURRET has a very slim build. When under attack, it can slickly squirm through narrow spaces and get away." Violet: "It is nimble and has a very flexible body. Even if you get ahold of it, it'll slip right out of your arms." (about its build and suppleness; neither says the fur shines). Art: flat soft cream, no highlight. | medium
+Brown: cap and ears, stripe down the back, bands, paws, the two marks on each cheek | the same coat, brown | Short fur, own row "short fur, brown" | Art: flat brown bands, no highlight. Markings take the dials of what they sit on. | medium
+Tail | the same coat | Short fur (both rows) | FireRed: "There is no telling where its tail begins." Art: smooth-sided like the body, ragged only at the very tip, flat shading. Not given long fur. | medium
+Feet (cream, with brown toe lines) | the same coat | Short fur; the browns on them are line | Art: pale feet, flat. No separate claws are drawn. | medium
+Mouth (2 dark red pixels, 1 tongue pixel) | wet tissue | Mouth (0.8 / 0) | Shared rule; art and HOME show an open pink mouth. | medium
+Eyes (front and back view) | eye | Eye (line art) | Art: black with a white catchlight; the sprite adds a gray one under it. All in one row. Shut, they are lid lines. | high
+Other decisions: the cream's thin mustard contour (color 6) is outline, not the cream's darkest shade: as a shade it
+turned the shaded throat and belly olive in daylight. The cream's base is the front's shade (3); with the back's (4) the
+whole front went dull gold in daylight. The palest cream is kept in the row (KEEP_TOP): it is the whole face.
+With the sun behind, the cream goes khaki (its own darkest shade under a cool sky); nothing stays bright in the cave.
