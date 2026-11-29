@@ -1,0 +1,30 @@
+Porygon2 (#233) and Stantler (#234): Black 2/White 2 sprites (two unrelated species, each decided on its own)
+Pokédex text from PokeAPI (pokemon-species 233, 234). Painted art: refs/art-233.png, art-234.png; HOME: home-233.png, home-234.png.
+Nothing glows on either; nothing is metal or clear.
+
+#233 Porygon2
+Surface | Made of | Material | Evidence | Confidence
+Pink body: head, neck, chest | a man-made solid, as Porygon | Porygon's row "solid body, pink", finish raised to 0.3 (Porygon 0.1), body 0.05 as Porygon | Gold: "This upgraded version of PORYGON is designed for space exploration. It can't fly, though." Crystal: "This manmade POKéMON evolved from the latest technology." Black 2/White 2: "It was upgraded to enable the exploration of other planets. However, it failed to measure up." No entry names a material. Art: Porygon is flat washes; Porygon2 is rounded, with a pale highlight patch on the head and on the chest. The sprite paints a small white glint on both. HOME: smooth, soft (proves shape only). | medium (same thing as Porygon: high; the sheen: medium, from the art)
+Blue: beak, the two feet, belly band, tail | the same solid | "solid body, blue", 0.3 / 0.05 | Art: a pale highlight streak on the beak, each foot and the tail; the sprite paints a white glint on each. | medium
+Eye (and three pixels of the far eye at the head's edge) | eye | Eye (line art) | Art: a round white eye with a black pupil; the sprite draws the white in pale gray with a catchlight. Half shut in the closed look. | high
+Other decisions: the dark maroon and navy contours are line, not the body's darkest shades, as in Porygon's file (as shades
+the whole head sank to dark maroon in a field). The back view is painted a step darker than the front, so it has its own
+rows ("..., seen from behind"), same dials: with one base either the front went dull under the lamp or the back too pale.
+The white glints are kept in their rows (KEEP_TOP): left out they stayed white on a body gone dark in the cave.
+Departure from the related file: finish 0.3 where Porygon has 0.1. Still far below polished (0.6), so it is lit flat.
+
+#234 Stantler
+Surface | Made of | Material | Evidence | Confidence
+Tan coat: head, ears, neck, body, legs, round tail | a deer's short coat | Short fur (-0.2 / 0.05), row "short fur" (as Tauros) | No entry describes the coat. Art: flat soft shading, smooth silhouette, no highlight. HOME: the same. | medium
+Far legs, far ear (flat dark tan) | the same coat in shadow | Short fur, own row "short fur, far legs" (as Tauros) | The sprite paints them in one flat dark tan. | medium
+Cream chest and belly underside | the same coat, pale | Short fur, own row "short fur, belly" | Art and HOME: a flat cream chest and underside, no highlight. | medium
+Two cream spots on the flank | marking in the coat | Short fur, own row "short fur, spots" | Art: two flat cream ovals on the flank. Markings take the dials of what they sit on. | medium
+Antlers | bone | Bone (0.2 / 0), row "bone, antlers" | Gold: "The curved antlers subtly change the flow of air to create a strange space where reality is distorted." Ruby: "STANTLER's magnificent antlers were traded at high prices as works of art." Black 2/White 2: "Staring at its antlers creates an odd sensation as if one were being drawn into their centers." (a power, not light: no glow). Art: flat pale yellow, soft shading, no highlight. | medium
+Black orbs in the antlers | a hard ball (can be ground to powder) | new row "antler orbs", 0.6 / 0 (Ball shell's dials) | Crystal: "The round balls found on the fallen antlers can be ground into a powder that aids in sleeping." Legends: Arceus: "Medicine made by grinding up the black orbs from fallen antlers is an effective treatment for insomnia." Art: a small pale dot on each dark ball, the only hard highlight on the Pokémon; the sprite paints one light gray pixel on each. | medium-low (the dial)
+Nose | bare skin | Hide (0.25 / 0.08), row "hide, nose" (as Tauros's muzzle) | Art: a dark brown nose with a soft paler patch on top; the sprite paints a two-pixel gray glint. Kept matte: a soft patch is the shape catching light. | medium
+Hooves | horn | row "hooves" 0.4 / 0 (as Tauros) | Art and HOME: dark hooves in flat planes, no highlight. | medium
+Dewclaws (3 white pixels above the hooves) | horn | Claw and tooth (0.7 / 0.05), row "claw and tooth, dewclaws" | HOME shows small white dewclaws behind the hooves; the art barely draws them. | low
+Eyes (front view only) | eye | Eye (line art) | Art: white with a small black pupil under a slanted brow. The brow and lid lines, drawn in the coat's dark brown, are outline (as Tauros). | high
+Other decisions: the antlers' brown contour is their darkest shade (the standard rule; tried as line too, no visible
+difference). The dewclaws' shade is the palette's unused first color, since the palette's grays turn red in the shiny look.
+In the shiny look the orbs and hooves are red by the game's palette.

@@ -1,0 +1,32 @@
+Wobbuffet (#202) and Girafarig (#203): not one evolution line; each decided on its own.
+Pokédex text from PokeAPI species data; art = the Sugimori painting (refs/art-202.png, art-203.png), HOME = the 3D render.
+
+== Wobbuffet (#202) ==
+Surface | Made of | Material | Evidence | Confidence
+Body, arms, feet (blue; dark blue contour) | smooth bare skin over a body it can inflate | Hide 0.25 / 0.08 (row "hide", as Slowpoke) | Gold: "It hates light and shock. If attacked, it inflates its body to pump up its counterstrike." No entry names the surface. Art: flat blue with one soft darker side, no highlight anywhere, so not Ditto's Soft body (whose art has a dot of light on each bump). HOME: soft shading only. Base is the blue both views paint the body in (7); the front head is painted two steps lighter and stays lighter. | medium
+Tail (dark gray inside a black line) | the same skin, black | Hide 0.25 / 0.08 (row "hide, tail", one shade) | Black 2/White 2: "It desperately tries to keep its black tail hidden. It is said to be proof the tail hides a secret." Silver: "To keep its pitch-black tail hidden, it lives quietly in the darkness." Art: flat black with a soft gray area on top, no highlight. With the gray in its row the tail was lit to mid gray and stayed pale in the cave, so the row is the dark gray alone. | medium
+Gray streak on the tail (3 pixels, front view) | the tail at its most lit | own row "hide, tail, lit streak" | So it darkens with the tail (as the lit patch on Jynx's lip). | medium
+Eyes on the tail (white, gray edge, dark pupil) | eye | Eye (line art) | Art: two round white eyes with black pupils on the tail. | high
+Eyes on the face (black strokes) | shut, squinting eyes | Eye (line art) | Art: ">" "<" strokes. The "eyes closed" look is drawn the same as the open one. | high
+Mouth inside (dark red) | wet tissue | "mouth" 0.5 / 0 (not the standard 0.8) | Art: a very large open mouth painted flat maroon, no highlight. About 60 pixels with the tongue: as Haunter's, Meganium's and Typhlosion's big mouths, 0.5. | medium
+Tongue (orange, darker orange edge) | wet tissue | "tongue" 0.5 / 0 | Art: flat pink tongue, no highlight. Its own row (as Meganium): in one row with the mouth the tongue turned red under the lamp, or the whole mouth orange. | medium
+Lipstick mark, female (orange-red, above and under the mouth) | pigment on the skin | Hide 0.25 / 0.08 (row "hide, lipstick", one shade) | The female look redraws only the three mouth drawings with this mark. No entry mentions it. | medium
+Nothing glows. Departure from the table: mouth and tongue at 0.5 instead of 0.8 (size).
+
+== Girafarig (#203) ==
+Surface | Made of | Material | Evidence | Confidence
+Yellow coat (head, neck, forelegs, chest; yellow patches on the hindquarters) | a giraffe's short coat | Short fur -0.2 / 0.05 (row "short fur"; the back view its own row "short fur, seen from behind") | Emerald: "A GIRAFARIG is an herbivore--it eats grass and tree shoots." No entry names the coat. Art: flat yellow, soft shading, no highlight. The front is painted in the light yellow, the back view a full step darker: with one base the back's neck went olive in the field. | medium
+Brown hindquarters, hind legs, tail stalk, tail head; brown spots on the yellow | the same coat, dark | Short fur -0.2 / 0.05 (row "short fur, brown", as Furret's bands) | Art: flat dark brown, no highlight; the spots are flat patches of the same brown. | medium
+White blaze and the two knobbed horns | the same coat, white (a giraffe's horns are coat-covered) | Short fur -0.2 / 0.05 (row "short fur, white") | Art: horns and forehead off-white with soft gray shading, no highlight (so not Tauros's glossy horns). Their slate line is outline, not the white's darkest shade: in the row it went black in the field and was lit away under the lamp. | medium (horns as fur: medium-low)
+Ear insides (pink) | thin-coated skin | Short fur -0.2 / 0.05 (row "short fur, ear insides", as Ponyta) | Art: flat pink. | medium
+Muzzle (pink) | bare skin | Hide 0.25 / 0.08 (row "hide, muzzle", as Tauros) | Art: flat pink with a soft paler top, no hard highlight. The sprite's mouth is closed: no mouth row. | medium
+Spikes down the neck and back (pink, darker pink base) | pointed scutes | Spines 0.4 / 0 (row "spines", as the Totodile line's crests) | No entry names them. Art: flat pink triangles with a darker base, no highlight. | medium-low
+Hooves (slate, a paler slate plane) | hard horn | "hooves" 0.4 / 0 (Tauros's row, not Ponyta's 0.7) | Art: dark gray, two flat planes, no highlight. | medium
+Tail head's teeth (white, pale blue-gray shade) | enamel | Claw and tooth 0.7 / 0.05 | Silver: "Its tail, which also contains a small brain, may bite on its own if it notices an alluring smell." Diamond: "It bites to repel any foe trying to sneak up on it from behind." Art: a white toothy grin. | high
+Tail head's eye (yellow, slate and black pupil, white catchlight) | eye | Eye (line art) | Art: yellow eye, black pupil. | high
+Eye (white, gray, slate iris, black pupil, brown lash line) | eye | Eye (line art) | Art: white eye, dark iris. Shut, the lid is the white coat and its lash line is outline. | high
+Dark brown line round the yellow parts and between the spikes | drawn line | Outline | The yellow's own contour is its olive (in the row); the dark brown is four steps below it. | high
+Nothing glows: Scarlet's "it emits powerful psychic energy" and Crystal's "mysterious powers" are not light at rest.
+
+Checks: both apply "ok" (0 misses in normal, shiny, female, eyes closed; no unused rows). Looked at front and back in
+every place and in the material map.

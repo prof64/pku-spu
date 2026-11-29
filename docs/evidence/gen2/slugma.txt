@@ -1,0 +1,22 @@
+SLUGMA (#218)   lighting file 0218-slugma.py   (rows and dials are Magcargo's, #219, its evolution)
+
+Surface | Made of | Material | Evidence | Confidence
+Body: head, flame-shaped tufts, neck, chin drips, spread foot | molten magma all through | Lava, magma as filed for Magcargo: "magma" 0.5 / 0.5, glow by shade 8 (contour), 16 (body), 24 (lighter flow), 34 (palest patches) | "Its body is made of magma. If it doesn't keep moving, its body will cool and harden." (Black 2/White 2). "It never sleeps. It has to keep moving because if it stopped, its magma body would cool and harden." (Gold). "intensely hot magma circulates throughout this POKéMON's body" (Sapphire). Painted art: one soft red-orange mass with paler washes on the tufts and face, no hard highlight; HOME render: one smooth orange body. The tufts are drawn in the body's own colors in art, model and sprite, so they are magma, not fire (no flame row, no flicker). Glow is the faint body heat Magcargo's body was approved with, not the guide's 120 to 200, which is what Magcargo's shell cracks use. | high (material), medium (glow level)
+Bubbles on the foot | the same magma; rims in its darkest shade | magma (same row) | Art and sprite draw round bubbles with dark rims. One pale yellow pixel on a bubble (front) is left as painted, glow 34. | high
+Eyes: yellow eyeball, white catchlight, black pupil, lid line when half shut | eye | eye (line art), glow 70 | Art: large flat yellow eyes with a small black pupil. No entry says the eyes shine. The glow is there only so they keep their yellow: as line art they take no light of their own, and the red light the body gives off turned them brown in the cave and gray-brown under the lamp (Magcargo's are lit by its flame). At 130 they shone like lamps; at 16 they were still brown. | medium (owner may overrule the eye glow)
+Not drawn | no mouth interior, no teeth, no rock: nothing on Slugma has cooled | | |
+
+Shiny (gray): the same rows; with light through it the gray body turns cream in daylight and in the cave.
+
+MANTINE (#226)   lighting file 0226-mantine.py   (not Slugma's line; decided on its own, rows as Goldeen's)
+
+Surface | Made of | Material | Evidence | Confidence
+Back, top of head, feelers, top of the wings (navy blue) | coarse ray skin | Fish skin 0.15 / 0.08, row "fish skin" | "It swims along freely, eating things that swim into its mouth. Its whole body is very coarse." (Crystal). Painted art: flat, soft shading, no highlight anywhere. HOME render: soft shading only. The wings are thick and painted exactly like the body ("its broad fins", Pearl), so they are the same skin, not thin Fin. | high
+Underside: face, belly, underside of the wings (pale lilac) | the same skin, paler pigment; the zigzag edge is pigment | Fish skin 0.15 / 0.08, row "fish skin, underside" | Same entry and art. Base is the lilac's shadow color, which the wings and belly are painted in: with the light color as base the underside went dark gray in daylight; the cost is that the face, painted light, falls to the shadow color in the field. Its navy lower contour is outline (no step between lilac and navy in the palette). | high (material), medium (base)
+Ring marks on the back (one on each wing, two behind the head; back view only) | black pigment rings | "fish skin, back rings" 0.15 / 0.08, no shades (light only tints them) | Drawn in black with a bar or dot of skin inside each; pigment, like Magmar's bands. | medium
+Tail | thin flat ribbon | Fin 0.3 / 0.15, row "fin" | Art: a thin pale gray-blue streamer, flat, no highlight; HOME: a thin pale ribbon. Goldeen's fin row. Its gray contour is outline (no step between the pale tail and the gray). It stays pale in the cave next to the navy back because it is pale, not because it glows (glow 0). | medium
+Gill slits, soft ends of the mouth line | lines on the one skin | seams and wrinkles (no shades) | Art: dark dashes on the underside; sprite draws them in gray. | high
+Eyes (front view only): black ring, white catchlight, gray inside; lid line when shut | eye | eye (line art) | Art: small round eyes with a black ring. | high
+Not drawn | this sprite has no Remoraid, no mouth interior | | "it ignores Remoraid that cling to its fins" (Black/White) is not drawn in the Black 2/White 2 sprite. |
+
+Nothing on Mantine glows. No sheen anywhere: neither a Pokédex entry nor the painted art gives one.

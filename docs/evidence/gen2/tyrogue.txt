@@ -1,0 +1,28 @@
+Tyrogue (#236) and Hitmontop (#237): what each surface is made of
+Pokédex text from PokeAPI (pokemon-species 236 and 237); painted art = refs/art-236.png, art-237.png; 3D = home-236.png, home-237.png.
+Related finished files matched: 0106-hitmonlee.py, 0107-hitmonchan.py (same line), 0066-machop.py.
+
+TYROGUE (#236)
+
+Surface | Made of | Material | Evidence | Confidence
+Head, torso, arms, hands, legs (lilac) | bare skin over muscle | Hide 0.25 / 0.08, row "hide" (as Hitmonlee, Hitmonchan) | Violet: "Its intense desire to become stronger and stronger drives it to recklessly train its body". Painted art: flat lilac with soft shading, no highlight anywhere. | medium
+Palest pixels on the lit edge of the head and on the hands | the same skin at its most lit | Hide, own row "hide, lit patches" (as Hitmonlee) | Sprite: color 2 is about 5% of the skin; in its own row it goes dark with the body. | high
+Trunks (brown) | short pants | Cloth -0.2 / 0, row "cloth" (as Hitmonchan's tunic) | No entry names them. The game's own drawings of them are named "pantu" (pants). Painted art: flat brown, soft shading, no highlight; drawn as a separate garment below the waist wrap. | low to medium
+Shoes (brown) | soft shoes | "shoes" 0.1 / 0 (as Hitmonchan's) | The game's own drawings are named "shoes". Painted art: flat brown, a soft lighter top, no highlight. | low to medium
+Wraps on the waist and wrists (white, gray turns) | bandages | Cloth dials, row "cloth, bandages" | Black 2/White 2: "It is famous for its eagerness to fight and always nurses injuries from challenging larger foes." Painted art: flat white bands with a gray line between turns, no highlight. | medium
+Mouth (open, dark red and orange; 7 pixels) | mouth interior | Mouth 0.8 / 0 (as Machop) | Sprite draws a small open mouth; the painted art draws it closed. | medium
+Eyes | eyeball | eye (line art) | White and the dark orange beside it in one row; the black is the outline. | high
+Dark magenta pixels alone on the trunks and shoes | the line where body meets garment | outline (as Hitmonlee's limb ends) | Sprite. | high
+(No claws, no glow: no entry says any part gives off light.)
+
+HITMONTOP (#237)
+
+Surface | Made of | Material | Evidence | Confidence
+Head, arms, fists, legs, tail, chest triangle, sole discs (tan) | bare skin over muscle | Hide 0.25 / 0.08, row "hide" | Gold: "its smooth, elegant, dance-like kicks" (smooth is the kick, not the skin). Painted art: flat tan, soft shading, no highlight. | medium
+Palest pixels on the brow, near fist and a knee | the same skin at its most lit | Hide, own row "hide, lit patches" | Sprite: color 2 is under 2% of the skin. | high
+Torso, feet, tail ball (blue) | the same skin in another color | Hide 0.25 / 0.08, row "hide, blue parts" (as Hitmonlee's "hide, limb bands"); the back view, painted a step darker, has its own row "hide, blue parts, seen from behind" with the same dials | No entry names them. Spikes grow straight out of the feet and tail ball, and the tail ball cannot be a garment. Painted art: a broad soft lighter patch on each ball, no small hard highlight, so no sheen. | low to medium
+Horn it spins on (tan point under the head) | keratin | Spines 0.4 / 0, row "spines" (the table's row for hide-colored horns) | Scarlet: "The horn atop its head is made from the same substance that generally forms fur and claws." Violet: "It spins on its horn while dealing out elegant kicks. Its horn grows continuously through its lifetime." Painted art: flat tan like the skin, no highlight. | medium
+Spikes on the feet and tail ball (white) | keratin | Claw and tooth 0.7 / 0.05, row "claws and teeth" (as Hitmonlee's toe claws) | No entry names them. Painted art: off-white cones with a gray shaded side, no hard highlight. | medium
+Wraps on the wrists and ankles (white, gray turns) | bandages | Cloth dials, row "cloth, bandages" (as Tyrogue) | Painted art: the same white bands with a gray line as Tyrogue's wrist wraps. Seen from behind, the lines between the turns of the ankle wraps are drawn in dark blue: outline. | medium
+Eyes | eyeball | eye (line art) | The white glint is the row; the black disc is the outline. | high
+(No mouth interior is drawn; no glow: no entry says any part gives off light.)

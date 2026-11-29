@@ -1,0 +1,45 @@
+Teddiursa line (#216 Teddiursa, #217 Ursaring). Pokédex text from PokeAPI species data; "art" is the
+Sugimori painting, "HOME" the Pokémon HOME render (shape and color only). Nothing in the line glows at rest.
+
+### Teddiursa (#216)
+
+Drawn surfaces: orange coat, pale crescent on the forehead, cream muzzle and chin, black ear insides (front
+view), small pale claws, gray nose, black bead eyes. The mouth is four dark pixels behind the raised paw.
+
+| Surface | Made of | Material | Evidence | Confidence |
+|---|---|---|---|---|
+| Coat (orange): head, ears, body, arms, feet, tail | a cub's short plush coat | Short fur (-0.2 / 0.05) | No entry describes the coat. Art: flat soft shading over all the orange, a smooth outline with no tufts, no highlight anywhere; HOME smooth and soft. | medium |
+| Paws | the same coat | Short fur (the coat's row) | Black 2/White 2: "It lets honey soak into its paws so it can lick them all the time. Every set of paws tastes unique." Violet: "Its paws are soaked in oodles of honey." The art paints the raised paw the same flat orange as the arm, with no wet highlight, so it is not given a sheen. | medium |
+| Crescent on the forehead (pale cream, grayer edge) | pigment in the coat | Short fur, own row "short fur, crescent mark" | Gold, LeafGreen, HeartGold, X: "If it finds honey, its crescent mark glows." That is only when it finds honey, so no glow at rest. Art: flat pale cream, no highlight. | material high; glow 0 medium |
+| Muzzle and chin (cream, deeper yellow below) | the same coat, paler | Short fur, own row "short fur, muzzle" | Art and HOME: a flat cream-yellow patch. On the sprite the crescent's lower tip runs into its top between the eyes. | high |
+| Ear insides (black, dark brown edge) | pigment in the coat | Short fur, own row "short fur, ear insides" (as Eevee) | Art: flat black ovals with a soft brown edge, no highlight. | medium |
+| Claws (one or two pale pixels each) | keratin | Claw and tooth (0.7 / 0.05) | Art: small off-white claws with a gray shade on hands and feet. No entry mentions them. | medium |
+| Nose (two gray pixels), mouth | drawn | Outline | Art: a small dark nose. Too small to shade. | high |
+| Eyes | eye | Eye (line art) | Art: black beads with a white catchlight. The brown ring drawn round each is in the eye's row; shut, they are drawn lines. | high |
+
+Other decisions: the front view's coat has the step between its lit and shaded orange as base; the back
+view, painted almost wholly a step darker, has its own row "short fur, seen from behind" (with one row a dark
+band ran down the back in the field).
+
+### Ursaring (#217)
+
+Drawn surfaces: brown coat, a ragged fringe on each shoulder (longer in the Female look), yellow ring on the
+belly, yellow muzzle, yellow ear insides, long white claws, eyes, and for one roar in the idle an open mouth
+with tongue and four fangs.
+
+| Surface | Made of | Material | Evidence | Confidence |
+|---|---|---|---|---|
+| Body, arms, legs, tail (brown) | a big bear's coat | Fur, large areas (-0.1 / 0.05), row "fur" (as Snorlax's body) | No entry describes the coat (Black 2/White 2: "In its territory, it leaves scratches on trees that bear delicious berries or fruits."). Art: flat soft browns, no highlight; HOME soft. At the short coat's -0.2 the broad back turned grainy in the cave; -0.1 stays soft. | medium |
+| Shoulder fringes | longer tufts of the same coat | Fur, the same row; the dark lines between tufts are creases (outline) | Art and HOME: a row of ragged tufts standing off each shoulder, flat brown. | medium |
+| Head and ears (brown) | the same coat, short | Short fur (-0.2 / 0.05), row "short fur, head" (as Snorlax and Munchlax) | Art: smooth-edged head with no tufts, flat shading. | medium-low |
+| Ring on the belly (yellow) | pigment in the coat | Fur, own row "fur, belly ring" | Art and HOME: a flat yellow ring, no highlight. No entry mentions it, and none says it glows. | high |
+| Muzzle (yellow) | the same coat, yellow | Short fur, own row "short fur, muzzle" | Art: flat tan-yellow, soft shading. Its brown contour, the nose and the mouth line are drawn lines. | high |
+| Ear insides (pale yellow, three pixels each) | the same coat, yellow | Short fur, own row "short fur, ear insides" | Art: a flat yellow inside the ear. | medium |
+| Claws (white, gray on the shaded side) | keratin | Claw and tooth (0.7 / 0.05) | Black 2/White 2: "it leaves scratches on trees". Gold: "it prefers to snap trees with its forelegs". Art: long white claws with a pale blue-gray shade, the brightest part of the design. | high |
+| Fangs (four white pixels, mouth open) | enamel | Claw and tooth | HOME shows white teeth; the sprite draws them only in the roar. | high |
+| Open mouth and tongue | wet tissue | Mouth (0.8 / 0) | Shared rule; about 40 pixels, shown for one second of the idle. Looked at lit: dark red with a pink tongue, no specks. | medium |
+| Eyes | eye | Eye (line art) | Art: small white eyes with black pupils under heavy brows. The right eye is its own drawing; the left is drawn, in shade, in the muzzle's drawing. Brows, the furrow between them and the shut lid are drawn lines. | high |
+
+Other decisions: as on Teddiursa, the back view (painted almost wholly a step darker) has its own rows,
+"fur, seen from behind" and "short fur, head, seen from behind". The palette's lightest brown is the lit
+chest and forehead, kept as a shade (KEEP_TOP).

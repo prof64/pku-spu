@@ -1,0 +1,32 @@
+Phanpy line (#231 Phanpy, #232 Donphan): what each surface is and why
+Pokédex quotes are game text from PokeAPI species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render (shape and color only).
+
+== Phanpy (#231) ==
+Surface | Made of | Material | Evidence | Confidence
+Body, head, trunk, ears, legs, tail (blue) | smooth bare elephant skin | Hide 0.25 / 0.08 (row "hide"; from behind "hide, seen from behind", same dials) | No entry describes the skin. Sapphire: "PHANPY uses its long nose to shower itself... drying their soaking-wet bodies at the edge of water." Scarlet: "After playing in the mud, it won't be able to settle down unless it washes its body." (it gets wet; it is not wet at rest). Art: flat soft blue, one broad pale patch on the crown, no hard highlight; HOME soft. Plain bare skin, matte. | medium
+Red patches on the trunk and the ears | pigment in the same skin | Hide, own row "hide, red patches" 0.25 / 0.08 | Art: flat orange-red with a darker red edge, no highlight. A marking takes the dials of what it sits on. | high
+Toenails (white, gray in shade) | keratin | Claw and tooth 0.7 / 0.05 (row "claws and teeth") | Art: small white nails on every foot. Shared rule. | high
+Eye (black pupil, white catchlight) | eye | Eye (line art) | Art: black oval eye with a white catchlight. Shut, the line is outline and the lid is hide. | high
+Mouth | not drawn in the sprite (the trunk hides it) | - | - | -
+Nothing glows.
+
+== Donphan (#232) ==
+Surface | Made of | Material | Evidence | Confidence
+Body, face, legs (pale gray) | tough bare skin | Hide 0.25 / 0.08, Phanpy's row (from behind "hide, seen from behind") | Gold: "It has sharp, hard tusks and a rugged hide." Crystal: "Because this POKéMON's skin is so tough, a normal attack won't even leave a scratch on it." Scarlet: "Donphan is covered in tough hide, so even being hit by a car won't faze this Pokémon." Art: flat pale blue-gray with soft shading under the armor, no highlight; HOME soft. Tough says nothing about sheen: matte bare skin, the same row as Phanpy. | medium
+Armor band (trunk, head, along the back) and the bands round the legs (dark gray blocks) | hide toughened into hard separate blocks | Plated hide 0.2 / 0.03 (row "plated hide", Rhyhorn's and Sandshrew's) | Emerald: "Its hide has toughened to a rock-hard state. An ordinary sort of attack won't even leave a scratch." Sapphire: "If DONPHAN were to tackle with its hard body, even a house could be destroyed." No entry calls it rock or metal. Art: dark slate blocks like a tire's tread, a soft paler top face on each, no highlight; HOME matte. | medium
+Black lines between armor blocks | one block next to the next | Outline (creases) | Art draws each block as a separate slab. | high
+Ears, outside (dark gray flaps) | the same dark skin, a flat flap, not blocks | Hide, own row "hide, ears" 0.25 / 0.08 | No entry mentions them. Art and HOME: flat dark slate, soft shading. | medium
+Ears, inside (dark red, an orange lit patch) | bare skin | Hide, row "hide, ear insides" 0.25 / 0.08 | Art: flat dark red; HOME flat crimson. No highlight. | medium
+Tusks (light gray, white streak) | ivory | Claw and tooth 0.7 / 0.05 (row "claws and teeth, tusks") | Gold: "It has sharp, hard tusks." Silver: "The longer and bigger its tusks, the higher its rank in its herd." Art: white with a pale gray underside; the sprite paints a white streak along each. The gray line along the top is the tusk's darkest shade, so it darkens in shade. Shorter on the female. | high (what), medium (dials)
+Toenails (white) | keratin | Claw and tooth 0.7 / 0.05 (row "claws and teeth") | Art: three pale nails on each foot. | high
+Eye (white, black pupil and lid line) | eye | Eye (line art) | Art: a narrow white eye with a black pupil. | high
+Pale wedge between the back armor and the far ear (front view) | the body's back showing in the gap | Hide | Drawn in the body's own grays. | medium
+Nothing glows.
+
+Calls the owner might overrule
+- Donphan's armor as Plated hide (0.2 / 0.03) rather than Rock (0 / 0): the entry says hide "toughened to a rock-hard state", never rock; same choice as Rhyhorn.
+- Donphan's pale body as plain Hide (0.25 / 0.08), not plated: only the dark band is drawn as blocks.
+- Ears as hide ("hide, ears"), not part of the armor, though they share its grays.
+- Both sprites give the back view its own hide row (same dials, darker base): the front is painted a step lighter than the back.
+- In the cave Donphan's near tusk is the brightest thing (it is white and nearest the light); it was the same at finish 0.4, so it is the place's light, not the sheen.
+- The red patches and ear insides stay red in the cave's warm light while the blue or gray skin goes dull; nothing has glow.

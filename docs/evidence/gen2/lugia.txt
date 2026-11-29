@@ -1,0 +1,39 @@
+Lugia (#249) and Ho-Oh (#250): what each surface is made of
+Pokédex and item text from PokeAPI (species 249, 250; items silver-wing, rainbow-wing). Painted art: refs/art-249.png, art-250.png.
+HOME renders (refs/home-*.png) used for shape and color only.
+
+== Lugia (#249) ==
+No Pokédex entry describes any surface of Lugia ("It sleeps in a deep-sea trench. If it flaps its wings, it is said to
+cause a 40-day storm." Black 2/White 2; the others are about storms, the sea and the power of its wings).
+
+Surface | Made of | Material | Evidence | Confidence
+White head, neck, body, hand-like wings, tail | plumage | Feathers -0.2 / 0.05 (four rows, one per painted zone: white, palest, middle and deepest blue) | Item text, Silver Wing (HeartGold/SoulSilver to Sword/Shield): "A strange, silvery feather that sparkles." Painted art: flat white with soft blue-gray shadows, no highlight anywhere. Same row and dials as Articuno. "Sparkles" is said of the item, and the art paints no sheen, so matte. | medium
+Blue belly | the same plumage, colored | Feathers, belly -0.2 / 0.05 | Painted art: a flat blue patch, soft shading. No text. | medium
+Navy plates on the back and tail, navy spikes over the eyes | not stated anywhere official | Feathers dials -0.2 / 0.05, own rows (front; from behind, where they are painted in other blues) | No Pokédex text. Painted art and HOME: flat navy, no highlight. Treated as the same matte covering in another color. | low
+Mouth interior | wet tissue | Mouth 0.8 / 0 | Shared rule; about 20 pixels, front view only. | high
+Two teeth of the lower jaw | enamel | Claw and tooth 0.7 / 0.05 | Shared rule; 2 pixels. | medium
+Eye | eyeball | Eye (line art) | Shared rule. Front view only (the back view shows no eye). | high
+Gray contour of the white, gray lines between the fingers | drawn line | Outline | The palette has a long step from the white's blues to this gray; as the plumage's darkest shade the back and legs went flat gray. | high
+Gray folds and dither inside the white (thighs, legs) | drawn line inside one surface | Seams and wrinkles | Tinted only, no crease. | high
+Glow: none. No entry says any part of Lugia shines.
+
+== Ho-Oh (#250) ==
+Surface | Made of | Material | Evidence | Confidence
+Red plumage (head, neck, body, wings) | feathers | Feathers -0.2 / 0.05 (two rows: bright red, and the darker red it is painted in on the shaded wing and from behind) | Black 2/White 2: "Its feathers are in seven colors. It is said that anyone seeing it is promised eternal happiness." Ruby/Sapphire: "HO-OH's feathers glow in seven colors depending on the angle at which they are struck by light." Painted art: every feather shaded flat and soft, no highlight. Matte, as on Articuno and Moltres. Tried as Glossy feathers 0.3 / 0 (Pidgeot's row) on the strength of the Ruby text: in the field the sheen showed as gray patches of reflected sky on the tail and wing tips, so the art's matte reading was kept. | medium
+White belly and thighs | feathers | Feathers, white (and its gray shaded side) | Painted art: flat white, soft gray shadow. Its dark gray feather marks and contour are line (white with them as shades goes gray). | medium
+Green wing tips and neck ring | feathers | Feathers, green (and its dark shaded side) | Painted art: flat green tips. | medium
+Pale band between the green tips and the red | feathers | Feathers, pale band | Painted art: the wing feathers fade to white before the green tip. Pigment, so its own row. | medium
+Gold crest and tail fan | feathers | Feathers, four rows from deep gold to pale yellow | Painted art: the tail feathers run from orange-gold at the root to pale yellow tips: a gradient of color, so each depth is its own row. | medium
+Beak | horn | Beak 0.4 / 0.05 (own row from behind, where it is painted a step darker) | Painted art: smooth yellow-orange with one soft lighter top. | medium
+Legs and feet | bare bird skin | Dry hide 0.05 / 0.03 | Painted art: dark slate, flat. The sprite paints them black with gray where lit. | medium
+Talons (white toe tips) | keratin | Claw and tooth 0.7 / 0.05 | The sprite draws a white tip with a gray shade on every toe; the painted art shows the toes dark to the end. | medium
+Mouth interior | wet tissue | Mouth 0.8 / 0 | Shared rule; 14 pixels in front, 4 from behind. | high
+Eye (white, red iris, the lid line when shut) | eyeball | Eye (line art) | Shared rule; the black ring round it is outline. | high
+Glow: none. Silver: "A legend says that its body glows in seven colors." Crystal: "It will reveal itself before a pure-hearted trainer by shining its bright rainbow-colored wings." Ruby/Sapphire say what that is: color "depending on the angle at which they are struck by light", reflected light, not light given off at rest.
+
+== How both were lit (applies to both) ==
+Both sprites are painted in broad flat zones (one wing light and the other dark, front light and back a step darker).
+As one row per color, any zone painted below the row's base turned away from the field's sun and went dark (Lugia's
+haunch, legs and far tail fell to dark slate), and any zone painted above it lost its color under the studio lamp
+(Lugia's white went pale blue, Ho-Oh's bright red went brick). So each zone is its own row with the shade it is painted
+in as its base, all with the same dials, the way the back view gets its own row elsewhere in the library.

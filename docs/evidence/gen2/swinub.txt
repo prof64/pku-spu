@@ -1,0 +1,20 @@
+Swinub line (#220 Swinub, #221 Piloswine): what each surface is made of
+Pokédex text from PokeAPI species data (game named); art = the painted official art, HOME = the 3D render.
+
+#220 Swinub
+Surface | Made of | Material | Evidence | Confidence
+Coat (tan in front, painted two steps darker from behind) | dense hair over the whole body, ragged where it reaches the ground | Fur, large areas -0.1 / 0.05 (rows "fur" and "fur, seen from behind") | No Swinub entry describes the coat; its evolution's do ("covered by a thick coat of long hair", Ruby). Art: flat soft shading, no highlight, a ragged fringe along the bottom. HOME: matte. | medium
+Stripes | pigment in the same hair | same dials, own rows ("fur, stripes", and "fur, stripes, seen from behind") | Art and HOME: dark brown stripes, flat. | high
+Snout | bare skin | Hide 0.25 / 0.08 ("hide, snout", the row name Mankey uses) | "Its nose is so tough that even frozen ground poses no problem." (Crystal); "Rooting the tip of its snout into the ground, it searches for food." (Black 2/White 2). Art: pink with one broad soft paler patch, no hard highlight. | medium
+Eyes | closed, drawn as curved brown lines | outline (line art) | Art and HOME: closed eyes drawn as lines. The sprite's "eyes closed" look is drawn the same. | high
+Glow | none | | No entry mentions light. |
+
+#221 Piloswine
+Surface | Made of | Material | Evidence | Confidence
+Coat (hump, ears, tufts over the eyes; from behind painted in the dark brown) | long shaggy hair | Fur, large areas -0.1 / 0.05 ("fur", "fur, seen from behind") | "PILOSWINE is covered by a thick coat of long hair that enables it to endure the freezing cold." (Ruby); "Covered by a shaggy coat, it is strong against the cold." (Black); "Its shaggy coat makes it unable to see." (Diamond). Art: flat soft shading with one broad pale patch on top, no highlight. | high
+Darker lower band and fringe (front) | the same hair, darker | same dials, own row ("fur, dark fringe") | Art: a darker brown band with a ragged upper edge along the bottom. The back view paints no separate band (the whole back is that brown), so it has none there. | medium
+Snout | bare skin | Hide 0.25 / 0.08 ("hide, snout") | "It checks surroundings with its sensitive nose instead." (Diamond). Art: pink, a small soft paler patch. | medium
+Tusks | the text says ice; painted as solid white tusks | Claw and tooth 0.7 / 0.05 ("claws and teeth, tusks") | "Its tusks of ice thicken when it snows." (Platinum, Black, White); "The Pokémon's white tusks can be used to defeat its enemies." (Legends: Arceus); "uses its tusks to dig up food that has been buried under ice" (Ruby). Art and HOME: opaque white, smooth, a gray underside, nothing showing through. Tried as Ice 0.8 / 0.8: they turned green on grass, yellow with the sun behind and kept bright specks in the cave, so the painted look won. Their dark gray edge is outline (as a shade it would turn a white tusk dark). | medium (the owner may prefer ice)
+Eyes | two small black dots under the hair | eye (line art) | Drawn only in the sprite; the art hides them ("Because the long hair all over its body obscures its sight", Gold). | high
+Female look | shorter tusks | same rows | Checked: 0 misses. |
+Glow | none | | No entry mentions light. |

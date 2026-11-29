@@ -1,0 +1,26 @@
+Remoraid (#223) and Octillery (#224): what each surface is made of
+Pokédex quotes are game text from PokeAPI's species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render.
+
+REMORAID (#223)   related, owner-approved: 0118-goldeen.py, 0129-magikarp.py (same row names and dials)
+
+Surface | Made of | Material | Evidence | Confidence
+Body, head, the two dorsal spikes (pale blue-green) | fish skin | Fish skin 0.15 / 0.08 | No entry describes the skin. Silver: "Using its dorsal fin as a suction pad, it clings to a MANTINE's underside to scavenge for leftovers." Art: flat pale green with soft shading and one broad soft pale patch on the back, no hard highlight; the dorsal spikes are painted solid and body-colored, so they are skin, not thin fin. HOME matte. Base is the greenish step (color 8) between the front view's main color and the back view's shadow color: with the front's color as base the whole back went slate gray in daylight. The palest color (lit top of the head, a block of pixels) is kept in the row (KEEP_TOP): left out, it stayed pale on a head gone dark with the sun behind. | medium
+Two dark stripes on the side | pigment in the same skin | Fish skin 0.15 / 0.08, row "fish skin, stripes" | Art: two darker teal bars on the rear of the body, flat. Own row so light reads them as color, not dents. | high
+Tail lobes, pectoral fins, belly fin | thin fin skin | Fin 0.3 / 0.15 (Goldeen's and Magikarp's row) | Art: paler than the body, gray-white, thin, with fine rays, flat and soft. HOME: pale, thin. The rays and edges drawn in the darker blues are the fin's own shades. | medium
+Inside of the open mouth (dark red) | wet tissue | Mouth 0.8 / 0 | Black 2/White 2: "The water they shoot from their mouths can hit moving prey from more than 300 feet away." The sprite paints it one flat dark red (18 pixels), so light only tints it. Black as a darker shade was tried: it broke into specks. | medium
+Four white pixels at the mouth's corners | teeth | Claw and tooth 0.7 / 0.05 | Drawn only in the sprite (the art's mouth is shut). Shade is the palette's unused pale gray (11), pale gray in the shiny palette too; the unused first color is magenta here. | low (that they are teeth), 4 pixels
+Eye (white, pale shade, pupil, blue-gray ring) | eye | Eye (line art) | Art: a white disc with a dark ring and a dark pupil with a catchlight. The sprite draws the same eye in both the open and the "closed" drawing (it does not blink). | high
+
+Nothing glows.
+
+OCTILLERY (#224)   related, owner-approved: 0073-tentacruel.py, 0138-omanyte.py (same "hide" row and dials)
+
+Surface | Made of | Material | Evidence | Confidence
+Head, mouth tube, eight arms (red) | bare octopus skin | Hide 0.25 / 0.08 (Tentacruel's tentacles, Omanyte's body) | Gold: "It traps enemies with its suction-cupped tentacles then smashes them with its rock-hard head." Ruby: "OCTILLERY grabs onto its foe using its tentacles." No entry says wet or slimy. Art: flat red, soft shading, broad soft lighter patches on the head and arm tops, no hard highlight: matte. HOME matte. The "rock-hard head" is painted exactly like the arms, so it is the same row. Base is the darker red most of both views is painted in. | medium
+Suction cups on the arms, two bumps on the head (yellow) | the same skin, yellow | Hide 0.25 / 0.08, row "hide, suckers" | Diamond: "Its suction cups grip prey tightly." Emerald: "It ensnares its foe with its suction-cupped tentacles". Art: flat yellow knobs with a darker lower edge, no highlight. Their dark olive contour is the row's darkest shade (the tan is a step between, so nothing speckled). | medium
+Hole at the tip of the mouth (black) | the dark inside of the funnel | Mouth 0.8 / 0, row "mouth, dark inside", no shades | Platinum: "It sometimes sprays ink on prey by sticking out only its mouth." Art: a black hole at the snout tip. Drawn flat black (4 pixels, front view), so light only tints it. | high
+Ring drawn round each eye, the shut eye's line (black) | lines on the skin | Seams and wrinkles | Art: a thin line circling each eye on the one head. Tinted, not creases. | high
+Eye (white, gray lower rim, black lid line and pupil) | eye | Eye (line art) | Art: a white half-lidded eye with a dot pupil. Closed lids are drawn in the skin's reds: hide. | high
+Ink | not drawn | none | Black 2/White 2: "It prefers rock crags or pots and sprays ink from them before attacking." Nothing on the sprite. | high
+
+Nothing glows. The female (smaller suction cups) uses the same rows.

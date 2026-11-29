@@ -1,0 +1,38 @@
+The legendary beasts (#243 Raikou, #244 Entei, #245 Suicune), Black 2/White 2 sprites
+Pokédex text from PokeAPI species data (every English entry read). Painted art = Sugimori art; HOME = the 3D render.
+No entry for any of the three names a material except Raikou's rain clouds, and none says anything shines,
+burns or glows at rest, so nothing glows. Dials are finish / body.
+
+RAIKOU (#243)
+Surface | Made of | Material | Evidence | Confidence
+Yellow coat | sleek short coat | Short fur -0.2 / 0.05 (own row for the back view, same dials) | No entry describes it ("This rough POKéMON stores energy inside its body", Crystal, is about temper). Painted art: flat yellow with soft darker shading, no highlight. As Arcanine's and Jolteon's coats. | medium
+Stripes | pigment in the coat | Short fur, stripes -0.2 / 0.05 | Painted art: flat black marks in the coat. Own row, the coat's dials. | high
+White fur (cheeks, crest on the head, chest, belly, rump) | long fur | Fur, large areas -0.1 / 0.05 | Painted art: thick ragged white fur, flat gray shading. As Arcanine's mane. | medium
+Black plate over forehead, nose and ears | a hard plate | Plate 0.2 / 0 (new name; the dials of Shell and Bone: dull and hard) | No entry. Painted art: black with one broad gray lighter area, no hard highlight; HOME the same. | low
+Cloud on the back | rain cloud, drawn as a solid puffy mass | Cloud -0.1 / 0.05 (matte, as large fur) | "It can fire thunderbolts from the rain clouds on its back" (Black 2/White 2; also Diamond, Pearl, Platinum); "The rain clouds it carries let it fire thunderbolts at will" (Gold, HeartGold). Painted art and sprite: opaque purple puffs with broad soft lighter tops and drawn lines between them. Tried as Gas -0.5 / 0.75: it went hot pink with the sun behind and stayed bright in the cave, so it is matte. | medium
+Tail and the X of whiskers | thin tail, whiskers | Short fur -0.2 / 0.05, one flat light blue | No entry says they spark or glow at rest. Painted art: flat pale blue, no highlight. | low
+Fangs, claws | tooth, keratin | Claw and tooth 0.7 / 0.05 | Painted art: the long fangs and the claws are cream with a pale lit side. | medium
+Eye | eye | Eye (line art) | Red iris, white. | high
+
+ENTEI (#244)
+Surface | Made of | Material | Evidence | Confidence
+Brown coat | long shaggy fur | Fur, large areas -0.1 / 0.05 (own rows for the back view and for the far side in shadow, same dials) | No entry describes it ("This brawny POKéMON courses around the earth, spouting flames hotter than a volcano's magma", Crystal). Painted art: ragged-edged brown fur, flat soft shading. As Arcanine's long fur. | medium
+Cream chest | the same fur, cream | Fur -0.1 / 0.05, own row | Painted art: flat cream patch. | high
+White tuft under the chest | the same fur, white | Fur -0.1 / 0.05, own row | Painted art: ragged gray-white tuft, flat. | high
+Paws | short white fur | Short fur -0.2 / 0.05 | Painted art: pale gray paws with soft shading and one soft paler patch on each toe, no hard highlight. | medium
+Red face plate, yellow crest, pale plate round the mouth, gray plates on the back | hard plates | Plate 0.2 / 0 (new name, as on Raikou), a row each | No entry. Painted art: each flat with a soft lighter area, no hard highlight; HOME the same. | low
+Leg bands | hard dark cuffs | Leg bands 0.4 / 0 (new name: hard, a little sheen, solid; not metal) | No entry says what they are. Painted art: a pale streak along each band, the only highlight on the animal; broad and soft, so not a mirror. HOME renders them glossier than the rest. Could be dull metal like Primeape's shackles (0.6 / -1); left non-metal because no source says metal. | low
+Cloud on the back | drawn like trailing smoke, opaque | Cloud -0.1 / 0.05 (matte, as Raikou's) | No entry mentions it ("It is said that when it roars, a volcano erupts somewhere around the globe", Black 2/White 2). Painted art: opaque pale gray-green puffs with a curling wisp, flat soft shading. Not Gas: on Raikou that went bright with the sun behind and in the cave. | low
+Mouth | wet tissue, painted flat dark | Mouth 0.5 / 0 | A big open mouth, as Typhlosion's (0.8 broke into specks there). | medium
+Lower teeth | tooth | Claw and tooth 0.7 / 0.05 | Two small teeth in the open mouth. | medium
+Eyes | eye | Eye (line art) | Orange iris, white; shut, the lids are the coat's tan. | high
+Fire | none drawn | no glow | "ENTEI embodies the passion of magma... It sends up massive bursts of fire" (Ruby/Sapphire) is what it does, not a lit part at rest. | high
+
+SUICUNE (#245)
+Surface | Made of | Material | Evidence | Confidence
+Blue coat | sleek short coat | Short fur -0.2 / 0.05 (own row for the back view, same dials) | No entry describes it ("SUICUNE embodies the compassion of a pure spring of water", Ruby/Sapphire). Painted art: flat blue with soft shading, no highlight; not painted wet. | medium
+White diamonds, muzzle, underside | pigment in the same coat | Short fur, white -0.2 / 0.05 (own row for the back view) | Painted art: flat white shapes in the coat. | high
+Mane | long flowing fur | Fur, large areas -0.1 / 0.05 (own row for the back view) | "It dashes away with the north wind" (Black 2/White 2). Painted art: broad soft paler patches, no hard highlight. | medium
+Ribbon tails | two thin streamer tails | Short fur -0.2 / 0.05 (own row for the back view) | Painted art: flat white with soft gray shading. | low
+Crest | a hard crest | Crest 0.5 / 0 (new name: hard, a clear sheen, solid) | No entry says what it is made of. Painted art: crisp pale streaks along its ridges, the only highlights on the animal; HOME renders it glossier than the body. Not Crystal (1 / 0.6): no entry calls it crystal and the art paints it opaque. | low
+Eye | eye | Eye (line art) | Red iris, white. | high

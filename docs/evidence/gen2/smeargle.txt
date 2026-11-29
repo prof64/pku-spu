@@ -1,0 +1,38 @@
+#235 Smeargle and #241 Miltank: Black 2/White 2 sprites (not one evolution line; each decided on its own)
+Pokédex text from PokeAPI (pokemon-species 235, 241). Painted art: refs/art-235.png, art-241.png; HOME: home-235.png, home-241.png.
+Relatives read and matched: Aipom, Meowth, Tauros, Chansey (and Furret for a cream coat with a brown contour, Seel for a
+flat tongue, Arcanine for a nose). Nothing glows, nothing is polished except Miltank's horns, nothing is metal or clear.
+
+#235 Smeargle
+Surface | Made of | Material | Evidence | Confidence
+Cream coat: beret-shaped top of the head, face, body, arms, feet, tail, base of the brush | a short sleek coat | Short fur (-0.2 / 0.05), rows "short fur" (front, base the pale cream) and "short fur, seen from behind" (base a step darker) | No entry describes the coat. Art: flat soft cream everywhere, smooth silhouette, no highlight. HOME: the same, soft. The front is painted in the pale cream and the back a step darker, with no shade between, so each view has its own row (same dials). | medium
+Brown: ears, ring around the eye, collar, two stripes on each wrist, ankle bands | the same coat, brown | Short fur, own row "short fur, ears and bands" | Art: flat brown, no highlight. Markings take the dials of what they sit on. | medium
+Paint on the brush (green; red when shiny) | tail fur soaked in the fluid it secretes | New row "wet paint" 0.4 / 0.1 (and "wet paint, seen from behind", same dials) | Gold: "A special fluid oozes from the tip of its tail. It paints the fluid everywhere to mark its territory." Ruby: "a body fluid that leaks out from the tip of its tail". Black 2/White 2: "It marks its territory by using its tail like a paintbrush." So it is wet. Art: soft pale streaks and a ragged white edge, no hard highlight, so satin and not the polished Sludge row (0.7 / 0.2). | medium-low
+Paw print on the back (green, back view only, 14 pixels) | a comrade's paint dried on the coat | Short fur, own row "short fur, paw print" | Silver: "Once it becomes an adult, it has a tendency to let its comrades plant footprints on its back." Drawn in one flat green. | medium
+Tongue tip (5 pixels) | bare wet skin | Hide (0.25 / 0.08), row "hide, tongue" (as Seel) | Art: a small flat pink tongue with a line, no highlight. Not the wet Mouth row. | medium
+Eyes | eye | Eye (line art) | Art: white with a black pupil and brown ring; the sprite adds grays. The far eye's two pixels too. Shut, the lid's line. | high
+Other decisions: the cream's brown contour (colors 6, 5 and 4) and toe lines are outline, not the cream's darkest
+shades: as shades they speckled the whole front olive in daylight, and the shiny coat went khaki (the pale-coat rule;
+Furret is done the same way). So the cream row is 3 and 2 only. From the front the whole leg under the body is read as
+the ankle band (painted in the lighter brown with its own shading); from behind the band is three rows above the
+foot. From behind, six darker pixels under the fist are read as the wrist band (low confidence). The front view's
+brush rests turned on its side and flipped for the first frames of the idle, so the shadow contour it was painted
+with lies along its top: its darkest green, the thin dark green strokes between its tufts and three softening pixels
+are outline there; otherwise 11 pixels could not be given back.
+
+#241 Miltank
+Surface | Made of | Material | Evidence | Confidence
+Pink coat: head, body, arms, legs | a cow's short coat | Short fur (-0.2 / 0.05), row "short fur" (as Tauros's coat and Chansey) | No entry describes any surface: every entry is about its milk (Gold: "Its milk is packed with nutrition, making it the ultimate beverage for the sick or weary.") or its strength (Moon: "it's quite tough and strong"). Art: flat soft pink, no highlight. HOME: the same. | medium
+Pale front of the muzzle (12 pixels; and the lids when the eyes shut) | the same coat, a step paler | Short fur, own row "short fur, muzzle" | Art and HOME paint the muzzle the same pink; the sprite draws its front in the palette's pale cream. Its own row so that cream cannot spread over the pink body under a lamp. | medium
+Black hood over head and neck, ears, patches on the back | the same coat in black | Short fur, own row "short fur, black patches"; the 22 single dark pink pixels softening the patches' edges are "short fur, patch edges" (no shades: tinted only) | Art: flat black with a soft gray light, no highlight. Markings take the dials of what they sit on. | medium
+Inside of the far ear (yellow, 8 pixels) | thin fur inside the ear | Short fur, own row "short fur, ear insides" (as Meowth) | Art: flat pale yellow. | medium-low
+Tail cord (yellow) | a thin tail in short hair | Short fur, own row "short fur, tail" (as Tauros's tails) | Art: an even pale yellow line, no highlight. | medium
+Ball at the end of the tail (black) | a tuft of longer fur | Fur for large areas (-0.1 / 0.05), row "fur, tail tuft" (as Tauros's tail tufts) | Art: a flat black ball with a soft gray light, no highlight. | medium-low
+Udder (cream) | bare skin | Hide (0.25 / 0.08), row "hide, udder" | Crystal: "one must have a knack for rhythmically pulling up and down on its udders." Art: flat cream with soft shading, no highlight. | medium
+Four teats (pink) | bare skin | Hide (0.25 / 0.08), row "hide, teats" | Art: flat pale pink with a soft lighter tip, no hard highlight; the sprite puts one pale pixel on each, which stays as painted. | medium
+Horns (white, tiny) | horn | Claw and tooth (0.7 / 0.05), row "claw and tooth, horns" (as Tauros) | Standard for white horns. Art: too small to show a highlight either way. | medium
+Hooves on all four limbs (black) | hard horn | row "hooves" 0.4 / 0 (Tauros's row) | Art: flat dark planes, no highlight. The near hind hoof is drawn mostly in the black of the line. | medium
+Nose (two dark pixels around a white one) | bare wet skin | row "nose" 0.25 / 0.08, no shades: tinted only (as Arcanine) | Art: a black nose with one white spot, which the sprite paints itself. | medium
+Eyes | eye | Eye (line art) | Art: white, blue iris, black pupil, white catchlight. Shut, lid lines (outline). | high
+Other decisions: the smile and the brow line, drawn in the coat's dark pinks, are outline (as Chansey's smile). The
+udder's edge seen from behind is the same udder row. No mouth interior is drawn. Nothing departs from the standard table.

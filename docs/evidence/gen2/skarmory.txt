@@ -1,0 +1,36 @@
+Skarmory and Kingdra: what each surface is, and why. Pokédex text from PokeAPI's species data; art = the Sugimori
+painting (refs/art-227.png, art-230.png); HOME = the 3D render (shape and color only).
+
+SKARMORY (#227)
+
+Surface | Made of | Material | Evidence | Confidence
+Head, crest, body, thigh plate, every silver wing blade | steel armor | metal 0.9 / -1 (Steelix's and Magnemite's row) | Emerald: "A POKéMON that has a body and wings of steel." Black 2/White 2: "Its heavy-looking iron body is actually thin and light, so it can fly at speeds over 180 mph." Moon: "Its metal body is sturdy, but it does rust rather easily." Ruby: "entirely encased in hard, protective armor." Art: pale silver with lighter bands along the head, the breast plate and each wing blade. | high (metal); medium (0.9 rather than a duller 0.6: Moon says it rusts, Sapphire that the wings get "tattered and bashed in")
+Neck rings, legs, feet, hooked tail | the same armor in a darker steel | metal, neck legs and tail 0.9 / -1 (own row, darker base) | Same entries ("clad entirely in iron-hard armor", Diamond). Art and HOME: a darker blue-gray than the body, the neck drawn as separate rings with a pale streak on each. The black lines between rings are outline (overlapping pieces). | high (metal); medium (own row)
+Toes (pale, white at the points) | blades of the same bright steel | metal, talons 0.9 / -1 (own row: the only steel painted up to white) | No entry names the feet. The sprite paints three long pale toes on each dark foot; HOME gives the toes paler points; the art paints the feet dark all over. | medium-low (Claw and tooth 0.7 / 0.05 would be the other reading)
+Red feathers under the near wing (front view only) | hard, sharp blade feathers | blade feathers 0.2 / 0 (new row: hard and solid, dull) | Crystal: "The feathers that it sheds are very sharp. It is said that people once used the feathers as swords." Sword: "The pointed feathers of these Pokémon are sharper than swords." Art: flat red with thin drawn streaks, no light band, where the silver beside it has one; HOME flat. Tried as dull metal (0.6 / -1): washed out pink under the lamp and went brown in the field. | medium-low (the text makes them metal; the art paints them flat)
+Teeth | tooth | claws and teeth 0.7 / 0.05 | Art: a row of white teeth in both jaws. Three white pixels in front, one pale blue from behind; the pale blue is the white's shade (the palette's first color is green). | high
+Mouth inside | wet tissue | mouth 0.8 / 0 | Art: red mouth, pink tongue. The sprite paints it one dark red, 13 pixels. | high
+Eye | eye | eye (line art) | Art: yellow with a black slit. No entry says it glows. The closed lid is steel. | high
+Seams drawn in black inside the body's steel | lines on one plate | seams and wrinkles | Art: thin seam lines across the armor. | medium
+Glow | none | | No entry says any part gives off light. |
+
+KINGDRA (#230)
+
+Surface | Made of | Material | Evidence | Confidence
+Head, snout, antlers, body, tail, the blue rods of the back fin | scaled sea-dragon skin with a gleam | glossy scales 0.3 / 0.08 (new row: Seadra's fish skin 0.15 / 0.08 with the soft sheen an entry names, as Pidgeot's Glossy feathers and Ninetales's Glossy fur were set) | Shield: "Scales shed by this Pokémon have such a splendorous gleam to them that they've been given to royalty as gifts." Art: flat blue, soft shading, one broad paler patch on the body and none hard; HOME soft. The art alone would give Seadra's matte row; the entry is the source. Lit, 0.3 and 0.15 were compared side by side and differ only slightly; neither looks slick. | medium (if overruled: finish 0.15 and the name "fish skin")
+Rings round the body, lines of the face (navy) | lines drawn on one smooth body | the skin's darkest shade | Art: thin lines across a body shaded as one tube. | medium
+Belly plates (yellow, orange, brown) | the same skin in plates | fish skin, belly 0.15 / 0.08 (Seadra's row) | Art: flat yellow-orange plates with thin lines between them, no highlight. The entry speaks of scales; the belly is kept matte as on Horsea and Seadra. | medium
+Sheet of the big back fin (white) | thin skin | fin 0.3 / 0.15 (Seadra's, Dratini's row) | Art: a thin white-gray sheet between the blue rods, flat and soft. Emerald: "When it comes up to the surface, it creates a huge whirlpool". Its blue edge is its darkest shade. | high for what it is, medium for the dials
+Small fin behind each cheek (gray-white) | thin skin | fin, cheek 0.3 / 0.15 (own row: painted in neutral grays) | Art: a small white fin with gray shading behind the cheek. | medium
+Eyes | eye | eye (line art) | Art: red iris under a heavy black lid. No entry says they glow. Closed lids are lines on the head (seams and wrinkles), as on Seadra. | high
+Snout opening | drawn black | outline | The sprite paints it black only. | high
+Glow | none | | No entry says any part gives off light. |
+
+Notes
+- Skarmory: three metal rows share the steel blues but differ in base, so the dark neck, legs and tail stay darker
+  than the body under any light. In the field the steel goes green below (it mirrors the grass), as Steelix does.
+- Skarmory: the red feathers stay red in the cave (at about half their studio brightness) beside steel gone dark.
+- Kingdra: KEEP_TOP on the skin row. The palest blue is the broad lit patch of the crest; left out of the row it
+  stayed a pale wedge on a head gone dark with the sun behind.
+- Kingdra: skin base is the mid blue (4), between the front's pale blue and the back's darker one, as on Seadra.
+- The small white rectangle in the rain column is the scene's lit window, not the sprite.

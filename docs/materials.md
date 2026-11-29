@@ -631,6 +631,19 @@ What it added:
 - **Cotton** (Jumpluff's balls) is -0.1 like large fur: Fluff at -1 broke into speckle.
 - **Unown** is one sprite, the letter A: the game's source has no other letters.
 
+## Part 1, continued: #202 to #251
+
+The rest of Gen 2, made the same way on 2026-11-29 (Steelix, Qwilfish and Magcargo were already done). Each line's table is in `docs/evidence/gen2/`.
+
+What it added:
+
+- **Steel that mirrors:** Forretress's shell (dull, 0.6) and Skarmory's body (0.9) are metal and mirror the place, as Steelix does. Scizor is not: as true metal its red went pink under the sky and brown over grass, so it is a polished hard shell (0.6 / 0). Skarmory's red feathers are a dull solid for the same reason.
+- **A back view's own row is now common.** Most of these sprites paint the back a step darker, so "<row>, seen from behind" appears on about half of them.
+- **A contour two steps darker than the coat** (Swinub's back, Elekid) pulled the whole coat olive in daylight until it went to the outline row.
+- **Glow:** only Slugma (its magma body, as Magcargo). Teddiursa's crescent, Elekid's horns, Magby, Ho-Oh's feathers and the beasts do not glow at rest.
+- **Ice and gloss named by an entry but not painted** stayed out: Piloswine's "tusks of ice" are plain tusks (as ice they went green on grass), Ho-Oh and Lugia are matte feathers. Kingdra's scales have a soft gloss (0.3) from its entry.
+- **Clothes** follow the game's own part names where no entry speaks: Tyrogue's trunks and shoes are cloth, the fighters' bands are bandages.
+
 ## Part 2: a general guide
 
 Typical values for the kinds of surface Pokémon are made of. Quotes are game text and name the game.

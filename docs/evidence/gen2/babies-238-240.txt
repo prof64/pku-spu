@@ -1,0 +1,38 @@
+Smoochum (#238), Elekid (#239), Magby (#240): three unrelated babies, each decided on its own and matched to its
+filed evolution: Jynx (#124), Electabuzz (#125), Magmar (#126).
+Pokédex quotes are game text from PokeAPI's species data (pokemon-species 238, 239, 240, English). "Art" is the
+painted official art (refs/art-238, art-239, art-240); "HOME" is the Pokémon HOME render (refs/home-...), which
+shades everything softly and proves no sheen. Nothing on any of the three glows at rest.
+
+== #238 SMOOCHUM ==
+
+Surface | Made of | Material | Evidence | Confidence
+Pink face | bare skin | Hide 0.25 / 0.08, row "hide" (Jynx's face) | No entry says what the skin is like (Sword: "If its face gets even slightly dirty, Smoochum will bathe immediately."). Art: flat pink with soft shading, no highlight. HOME: even. | medium
+Pink lower body | the same skin | Hide, the same row | Art and HOME paint it exactly the face's pink, with no hem or fold. The sprite's own drawing name for it is "omutu" (diaper); Jynx's gown was made cloth on such a name, but there the art paints a gown. Cloth (-0.2 / 0) would look almost the same. | low
+Cream chest, arms, hands and feet | the same skin, cream | Hide, row "hide, cream" | Art: flat cream, soft shading; hands and feet are plainly bare. Its olive contour is its darkest shade (it is also painted broad, as the shadow under the chest and on the far foot). | medium
+Lips | bare skin | Hide, row "hide, lips" (Jynx's lips) | Ultra Moon: "Highly perceptive sensors, Smoochum's lips are kept moist by its daily application of tree sap." Gold: "Its lips are the most sensitive parts on its body." Art: flat pale pink, no highlight, so not made wet; one pale color in the sprite, shaded with the face's pink painted inside them. | medium (the Ultra Moon text could argue for a sheen)
+Mouth (one dark pixel) | wet tissue | Mouth 0.8 / 0 | Shared rule. | high
+Blonde hair: the bob and the tuft on top | hair | Fur, large areas -0.1 / 0.05, row "fur, hair" (Jynx's hair) | No entry. Art: flat pale yellow, soft shading, no highlight; HOME even. The palette has a step between the yellow and the olive contour, so (unlike Jynx's) the contour and the lines between locks stay the row's darkest shade. | medium
+Eyes (white, gray shade, pupil) | eye | Eye (line art) | Shut lids are drawn line. | high
+
+== #239 ELEKID ==
+
+Surface | Made of | Material | Evidence | Confidence
+Yellow coat: body, horns, fists, feet | short, sleek fur | Short fur -0.2 / 0.05, rows "short fur" and "short fur, seen from behind" (Electabuzz's coat) | No entry describes the coat. Art: flat yellow with soft shading, no highlight anywhere, the horns the same as the body. HOME smooth. The front is painted in the bright yellow, the back in the dark gold: as one row with the gold between them as base, the front went dull under the lamp, so each view has its own row and base. Brown contour is the darkest shade. | medium
+Horns (the two plug prongs) | not stated; drawn as part of the coat | the coat's row | Black 2/White 2: "Spinning its arms around to generate electricity makes the area between its horns shine light blue." Platinum: "A weak electric current flows between its horns." Art paints them the coat's flat yellow, running into the head without a line. Not Spines (0.4): no highlight painted. The holes are black line. | medium-low
+Black stripes on the arms and back, the bolt and band on the belly, the legs | the same fur, black | Short fur, row "short fur, stripes" (Electabuzz's) | Art: flat black with a dull gray lit side. The legs are drawn in the line's black: broad black is leg, one-pixel strokes stay line. | high
+Claws on the fists | keratin | Claw and tooth 0.7 / 0.05 | Art and HOME: three white knobs on each fist with a gray shade. | medium
+Eyes (white, pupil, dark brow line) | eye | Eye (line art) | As Electabuzz. Shut lids and the brown mouth line are drawn line. | high
+Glow | none | no glow | The horns shine only while it charges (Black 2/White 2 above; Crystal: "The space between its horns flickers bluish-white when it is charging energy."), and no entry gives Elekid Electabuzz's body that glows in darkness. | high
+
+== #240 MAGBY ==
+
+Surface | Made of | Material | Evidence | Confidence
+Red body, head lumps, arms, legs, tail | bare hide | Hide 0.25 / 0.08, row "hide" (Magmar's) | No entry says what the skin is like (Platinum: "Its magma-like blood circulates throughout its body. Its body's heat can top 1,100 degrees F."). Art: flat red with soft shading, no highlight. HOME soft. The lines between the head's lumps are creases (outline row). | medium
+Yellow belly patch | the same hide, yellow | Hide, row "hide, yellow" (Magmar's) | Art: flat yellow flame-shaped patch, no highlight. | medium
+Bill | horn-like bill | Beak 0.4 / 0.05 (Magmar's) | Art: yellow with a soft paler top, which the sprite paints too. | medium
+Hole at the bill's tip | wet tissue | Mouth 0.8 / 0 | Four pixels. Black 2/White 2: "Embers escape its mouth and nose when it breathes." | high
+Claws on the feet, spikes on the hands | keratin | Claw and tooth 0.7 / 0.05 | Art: white points with a gray shade and a small light. | medium
+Black neck band | not stated anywhere | row "neck band" 0.2 / 0, no shades (Magmar's "neck and ankle bands"; Magby has none at the ankles) | Art: flat black. The sprite paints it black with one gray glint, kept as painted. | low
+Eyes (white, gray lid, pupil) | eye | Eye (line art) | Shut lids are drawn line. | high
+Glow | none | no glow | Magmar's faint body glow rests on "Its body always burns with an orange glow" (Red/Blue). No Magby entry says its body glows, shines or burns at rest; the embers and flames it breathes (Gold: "hot embers dribble out of its mouth and nostrils") are not drawn in the sprite. | medium (the owner may want Magmar's faint glow of 8 for the pair to match)

@@ -1,0 +1,26 @@
+Scizor (#212) and Heracross (#214): unrelated Pokémon, each decided on its own.
+Quotes are game text from PokeAPI's species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render
+(shape and color only).
+
+SCIZOR (#212)
+
+Surface | Made of | Material | Evidence | Confidence
+Head, thorax, abdomen, limbs, pincers, the red leading edge of each wing | a hard shell, as hard as steel | Insect shell made more polished: 0.6 / 0, row "insect shell, steel-hard" | Ruby/Sapphire: "SCIZOR has a body with the hardness of steel." Diamond/Pearl: "It has a steel-hard body." Legends: Arceus: "The shell covering its body has been shown to be stronger than forged steel." Sun: "its metal body would become too hot and melt in the heat of battle." Shield: "Even Scizor's muscles are made of metal." Crystal: "This POKéMON's pincers, which contain steel". Art: saturated red with crisp pale highlight patches on the top of each pincer, the shoulders, the head crests and the thighs, clearer than Scyther's; HOME smooth red. docs/materials.md (judgment calls) names Scizor: "a hard insect shell ... satin to polished, body 0, not metal". Tried as true Metal (0.9 / -1 and 0.6 / -1): the red went pink under the sky and the lamp and brown over the grass, and lost the design's color. So: Scyther's shell (0.45) a step harder, the finish at which a row is lit round with a hard highlight (Ball shell's 0.6); 0.8 looked lacquered and slick under the lamp. Base is the red (color 4) most of both views is painted in; the pale red (7% of the shell) is its top shade. | material medium; finish medium-low
+Chest, abdomen and neck plates (charcoal) | plates of the same body, darker | Belly plate 0.15 / 0, row "belly plate, charcoal" | Not described in any entry. Art: flat charcoal with a faint lighter gradient, no highlight; HOME flat dark gray. Solid, so it goes dark with the body. | medium-low
+Eye pattern on each pincer (yellow spot, brown shade, charcoal rim) | pigment in the pincer's shell | The shell's dials, rows "insect shell, eye pattern" and "... rim" | Gold: "It swings its eye-patterned pincers up to scare its foes. This makes it look like it has three heads." Black 2/White 2: "It raises its pincers with eyelike markings for intimidation." Art: a flat yellow oval ringed in dark gray. Does not glow. | high
+Inside of each pincer (black) | the hollow of the claw | Outline (stays as drawn) | Art: dark gray to black inside the open pincer. The sprite draws it in the outline's black. | medium
+Toe claws and heel spurs (pale gray, dark gray contour) | claw | Claw and tooth 0.7 / 0.05 | Art: a pale pointed tip on each foot; HOME: white claws. Not described in any entry. The dark gray contour is their darkest shade. | medium
+Wings (white and pale gray) | thin insect wing | Insect wing 0.4 / 0.3 | Silver: "Its wings are not used for flying. They are flapped at high speed to adjust its body temperature." Art: pale gray-blue, veined, the far wing showing through; HOME pale and see-through. Same dials as Scyther and Beedrill. As on Scyther they stay somewhat brighter than the body in the cave. | body medium; finish low
+Eyes (yellow, white, black pupil) | eye | Eye (line art) | Art: yellow eyes with a black pupil under a heavy brow. The dark red lid line and the closed-eye line are outline. | high
+
+Nothing glows. The Female look (a larger abdomen) uses the same rows.
+
+HERACROSS (#214)
+
+Surface | Made of | Material | Evidence | Confidence
+Horn, antennae, head, body, wing cases, arms, legs (blue) | hard beetle shell | Insect shell 0.45 / 0 | Emerald: "It is completely clad in a steel-hard shell." (hard, not metal: no entry says metal, and it is not a Steel type). Black 2/White 2: "No matter how heavy its opponents, it flings them far away with its prized horn." Art: soft broad lighter patches on the horn, the top of the head, the belly plate and each limb, no small hard highlight; HOME smooth, softly shaded. Same row as Pinsir, Scyther, Kakuna. The horn is painted exactly like the body, so it is the same shell (Pinsir's paler horns are a different surface). Base is the mid-dark blue (color 4) most of both views together is painted in; the pale blue is the broad lit top (about 2% of the shell), kept in the row (KEEP_TOP). | medium
+Lines around the belly plate, between the wing cases and thorax, between the horn's prongs, at the limb joints; brow and mouth lines | where plates overlap | Outline (creases) | Art and HOME draw the belly plate and the wing cases as separate plates. The same dark blue along the outside stays the shell's darkest shade. As Pinsir. | medium
+Claws of the hands and feet (white, gray shade and contour) | claw | Claw and tooth 0.7 / 0.05 | Sapphire: "HERACROSS has sharp claws on its feet. These are planted firmly into the ground or the bark of a tree". Pearl: "With powerful legs and claws". Art: white pointed claws on the hands and feet, the brightest part. | high
+Eyes (pale yellow, amber ring, black pupil, catchlight) | eye | Eye (line art) | Art: yellow eyes ringed in orange with a large black pupil and a white catchlight. Closed eyes are dark blue lines (outline). | high
+
+Nothing glows. The Female look (a heart-shaped horn tip) uses the same rows.

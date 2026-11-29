@@ -1,0 +1,38 @@
+Dunsparce and Gligar: what each surface is made of
+Pokédex text from PokeAPI (pokemon-species 206 and 207, English). Painted art = refs/art-206.png, art-207.png;
+3D model = refs/home-206.png, home-207.png. Not one evolution line: each decided on its own.
+
+DUNSPARCE (#206), "Land Snake Pokémon"
+
+Surface | Made of | Material | Evidence | Confidence
+Body, head, tail (yellow) | a snake's dry scaled skin | Snake scales 0.15 / 0.05 (Ekans's row "snake scales") | No entry describes the skin. Black 2/White 2: "It creates mazes in dark locations. When spotted, it flees into the ground by digging with its tail." Crystal: "It hides deep inside caves where no light ever reaches it". Painted art: flat yellow with broad soft shading; the only light mark is one tiny pale dot on top of the head. HOME: evenly soft. Matte, as Ekans and Arbok. | medium
+Drill tail (yellow, ochre grooves) | the tail itself, shaped as a drill | Snake scales (in the body's row) | Ruby/Sapphire: "DUNSPARCE has a drill for its tail. It uses this tail to burrow into the ground backwards." Gold: "furiously boring into the ground with its tail." Painted art and HOME: the body's own yellow, thin groove lines, soft shading, no highlight, so it is skin over the drill, not bare horn. The grooves are lines on one cone: kept as the row's ochre shade. | medium (Spines 0.4 / 0 is the other reading)
+Lower jaw, the two chin prongs, belly (teal) | the same scales in another color | Snake scales 0.15 / 0.05, row "snake scales, underside and markings" | No entry mentions them. Painted art: flat teal, soft shading, the prongs in the jaw's own teal with no highlight. | medium
+Rings round the eyes, bands across the back (teal) | pigment in the same scales | the same row | Painted art: flat teal rings and bands, no relief. The far ring runs into the jaw's teal on the sprite, so one row (as Ekans's band and belly). | high
+Bands between the teal ones (cream) | pigment in the same scales | Snake scales 0.15 / 0.05, row "snake scales, cream bands" | Painted art: flat cream, no relief. | high
+Shut eyelids (cream, the far one half a step darker) | skin of the lids | Snake scales 0.15 / 0.05, row "snake scales, eyelids" | Painted art and HOME: the eyes are always shut, cream lids with one line across. A surface, not line art: as line art the lids stayed bright on a body gone dark with the sun behind. Base is the darker of its two colors: with the cream as base the far lid's shaded half went olive in a field. | medium
+Line across each shut eye | the closed eye | Eye (line art) | Painted art: one dark line across each lid. Black with a gray pixel beside it on the sprite. | high
+Wings (white, two lobes each) | small soft white wings | Feathers -0.2 / 0.05 (back view: "feathers, seen from behind", its own base) | Silver: "It can float just slightly using its wings." Sword: "This Pokémon's tiny wings have some scientists saying that Dunsparce used to fly through the sky in ancient times." No entry says what they are made of. Painted art: opaque white, each a large lobe over a small one, pale gray shading, no highlight, no veins: not an insect's clear wing. HOME: matte white. | medium-low (what they are made of is not stated; matte white is from the art)
+Slate gray line: round the banded back on its lit side, round the wings and between their lobes | drawn line; overlapping pieces | Outline | The cream, the teal and the white have no step down to it. | medium
+
+Nothing glows. Departures from the starting table: none in the dials.
+Bases: yellow is its mid yellow (most of both views; the front's pale yellow is its lit top). Wings from the front take
+their light gray (with white the far wing went slate in a field); from behind, their gray lower lobe.
+
+GLIGAR (#207), "Fly Scorpion Pokémon"
+
+Surface | Made of | Material | Evidence | Confidence
+Head, ears, body, arms and pincers, legs and clawed feet, tail segments, lower jaw (pink) | plain bare skin | Hide 0.25 / 0.08 (Crobat's and Aerodactyl's row "hide") | No entry names the body covering. Ruby/Sapphire: "hangs on to the face of its foe using its clawed hind legs and the large pincers on its forelegs". Painted art: flat pink with broad soft lighter areas (top of the head, the curve of each pincer, the chest), no small hard highlight anywhere; pincers and toes are the body's own pink, painted the same. HOME: evenly soft. Not Insect shell (0.45): nothing is painted with a sheen. | medium
+Barb at the end of the tail (bulb and point; smaller on the female) | hard barb, hide-colored | Spines 0.4, body 0.05 (row "spines, stinger") | Black 2/White 2: "jabs the stinger on its tail into the prey". Ruby/Sapphire: "injects the prey with its poison barb." Legends Arceus: "Its tail is tipped by a thick, horrible stinger." Painted art: the body's pink, in shade, no highlight, so the table's row for hide-colored barbs, not Claw and tooth. | material high; dials medium
+Wing membrane, front (blue) | thin skin between arm and leg | Wing membrane 0.3 / 0.3 (Crobat's and Aerodactyl's row) | Silver: "it spreads its wings and glides down to attack." Diamond/Pearl: "It sails on the winds with its limbs extended". Painted art: flat blue with thin fold lines, no highlight. Its dark blue edge and folds are its darkest shade. | high
+Wings seen from behind (pink) | the membrane's outer side | "wing membrane, outer side" 0.3 / 0.08 | The back sprite draws the two wings as pink sheets that meet down the back and cover the lower body. | medium
+Pink finger at each wing's tip | skin | Hide | Painted art: a pink hook where the membrane ends. | high
+Tongue (salmon, a line down the middle) | wet muscle | "tongue" 0.5 / 0 (Lickitung's row) | No entry mentions it. Painted art: a long salmon tongue with a soft gradient and no hard highlight. About 70 pixels: below the mouth's 0.8, as other big tongues. Its maroon edge and center line are its darkest shade. | medium
+Fangs (white, light gray) | tooth | Claw and tooth 0.7 / 0.05 | Painted art: two white fangs under the lip. A few pixels; the slate line round them is outline. | high
+Eyes | eyeball | Eye (line art) | Painted art: white with a small black pupil and a dark brow. On the sprite: white, its gray, a slate rim, black pupil and brow; shut, a black lid line. | high
+
+Nothing glows.
+Departures from the starting tables:
+- Stinger: Spines with body 0.05 instead of 0. Fully solid, the bulb went near black with the sun behind, darker than the tail it sits on.
+- Wings from behind: 0.3 / 0.08 instead of Aerodactyl's and Crobat's 0.3 / 0.2. At 0.2 the sheets lit up with the sun behind and left the top of the body as a dark half disc with a flat lower edge (the lower body is hidden behind the sheets on this sprite).
+Other calls: Hide rather than Insect shell for the whole body; pincers and toe claws left in the hide (drawn in its pink, no highlight, as Aerodactyl's toes). Hide base is the mid pink (5): the front is painted pale, the back a step darker.

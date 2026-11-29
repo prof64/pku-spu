@@ -1,0 +1,51 @@
+Larvitar, Pupitar and Tyranitar: lighting evidence
+Pokédex text is game text from PokeAPI's species data. "Art" is the Sugimori painting (refs/art-246, art-247,
+art-248); "HOME" is the Pokémon HOME render, used for shape and color only. Nothing on the three glows (no
+entry says so). The species names ("Rock Skin", "Hard Shell", "Armor" Pokémon) are the games' own categories.
+
+#246 Larvitar
+Surface | Made of | Material | Evidence | Confidence
+Green skin: head and horn, body, arms, legs, tail and its plates | rock-like skin | Rock 0 / 0 (row "rock", as Geodude and Onix; the back view in its own row "rock, seen from behind") | The games call it the "Rock Skin Pokémon". Black 2/White 2: "Born deep underground, it comes aboveground and becomes a pupa once it has finished eating the surrounding soil." Gold: "It feeds on soil. After it has eaten a large mountain, it will fall asleep so it can grow." No entry describes the surface further. Art: flat pale green, soft broad shading, no highlight anywhere; HOME matte | medium (the category names the skin; no entry describes it)
+Pale streak down the horn's lit edge and along the snout | the same skin at its most lit | Rock (row "rock, edge light") | Sprite: a band of the palest green on the horn and snout. Art: the horn's lit side is a soft paler green, no hard highlight | high
+Red diamond on the belly, ribbed | the same skin, red | Rock 0 / 0 (row "rock, belly") | No entry mentions it. Art: flat red with a soft darker lower edge and thin lines across, no highlight; HOME flat red | medium (matte is plain in the art; what it is made of is not stated)
+Black diamond on the side | a hole | Outline (black, as drawn) | Art and HOME: a black opening with a thin rim | high
+Toenails (pale, three pixels a foot, front view) | nail | Claw and tooth 0.7 / 0.05 | Art and HOME: small white nubs on each foot. Drawn in the palest green; their shade is the skin's light green (the palette's first color is purple, not gray) | medium
+Eye (white, red iris) | eye | Eye (line art) | Art: white with a red iris and a slit pupil; the black mark under it is the outline's black. Closed, the lid is drawn in the skin's colors | high
+
+Calls
+- The front is painted a step lighter than the back, and the palette has no shade between: the back view has its own
+  row with the mid green as base (as Togetic).
+- "Rock" rather than a hide: only the category says rock skin. Plated hide 0.2 / 0.03 (Rhyhorn) would look almost the same.
+
+#247 Pupitar
+Surface | Made of | Material | Evidence | Confidence
+Blue-gray shell: spiked head mask, ringed body, the two nubs | a pupa's hard shell | Hard shell 0.2 / 0 (row "hard shell") | The games call it the "Hard Shell Pokémon". Gold: "Its shell is as hard as sheet rock, and it is also very strong." Crystal: "It will not stay still, even while it's a pupa. It already has arms and legs under its solid shell." Diamond: "Its body is as hard as bedrock." Ruby: "The body is very durable - it avoids damage even if it hits solid steel." Black 2/White 2 says nothing of the surface: "This pupa flies around wildly by venting with great force the gas pressurized inside its body." Art: flat blue-gray with soft broad paler streaks on the spikes and brow, no small hard highlight; HOME smooth and matte | high (shell named in three entries; dull is plain in the art)
+Pale band on top of the long spike and the crest's lit edges | the same shell at its most lit | Hard shell (row "hard shell, edge light") | Sprite: the palest blue only there. Art: soft pale streaks in the same places | high
+Grooves between the body's rings, plate edges (dark blue lines) | grooves in the one shell | Hard shell (its darkest shade) | Art: thin dark lines across the body and under the mask | medium
+Eye sockets, gaps under the spikes | hollows | Outline (black, as drawn) | Art and HOME: black openings around each eye and on the brow | high
+Eyes (white, gray ring, red pupil; shut: gray and dark blue lid lines on the black) | eye | Eye (line art) | Art: a white eyeball with a small red pupil inside the black socket | high
+
+Calls
+- Hard shell (0.2 / 0), not Rock (0 / 0): the entries say shell and compare its hardness to rock ("as hard as sheet
+  rock"). Its stages before and after are Rock; the two look nearly alike, both matte.
+- The grooves are the shell's own darkest shade, not creases: as lines in the outline row they stayed blue on a body
+  gone dark with the sun behind it (Metapod's are creases).
+- The gas it vents is not drawn; nothing glows.
+
+#248 Tyranitar
+Surface | Made of | Material | Evidence | Confidence
+Green armor: head and crest, body, arms, legs, tail, back spikes | the line's rock skin grown into armor | Rock 0 / 0 (row "rock", Larvitar's; the back view "rock, seen from behind") | The games call it the "Armor Pokémon". Gold: "Its body can't be harmed by any sort of attack, so it is very eager to make challenges against enemies." Black 2/White 2 says nothing of the surface: "The quakes caused when it walks make even great mountains crumble and change the surrounding terrain." Art: flat green with a mottled, stony texture, soft shading, no highlight; HOME matte | medium (no entry names the armor's material; rock from Larvitar's category and the art's texture)
+Pale patch on top of the head and the first crest spike | the same armor at its most lit | Rock (row "rock, edge light") | Sprite: the palest green only on the head's top, front view | high
+Blue belly, ribbed, and the blue diamond on the back | the same armor, blue | Rock 0 / 0 (row "rock, belly", Larvitar's) | No entry mentions it. Art: flat gray-blue, mottled like the green, thin lines across, no highlight; HOME flat blue | medium
+Black hollows in the chest, back and knees | holes | Outline (black, as drawn) | Art and HOME: black openings with rims | high
+Claws (white, gray edge) | claw | Claw and tooth 0.7 / 0.05 (as Rhyhorn, Nidoking) | Crystal: "In just one of its mighty hands, it has the power to make the ground shake and mountains crumble." Art: white pointed claws on hands and feet, lighter than anything else on it | medium
+Teeth | tooth | Claw and tooth 0.7 / 0.05 | Art and HOME: white fangs in the open mouth | high
+Mouth inside (dark red, orange tongue) | wet mouth | Mouth 0.8 / 0 (as Geodude, Nidoking) | Art: an open pink mouth. Ten pixels; at 0.5 a brighter speck appeared in the cave, so it stays 0.8 | medium
+Eye (white, grays) | eye | Eye (line art) | Art: a small white eye under a black brow line. Closed, the lid is drawn in the armor's colors | high
+
+Calls
+- "Rock" for the armor rather than Plated hide 0.2 / 0.03 (Rhyhorn, Rhydon): chosen to keep the line on Larvitar's
+  rock skin; both are matte and would look almost the same.
+- The back view has its own row with the mid green as base, as on Larvitar.
+- White claws lit by the cave's lamp read paler than the lit arm beside them; they are not glowing (they darken on
+  the shadow side), and the same row is on Rhyhorn and Nidoking.
