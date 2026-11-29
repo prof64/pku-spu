@@ -1,0 +1,48 @@
+Houndour line (#228, #229): Black 2/White 2 battle sprites. Pokédex quotes are game text from PokeAPI's
+species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render (shape and color only).
+Nothing on either glows. No Pokédex entry of either species says what the coat, the pale plates or the
+horns are made of (Houndour's entries are all about howls and pack hunting), so every material below
+rests on the painted art; the related finished lines are Growlithe/Arcanine and Umbreon (Short fur) and
+Cubone (Bone).
+
+HOUNDOUR (#228)
+
+Surface | Made of | Material | Evidence | Confidence
+Black-gray coat (head, body, legs, ears, tail) | a dog's sleek coat | Short fur -0.2 / 0.05 | Black 2/White 2: "It is smart enough to hunt in packs. It uses a variety of cries for communicating with others." (nothing on the coat). Art: smooth clean edges, flat soft shading, no highlight. HOME: smooth and matte. Same call as Umbreon's coat and Growlithe's. | medium
+Ear inside (darker gray) | the same coat in the hollow of the ear | Short fur (stays in the coat's row) | Art: a flat darker gray, no highlight. The sprite paints it in the coat's own dark shades. | medium
+Orange-brown muzzle and jaw | the same short coat, another color | Short fur (own row) | Art: flat orange-brown with one broad soft lighter area on top of the snout, no hard highlight. | medium
+Orange-brown chest and belly | the same short coat | Short fur (own row) | Art: flat, no highlight. | medium
+Skull-shaped plate on the forehead, three ridges on the back, a band round each ankle | bone-like plates | Bone 0.2 / 0 (as Cubone's skull) | Art: pale gray-white, flat soft shading in one gray, no highlight; the bands are smooth cylinders. HOME: plain matte white. No entry names them. | medium
+Dark hole in the skull plate | the coat showing through | Short fur | Art: a flat dark gray oval. | medium
+Mouth line on the muzzle, softening of the line round the eye | drawn lines | Outline | One-pixel strokes of the coat's darkest color across the orange; near-black pixels beside the black brow. | high
+Nose | bare black nose | Nose 0.25 / 0.08, no shades (Growlithe's row) | Art: black with one soft pale highlight. The sprite draws it in the coat's dark grays. | medium
+Fang | enamel | Claw and tooth 0.7 / 0.05 | Art: one white fang over the lower lip. One pixel in the sprite. | high
+Mouth interior (bark drawing only) | wet tissue | Mouth 0.8 / 0 | Five pixels of one dark red in the open-mouth drawing. | high
+Eye | eye | Eye (line art) | Art: white with a small brown-black pupil under the brow. The shut eye is a gray line on the black coat (outline row). | high
+Glow | none | 0 | Fire is not mentioned for Houndour in any entry; the art paints none. | high
+
+HOUNDOOM (#229)
+
+Surface | Made of | Material | Evidence | Confidence
+Black-gray coat (head, neck, body, legs, tail arrowhead) | a dog's sleek coat | Short fur -0.2 / 0.05 | No entry describes the coat. Art: smooth edges, soft shading; the long pale streaks down the legs and neck are broad and soft-edged (the shape catching light, as on Arbok's coils), not a small hard highlight. HOME: matte. | medium
+Orange-brown muzzle and lower jaw | the same short coat | Short fur (own row) | Art: flat orange with soft shading. | medium
+Orange-brown underside | the same short coat | Short fur (own row) | Art: flat. | medium
+Horns | horn, painted like the other pale parts | Bone 0.2 / 0 | Ruby/Sapphire: "In a HOUNDOOM pack, the one with its horns raked sharply towards the back serves a leadership role." (shape only). Art: gray with a broad soft pale band along the curve, no small hard highlight; the same gray and the same soft shading as the collar, ridges and bands. HOME: plain matte white. Tauros's horns were made polished for the pale streaks its art paints; here they read as soft form shading, so matte. | medium-low
+Collar and its small skull, ridges on the back, two bands round each ankle | bone-like plates | Bone 0.2 / 0 (as Houndour) | Art: pale gray-white, flat soft shading, no highlight. HOME: matte white. | medium
+Claws | keratin | Claw and tooth 0.7 / 0.05 | Art: white pointed claws, each with a crisp light face. | high
+Fangs (lower jaw) | enamel | Claw and tooth | Art: small white fangs at the mouth corners. | high
+Mouth interior and tongue | wet tissue | Mouth 0.8 / 0 | Gold: "If you are burned by the flames it shoots from its mouth, the pain will never go away." Art: a pink tongue in a dark red mouth. In the sprite a few pixels of one red. | high
+Nose | bare black nose | Nose 0.25 / 0.08, no shades | Art: glossy black with a small highlight. The sprite draws it solid black, four pixels at the tip of the muzzle. | medium
+Tail (thin part) | the coat, drawn as a two-pixel black stroke | Outline | The sprite draws it in the line's black only; the arrowhead has the coat's grays and is Short fur. | high
+Eye | eye | Eye (line art) | Art: white with a red iris. Sprite: dark red, white and its gray. | high
+Glow | none | 0 | Black 2/White 2: "The flames it breathes when angry contain toxins. If they cause a burn, it will hurt forever." Crystal: "The pungent-smelling flame that shoots from its mouth results from toxins burning in its body." The fire is breathed when angry and burns inside the body; no entry says any part shines at rest, and the art paints none. | high
+
+Notes on the rows
+- Houndour's plates have only white and one gray; their lit-side contour is drawn in the coat's light gray
+  (color 2), which also is the lit coat all round them, so those pixels stay in the coat's row.
+- Houndoom's pale parts have a real ramp (mid gray, gray, pale gray, white): the mid gray is their contour
+  and their darkest shade. Tried as a drawn line instead, it left a lilac rim round the horns with the sun
+  behind; kept as a shade the horns go evenly gray there.
+- Bone's base: Houndour the gray (the plates are white only on their lit top), Houndoom the pale gray most
+  of the horns and ridges are painted in.
+- Female Houndoom (shorter horns) uses the same rows.

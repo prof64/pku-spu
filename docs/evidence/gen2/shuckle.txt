@@ -1,0 +1,30 @@
+Shuckle (#213) and Corsola (#222): what each surface is, and why. Black 2/White 2 battle sprites.
+Pokédex text is game text from PokeAPI's species data; "art" is the official painted artwork, "HOME" the 3D render.
+
+SHUCKLE (#213)
+
+Surface | Made of | Material | Evidence | Confidence
+Head, neck, four limbs (yellow) | soft, boneless-looking body | Hide 0.25 / 0.08 (row "hide", as Omanyte's soft body) | Ruby/Sapphire: "keeping its body concealed inside its hard shell". Crystal: "The fluid secreted by its toes carves holes in rocks". No entry calls the body wet or slimy. Art: flat yellow, soft shading, no highlight; HOME the same. | medium
+Shell, red dome | hard shell | Hard shell 0.2 / 0 (row "hard shell", as Cloyster and Omanyte) | Ruby/Sapphire: "its hard shell". Black 2/White 2: "The berries stored in its vaselike shell eventually become a thick, pulpy juice." Art: red with soft shading only, no highlight: dull. | high
+Shell, cream rims round the holes | the same shell, raised lips | Hard shell 0.2 / 0 (row "hard shell, rims") | Art and HOME: thick cream rings round each hole, painted flat. The olive color is their own contour, kept as their darkest shade (two beiges lie between it and the white). | high
+Shell, cream spots (front view) | pigment on the same shell | Hard shell 0.2 / 0 (row "hard shell, spots") | Art: small flat cream ovals on the red. Own row so light reads them as color; base is the white the lit spot is painted in. | medium
+Holes | openings into the shell | outline (black, stays as drawn) | Art: black inside every rim. | high
+Eyes | two black slits | eye (line art) | Art: plain black slits, no white. Closed-eye lines (black ending in brown) are outline. | high
+Nothing glows; nothing is metal, polished or clear. No mouth is drawn.
+
+Calls: the small cream patches that touch a rim in the back view stay in the rims row (they cannot be told apart from the rims). Rims take the mid beige as base (most used); the art's cream is a little lighter.
+
+CORSOLA (#222)
+
+Surface | Made of | Material | Evidence | Confidence
+Body (pink) | living coral: soft tissue over a hard skeleton | new kind "Coral" 0.1 / 0.1 (rows "coral" and "coral, seen from behind") | Black 2/White 2: "They prefer unpolluted southern seas. Their coral branches lose their color and deteriorate in dirty water." Sun: "Coral branches grow from its head." Art: flat pink with soft broad shading and one soft lighter patch, no hard highlight; HOME the same: matte. Light through 0.1 (a trace, as skin): at 0 every pixel painted in the shadow shade went dark maroon in the field. | medium
+Branches (pink) | the same coral, the prized part | "Coral, branches" 0.3 / 0.1 (rows "coral, branches" and "..., seen from behind") | Ruby: "CORSOLA's branches glitter very beautifully in seven colors when they catch sunlight." Gold: "The tip of its head is prized as a treasure for its beauty." The art paints no highlight on them, so only the soft sheen an entry earns (as Pidgeot's glossy feathers, 0.3), not a polish. | medium-low
+Underside, flecks up the sides, feet (pale blue-white) | the same coral, pale | Coral 0.1 / 0.1 (row "coral, underside") | Art and HOME: pale blue-white patches with ragged edges and pale feet, painted flat. No entry describes them. | medium
+Mouth interior (3 pixels) | wet tissue | Mouth 0.8 / 0 | Shared rule. The smile line and its dark pink ends are outline. | high
+Eyes | black ovals, white catchlight | eye (line art) | Art: plain black eyes with a white dot. | high
+Nothing glows: "glitter ... when they catch sunlight" is reflected light, not light given off.
+
+Calls:
+- Front base is the pink between the light front (5) and its broad shadow side (3); the back, painted in the mid pink, has its own rows.
+- Seen from behind, the two contour colors (dark red and crimson) are outline, not the coral's darkest shades: the back has no painted step down to them, and as shades they turned the whole back crimson in the field. In the front view the crimson contour stays the coral's darkest shade.
+- In the back view the middle branch's drawing includes the right half of the dome, so that half is in the branches row.

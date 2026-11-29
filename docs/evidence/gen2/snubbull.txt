@@ -1,0 +1,36 @@
+Snubbull line (#209 Snubbull, #210 Granbull): evidence for each surface
+Pokédex quotes are game text from PokeAPI's species data. "Art" is the Sugimori painting (refs/art-209.png,
+art-210.png); "HOME" is the Pokémon HOME render, used for shape and color only. No entry of either species
+names what any surface is made of, so every material rests on the painted art; relatives' rows (Pikachu,
+Growlithe, Aipom: Short fur -0.2 / 0.05) are reused. Nothing glows: no entry says any part shines.
+
+#209 Snubbull
+
+Surface | Made of | Material | Evidence | Confidence
+Pink coat (head, ears, body, arms, the loose "skirt") | a bulldog's short coat | Short fur -0.2 / 0.05 | No entry describes it (Black 2/White 2: "Small Pokémon flee from its scary face. It is, however, considered by women to be cute."). Art: flat pink with soft broad shading under the head and one soft pale area on the forehead, no hard highlight anywhere. HOME: smooth, soft. Matte. | medium
+Black ear tips | the same coat, black | Short fur (own row "short fur, ear tips") | Art: dark gray-black with a soft lighter band, no highlight. | medium
+Blue frill round the neck | the same coat, a blue marking with a wavy edge | Short fur (own row "short fur, collar") | Art: flat blue, soft shading, outlined; no highlight. Not named in any entry. Its gray-teal contour is drawn line, not its darkest shade (as a shade it turned half the frill gray in daylight). | medium
+Blue spots on the skirt | pigment in the coat | Short fur (own row "short fur, spots") | Art: flat blue ovals. | high
+Tan paws | furred paws | Short fur (own row "short fur, feet") | Art: cream-tan, toes drawn with lines, soft shading, no highlight (the pink pad of the sole is not drawn on this sprite). HOME: same. | medium
+Fangs (two, from the lower lip) | enamel | Claw and tooth 0.7 / 0.05 | Ruby: "By baring its fangs and making a scary face, SNUBBULL sends smaller POKéMON scurrying away in terror." Art: white with a gray shade. | high
+Nose | bare black nose | Nose 0.25 / 0.08, tinted only (Growlithe's row) | Art: black with one small painted glint; the sprite paints the glint itself. | medium
+Inside of the open mouth (second mouth drawing) | wet tissue | Mouth 0.8 / 0 | Shared rule; about 13 pixels. | medium
+Eyes | eye | Eye (line art) | Art: white with a black pupil and a catchlight. | high
+
+#210 Granbull
+
+Surface | Made of | Material | Evidence | Confidence
+Lilac coat (head, ears and their shaded insides, body, arms, legs, tail) | a bulldog's short coat | Short fur -0.2 / 0.05 | No entry describes it (Black 2/White 2: "It is timid in spite of its looks. If it becomes enraged, however, it will strike with its huge fangs."). Art: flat lilac, soft broad shading, no highlight. HOME: smooth, soft. Matte, as Snubbull. | medium
+The two huge fangs of the lower jaw | jaw prongs in the coat's own color | Short fur (the coat's row) | Silver: "Because its fangs are too heavy, it always keeps its head tilted down." Ruby: "The enormous fangs are heavy, causing the POKéMON to tip its head back for balance." Art and HOME paint them lilac like the coat, shaded flat and soft, not white enamel; the sprite uses the coat's colors. Matte by the art. | medium-low
+Black collar and wristbands | black markings on the coat | Short fur (own row "short fur, collar and wristbands") | Not named in any entry. Art: flat black to dark gray, soft gradation, no highlight on the black itself. | medium
+Studs at the ends of the collar's front (6 and 3 pixels) | a small pale bead or stud | "Collar stud" 0.4 / 0 (not in the table) | Art: a pale blue-gray teardrop on the collar with its own outline and one painted highlight: a separate smooth object, so a soft sheen, solid. No entry mentions it. | low
+Small upper teeth | enamel | Claw and tooth 0.7 / 0.05 | Art: small white teeth in the open mouth. | high
+Nose | bare dark nose | Nose 0.25 / 0.08, tinted only | Art: black-brown with one painted glint; the sprite paints the glint itself. | medium
+Inside of the mouth (6 pixels between the lips) | wet tissue | Mouth 0.8 / 0 | Crystal: "It can make most any POKéMON run away simply by opening its mouth wide to reveal its big fangs." Art: red-pink mouth and tongue. On this sprite the mouth is nearly shut. | medium
+Eyes | eye | Eye (line art) | Art: white with a black pupil. | high
+
+Calls the owner might overrule
+- Granbull's big fangs are the matte coat, not Claw and tooth: the art paints them lilac and flat.
+- Granbull's collar studs: a new small row (0.4 / 0) from the art's one highlight; the far one is a guess from a 3-pixel pale sliver at the collar's other end.
+- Snubbull's and Granbull's coats use one row for both views with the body's shade as base (as Aipom and Growlithe), so the lighter front of the head reads as lit; Snubbull's pale forehead patch is kept as a shade (KEEP_TOP).
+- Snubbull's paws are Short fur, not bare Hide.

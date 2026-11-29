@@ -1,0 +1,46 @@
+SNEASEL and DELIBIRD: evidence for the lighting (Black 2/White 2 sprites)
+Pokédex quotes are game text from PokeAPI's species data (pokemon-species 215 and 225, English). "Art" is the
+official painted artwork (refs/art-215.png, art-225.png); "HOME" is the Pokémon HOME render (shape and color
+only). The two are not one line; each was decided on its own. Row names and dials follow the filed Meowth and
+Umbreon (short coats), Hoothoot and Articuno (plumage, beak, bare feet, claws).
+
+#215 SNEASEL
+Surface | Made of | Material (finish/body) | Evidence | Confidence
+Coat (head, ears, body, arms, legs; dark teal) | short sleek fur | Short fur -0.2/0.05 | No entry describes the coat ("This cunning POKéMON hides under the cover of darkness, waiting to attack its prey.", Crystal; "It blends into the dark of night to ambush its prey.", Ultra Moon). Art: flat dark teal, soft shading, no highlight anywhere. HOME smooth and soft. Same row as Meowth and Umbreon. | high
+Coat, back view | the same coat | Short fur, seen from behind -0.2/0.05 | The sprite paints the back a step darker (nearly all dark teal). Same dials, its own base. | high
+Yellow ovals on the forehead and chest | pigment in the coat | Short fur, ovals -0.2/0.05 | No entry mentions them. Art: flat yellow ovals with a thin darker rim, no highlight or catchlight (compare Persian's jewel, which the art paints with one). HOME: flat yellow. A marking: the coat's dials, its own row. | medium
+Ear feather and three tail feathers (red) | feathers | Feathers -0.2/0.05 | No entry mentions them. Art: flat pinkish red with soft streaks along the vane, no highlight. HOME flat. The dark red lines are the feather's own contour and barbs (its darkest shade). Female look: a shorter ear feather, same row. | high
+Claws on hands and feet (white) | keratin | Claws and teeth 0.7/0.05 | "A smart and sneaky Pokémon, it makes its opponents flinch by suddenly showing the claws hidden in its paws." (Black 2/White 2); "Its sharply hooked claws rip vulnerable spots on prey." (Diamond). Art: white with gray shading and a pale edge. White, gray and dark gray contour, as on Articuno. | high
+Mouth | a drawn line | the coat's darkest shade | The sprite draws the mouth shut, as a navy line (the art's open mouth is not drawn). | high
+Eyes (white, gray, pale blue, red iris, black lashes and pupil; closed: lid lines) | eye | Eye (line art) | Art: white eyes with red irises and long black lashes. No entry says they glow. | high
+Glow | none | 0 | No entry says any part gives off light. | high
+
+#225 DELIBIRD
+Surface | Made of | Material (finish/body) | Evidence | Confidence
+Red plumage (crown, body, flippers, thighs) | body plumage | Feathers -0.2/0.05 | No entry describes the plumage ("It carries food all day long. When someone is lost in the mountains, it shares that food.", Black 2/White 2). Art: flat red, soft darker shading at the edges, no highlight. HOME flat. Same row as Hoothoot and Articuno. | high
+Red plumage, back view | the same | Feathers, seen from behind -0.2/0.05 | The sprite paints the back two steps darker with a light patch on the shoulders. Same dials, its own base. | high
+White plumage (face, the two spiky crests, beard, belly spot) | plumage, white | Feathers, white -0.2/0.05 | Art: flat white with soft pale gray shading and drawn tuft lines, no highlight. HOME flat. | high
+Tail rolled into a sack (white) | the bird's own tail | Feathers, white (same row) | "It carries food rolled up in its tail." (Diamond, Black); "DELIBIRD carries its food bundled up in its tail." (Ruby); "It wraps food in its tail to carry it around." (Ultra Moon). So it is plumage, not cloth. Art: soft gray-white, no highlight, the same paint as the beard. | high
+White plumage, back view | the same | Feathers, white, seen from behind -0.2/0.05 | From behind it is painted light gray with white only on lit edges (as Togetic's coat is). Same dials, its own base. | high
+Beak | horn | Beak 0.4/0.05 | Art: yellow with a darker underside, no hard highlight. | medium
+Feet | bare bird skin | Dry hide, feet 0.05/0.03 | Art: flat yellow webbed feet, HOME flat. Hoothoot's and Articuno's leg row dials. | medium
+Eyes (white, black pupil, thick black ring with its gray edge; closed: the ring filled black) | eye | Eye (line art) | Art: round white eyes with a black pupil inside a thick black ring. The ring is part of the eye row (the brief's rule), not black plumage. | high
+Glow | none | 0 | No entry says any part gives off light. | high
+
+CHOICES WORTH A SECOND LOOK
+- Sneasel's yellow ovals are a matte marking in the coat, not gems: no entry names them and the art paints
+  them flat. If the owner reads them as jewels, the row to change is "short fur, ovals" (Persian's is Crystal,
+  gem 1/0.6).
+- Sneasel's coat is Short fur (Meowth, Umbreon), not Fur: the art shows no tufts.
+- Front bases are the shade between the light and dark parts (Sneasel: mid teal; Delibird: mid red). With the
+  lightest shade as base Sneasel's legs went near black and Delibird's underside dark brown in the field.
+  Under the studio lamp the fronts read a touch deeper than the art.
+- Sneasel's navy contour is the coat's darkest shade in front, but outline from behind: as a shade there the
+  whole back of the head fell to navy in the field and under a lamp.
+- Delibird's dark brown contour of the red is outline in both views: as the red's darkest shade the underside
+  went brown in the field and the back got brown patches under the lamp and in the cave.
+- Delibird's dark gray line round the white parts and between the beard's tufts is outline; the mid gray is
+  the white's darkest shade (it is real shading on the sack from behind).
+- Delibird's black eye rings are in the eye row, so they and the eye whites stay as drawn when the face goes
+  gray with the sun behind or tan in the cave (as on every sprite's eyes).
+- White plumage and claws go tan, not dark, in the cave: they dim with the body but stay the palest thing.

@@ -1,0 +1,24 @@
+Blissey (#242) and Celebi (#251): what each surface is made of
+Quotes are game Pokédex text from PokeAPI's species data. "Art" is the Sugimori painting, "HOME" the Pokémon HOME render
+(shape and color only).
+
+BLISSEY (#242) -- Chansey's evolution; rows and dials are Chansey's
+Surface | Made of | Material | Evidence | Confidence
+Pink coat (body, curls of hair, hands, pouch) | short fluffy fur | Short fur -0.2 / 0.05 (row "short fur") | Ruby/Sapphire: "BLISSEY senses sadness with its fluffy coat of fur." Moon: "Its fluffy fur coat acts as a sensor, enabling it to read the feelings of people and Pokémon." Art: flat soft pink, one faint paler patch on the top curl, no highlight; HOME smooth and matte. Same row as Chansey's coat. | high
+White ruff round the lower body, white tufts at shoulders and hips | the same fur, white | Short fur (row "short fur, white") | Same entries ("coat of fur" is the whole coat). Art: flat pale white with a faint cool shade, feather-like tufts, no highlight. | medium (Fur for large areas, -0.1, would also fit "fluffy")
+Feet | the same fur, darker pink in the body's shadow | Short fur (row "short fur, feet") | Art: darker pink, flat. As Chansey's feet. | high
+Egg in the pouch | eggshell | Hard shell 0.2 / 0 (row "hard shell, egg") | Black 2/White 2: "The eggs it lays are filled with happiness. Eating even one bite will bring a smile to anyone." Art: flat cream with one soft shade, no highlight (dull, as Chansey's and Togepi's shells). | high
+Mouth inside (2 pixels) | wet tissue | Mouth 0.8 / 0 | Shared rule; art paints a red open mouth. | high
+Eyes | eye | Eye (line art) | Black bead with a white catchlight over a dark red lower edge; shut, a drawn line (outline). | high
+Dark pink and dark gray contours, lines between tufts and in the curls | drawn lines | Outline | As on Chansey: a pale coat with its contour as darkest shade speckles dark. With the gray (3) as the white's shade the ruff got gray blotches in the field and speckled in the cave. | medium
+Nothing glows.
+
+CELEBI (#251)
+Surface | Made of | Material | Evidence | Confidence
+Head, feelers' stems, arms, chest (cream in front, olive from behind) | plain bare skin | Hide 0.25 / 0.08 (rows "hide", "hide, seen from behind", "hide, highlight") | No entry describes its body. Black 2/White 2: "It has the power to travel across time, but it is said to appear only in peaceful times." Crystal: "Revered as a guardian of the forest, CELEBI appears wherever beautiful forests exist." Art: flat soft pale green washes, no highlight anywhere; HOME smooth and evenly soft. Same choice as Chikorita's body. | medium (Plant body 0.1 / 0.15 would be the other reading; nothing says it is a plant)
+Green tip and crown of the head, lower body, legs | color in the same skin | Hide (row "hide, green parts") | Art: the head grades to green at its tip with soft streaks; lower body and foot a darker green, flat. | medium
+Blue ends of the feelers | color in the same skin | Hide (row "hide, feeler tips") | Art: flat blue fading into the pale stem, no highlight. | medium
+Wings | thin clear insect-like wings | Insect wing 0.4 / 0.3 | No entry mentions them. Art: pale, see-through blue-white with a thin rim; HOME: white and half clear. As Beedrill's and Yanma's wings. | medium (light-through from what the art shows; finish cannot be read on white)
+Eyes | eye | Eye (line art) | Art: blue iris, white catchlight, thick black ring; the sprite paints slate glints on the ring. Shut, the black ring closes. No entry says they glow. | high
+Dark green contour of the pale skin, ridge lines on the head | drawn lines | Outline | Cream and olive have no step down to the dark greens: as shades they turned the shaded cheek dark green in the field. | medium
+Nothing glows: no entry says Celebi shines at rest (Ruby's "a bright and shining future" is about the future).

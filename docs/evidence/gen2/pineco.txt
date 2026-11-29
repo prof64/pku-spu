@@ -1,0 +1,26 @@
+Pineco line (#204 Pineco, #205 Forretress). Quotes are game text from PokeAPI's species data.
+"Art" is the Sugimori painting, "HOME" the Pokemon HOME render (shape and color only).
+
+Pineco (#204)
+
+| Surface | Made of | Material | Evidence | Confidence |
+|---|---|---|---|---|
+| Every scale and the cone under them (all the blue and teal) | tree bark glued on in layers over its shell | Bark, at -0.1 / 0.05 instead of the table's -0.45 (row "bark"; the back view its own row "bark, seen from behind", same dials) | Gold: "It likes to make its shell thicker by adding layers of tree bark." Crystal: "It spits out a fluid that it uses to glue tree bark to its body. The fluid hardens when it touches air." Black 2/White 2: "It looks just like a pinecone. Its shell protects it from bird Pokemon that peck it by mistake." Art: flat teal faces and flat blue undersides, no highlight anywhere: matte. -0.1 because bark is the whole body here, as on Exeggutor's trunk, where -0.45 went grainy under a lamp. | high (material), medium (dial) |
+| Lines between scales (black) | edges of scales that overlap | Outline (creases) | Art and HOME: every scale is a separate slab standing over the next. | high |
+| Eyes (white, pale gray edge, red iris, dark red rim, black pupil) | eye | Eye (line art) | Art: red eyes with a white, set in the dark gap under the brow scales. The closed lids are bark. | high |
+
+Nothing glows (it explodes, but no entry says it shines at rest). Base: teal (8) in front, the blue (7)
+from behind, which the back view is painted in almost entirely; with one row the back went navy in a field.
+The palest teal stays in the rows (KEEP_TOP): left out, it stayed a pale V on a dark face with the sun behind.
+
+Forretress (#205)
+
+| Surface | Made of | Material | Evidence | Confidence |
+|---|---|---|---|---|
+| Both halves of the lumpy shell (lavender grays) | steel | Metal, dull: 0.6 / -1 (row "metal") | Black 2/White 2: "It is encased in a steel shell. Its peering eyes are all that can be seen of its mysterious innards." Ruby/Sapphire: "FORRETRESS conceals itself inside its hardened steel shell." Ultra Sun: "it fires off fragments of its steel shell in attack." (Gold says only "steel-hard shell".) Art: pitted and softly shaded, pale tops, no hard highlight or mirror band, so dull metal (as Magnemite's magnets and Bronzong, 0.6) rather than Steelix's polished 0.9. | medium: the text says steel outright, the art alone would read as a dull hard shell (0.2 / 0) |
+| Lines around the shell's lumps (black) | edges of lumps standing proud of the shell | Outline (creases) | Art and HOME: separate rounded knobs and craters. Tried as flat seams too: no visible difference. | medium |
+| Red body in the gap, and the four red tubes | a bug's hard shell | Insect shell (0.45 / 0) | No entry says what the red parts are (Black 2/White 2: "its mysterious innards"; Crystal: "It shoots out bits of its shell when it sees action"). Art: smooth hard tubes, each with one soft pale streak along the top, no white highlight: satin, like Metapod's shell. | low to medium |
+| Eyes (white rings, gray corners, black pupils) and the black band they sit in | eye | Eye (line art) | Art: two white rings in one black visor. Eyes closed is the same ring filled white. | high |
+
+Nothing glows. The shell's dark purple is its own darkest shade (crater rims, shadow), not outline.
+The tubes' pale pink streak stays in its row (KEEP_TOP): left out, it stayed pale on tubes gone dark in the cave.
