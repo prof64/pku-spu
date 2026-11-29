@@ -12,6 +12,7 @@ page) and marked good or redo, with a note.
     tools/batch.py land first-six --said-good <id>    file one the owner called good somewhere else
     tools/batch.py remove first-six <id>    take one sprite back out
     tools/batch.py drop first-six       give the batch up: withdraw its question, delete it
+    tools/batch.py shelve               regroup the library's games into their sections (land does it too)
 
 A batch is the folder batches/<name>/: batch.json, and each sprite at the path it will
 have in the library (<collection>/<file>.spu). Its page is
@@ -42,7 +43,60 @@ COLLECTIONS = {
     "uranium": "Pokémon Uranium",
     "insurgence": "Pokémon Insurgence",
 }
+# How each game is shelved on Smeargle's front page: three sprites to picture it, and its sections
+# (by number: from, to), each pictured by three of its own. A picture missing from the library is
+# skipped and the section's first sprites stand in.
+SHELVES = {
+    "black2-white2": {
+        "samples": [1, 4, 7],
+        "sections": [
+            ("Generation 1 · Kanto", 1, 151, [1, 4, 7]),
+            ("Generation 2 · Johto", 152, 251, [152, 155, 158]),
+            ("Generation 3 · Hoenn", 252, 386, [252, 255, 258]),
+            ("Generation 4 · Sinnoh", 387, 493, [387, 390, 393]),
+            ("Generation 5 · Unova", 494, 649, [495, 498, 501]),
+            ("Other forms", 650, 9999, []),
+        ],
+    },
+    "uranium": {"samples": [1, 4, 7], "sections": []},
+    "insurgence": {"samples": [], "sections": []},
+}
 PLAIN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
+
+
+def number(sprite_id):
+    """The number a sprite is filed under: `black2-white2/0025-pikachu` is 25."""
+    digits = re.match(r"\d+", sprite_id.split("/")[-1])
+    return int(digits.group()) if digits else None
+
+
+def catalog(index):
+    """Give the library's index its shelves: each sprite's number, and each game's sections and pictures."""
+    for entry in index["sprites"]:
+        if number(entry["id"]) is not None:
+            entry["number"] = number(entry["id"])
+    collections = []
+    for cid, name in COLLECTIONS.items():
+        inside = [s for s in index["sprites"] if s["id"].split("/")[0] == cid]
+        if not inside:
+            continue
+        shelf = SHELVES.get(cid, {"samples": [], "sections": []})
+        by_number = {s.get("number"): s["id"] for s in inside}
+
+        def pictured(numbers, among):
+            ids = [by_number[n] for n in numbers if n in by_number]
+            return (ids + [s["id"] for s in among if s["id"] not in ids])[:3]
+
+        sections = []
+        for title, first, last, samples in shelf["sections"]:
+            there = [s for s in inside if first <= s.get("number", -1) <= last]
+            if there:
+                sections.append({"name": title, "from": first, "to": last, "count": len(there),
+                                 "samples": pictured(samples, there)})
+        collections.append({"id": cid, "name": name, "count": len(inside),
+                            "samples": pictured(shelf["samples"], inside), "sections": sections})
+    index["collections"] = collections
+    return index
 
 
 def fail(why):
@@ -426,6 +480,7 @@ def land(args):
         index["sprites"] = [s for s in index["sprites"] if s["id"] != sprite["id"]] + [entry]
         landed.append(sprite["name"])
     index["sprites"].sort(key=lambda s: s["id"])
+    catalog(index)
     index_file.parent.mkdir(parents=True, exist_ok=True)
     index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
 
@@ -484,6 +539,14 @@ def drop(args):
     print(f"Batch {args.batch} is gone")
 
 
+def shelve(args):
+    index_file = LIBRARY / "index.json"
+    index = catalog(json.loads(index_file.read_text()))
+    index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
+    for c in index["collections"]:
+        print(c["name"], c["count"], "|", ", ".join(f'{s["name"]} {s["count"]}' for s in c["sections"]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--spu", help="path to the spu command")
@@ -520,6 +583,8 @@ def main():
     dropping = commands.add_parser("drop", help="withdraw the batch's question and delete the batch")
     dropping.add_argument("batch")
     dropping.set_defaults(act=drop)
+    shelving = commands.add_parser("shelve", help="rewrite how the library's index groups its games (land does it too)")
+    shelving.set_defaults(act=shelve)
     args = parser.parse_args()
     args.act(args)
 
