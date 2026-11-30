@@ -188,8 +188,10 @@ class Rig:
                     if box is None: wrong.append(f'{a["name"]} {view} t{t}: nothing is drawn'); continue
                     if box[0] <= 0 or box[1] <= 0 or box[2] >= im.width or box[3] >= im.height:
                         wrong.append(f'{a["name"]} {view} t{t}: cut off at the edge of the frame')
-                    # toward the foe is down the screen in the front view, so a lunge may dip; sinking further is a fault
-                    if box[3] > max(box0[3], -self.canvas[view]["y"]) + 12:   # (one that floats may fall to the floor) wrong.append(f'{a["name"]} {view} t{t}: {box[3] - max(box0[3], -self.canvas[view]['y'])} px below the floor')
+                    # toward the foe is down the screen in the front view, so a lunge may dip; one that floats
+                    # may fall to the floor. Sinking further than that is a fault.
+                    floor = max(box0[3], -self.canvas[view]["y"])
+                    if box[3] > floor + 12: wrong.append(f'{a["name"]} {view} t{t}: {box[3] - floor} px below the floor')
                     n = pieces(im)
                     if n > pieces0: wrong.append(f'{a["name"]} {view} t{t}: {n} separate pieces (at rest {pieces0}): a part has come loose')
                 first = self.frame(view, a["id"], 0)
