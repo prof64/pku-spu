@@ -1,0 +1,38 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "More life: animations and a side form",
+  "sprites": [
+    {
+      "id": "black2-white2/0025-pikachu",
+      "name": "Pikachu",
+      "file": "black2-white2/0025-pikachu.spu",
+      "note": "New: Attack (springs forward), Hit, Faint (falls on its side)."
+    },
+    {
+      "id": "black2-white2/0006-charizard",
+      "name": "Charizard",
+      "file": "black2-white2/0006-charizard.spu",
+      "note": "New: Attack (rears up and lunges), Hit, Faint (collapses belly-down)."
+    },
+    {
+      "id": "black2-white2/0024-arbok",
+      "name": "Arbok",
+      "file": "black2-white2/0024-arbok.spu",
+      "note": "New: Attack (rears back and strikes), Hit, Faint."
+    },
+    {
+      "id": "black2-white2/0081-magnemite",
+      "name": "Magnemite",
+      "file": "black2-white2/0081-magnemite.spu",
+      "note": "New: Attack (a small ram; the weakest of the four), Hit, Faint (drops and lies flat)."
+    },
+    {
+      "id": "black2-white2/0172-pichu-spiky-eared",
+      "name": "Pichu (Spiky-eared)",
+      "file": "black2-white2/0172-pichu-spiky-eared.spu",
+      "note": "A side form: our Pichu with only the ear redrawn."
+    }
+  ],
+  "note": "Samples to judge before doing all 251. Use the animation picker: Attack, Hit, Faint."
+}
