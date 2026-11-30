@@ -9,6 +9,38 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0167-spinarak",
+   "name": "Spinarak",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0167-spinarak.spu",
+   "thumb": "motion/thumbs/black2-white2/0167-spinarak.png"
+  },
+  {
+   "id": "black2-white2/0168-ariados",
+   "name": "Ariados",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0168-ariados.spu",
+   "thumb": "motion/thumbs/black2-white2/0168-ariados.png"
+  },
+  {
+   "id": "black2-white2/0170-chinchou",
+   "name": "Chinchou",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0170-chinchou.spu",
+   "thumb": "motion/thumbs/black2-white2/0170-chinchou.png"
+  },
+  {
+   "id": "black2-white2/0171-lanturn",
+   "name": "Lanturn",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0171-lanturn.spu",
+   "thumb": "motion/thumbs/black2-white2/0171-lanturn.png"
   }
  ]
 }

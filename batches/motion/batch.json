@@ -1,0 +1,31 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0167-spinarak",
+      "name": "Spinarak",
+      "file": "black2-white2/0167-spinarak.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0168-ariados",
+      "name": "Ariados",
+      "file": "black2-white2/0168-ariados.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0170-chinchou",
+      "name": "Chinchou",
+      "file": "black2-white2/0170-chinchou.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0171-lanturn",
+      "name": "Lanturn",
+      "file": "black2-white2/0171-lanturn.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
