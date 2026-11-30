@@ -9,6 +9,22 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0177-natu",
+   "name": "Natu",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0177-natu.spu",
+   "thumb": "motion/thumbs/black2-white2/0177-natu.png"
+  },
+  {
+   "id": "black2-white2/0178-xatu",
+   "name": "Xatu",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0178-xatu.spu",
+   "thumb": "motion/thumbs/black2-white2/0178-xatu.png"
   }
  ]
 }

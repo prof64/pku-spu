@@ -1,0 +1,19 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0177-natu",
+      "name": "Natu",
+      "file": "black2-white2/0177-natu.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0178-xatu",
+      "name": "Xatu",
+      "file": "black2-white2/0178-xatu.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
