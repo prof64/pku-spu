@@ -3,6 +3,14 @@
  "version": 1,
  "sprites": [
   {
+   "id": "black2-white2/0006-charizard",
+   "name": "Charizard",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "fix",
+   "file": "fix/black2-white2/0006-charizard.spu",
+   "thumb": "fix/thumbs/black2-white2/0006-charizard.png"
+  },
+  {
    "id": "black2-white2/0025-pikachu",
    "name": "Pikachu",
    "game": "Pokémon Black 2 & White 2",
