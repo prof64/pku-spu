@@ -9,6 +9,22 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0004-charmander",
+   "name": "Charmander",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "more-life",
+   "file": "more-life/black2-white2/0004-charmander.spu",
+   "thumb": "more-life/thumbs/black2-white2/0004-charmander.png"
+  },
+  {
+   "id": "black2-white2/0058-growlithe",
+   "name": "Growlithe",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "more-life",
+   "file": "more-life/black2-white2/0058-growlithe.spu",
+   "thumb": "more-life/thumbs/black2-white2/0058-growlithe.png"
   }
  ]
 }

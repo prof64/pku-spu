@@ -7,8 +7,20 @@
       "id": "black2-white2/0025-pikachu",
       "name": "Pikachu",
       "file": "black2-white2/0025-pikachu.spu",
-      "note": "The darker head was a lighting fault, not this sprite: a painted highlight came out gray. Fixed for every sprite. Attack, Hit, Faint unchanged."
+      "note": "Attack: drops onto all fours and dashes in, sparks crackling from its cheeks. Faint: collapses flat, eyes shut."
+    },
+    {
+      "id": "black2-white2/0004-charmander",
+      "name": "Charmander",
+      "file": "black2-white2/0004-charmander.spu",
+      "note": "Attack: Ember, a burst of flame from its open mouth. Faint: falls onto its back, eyes shut, tail flame burning low."
+    },
+    {
+      "id": "black2-white2/0058-growlithe",
+      "name": "Growlithe",
+      "file": "black2-white2/0058-growlithe.spu",
+      "note": "Attack: leaps with its jaws wide open and bites. Faint: drops flat, legs splayed, tongue out."
     }
   ],
-  "note": "Samples to judge before doing all 251. Use the animation picker: Attack, Hit, Faint."
+  "note": "Moves now draw new poses and effects. Use the animation picker: Attack, Hit, Faint."
 }
