@@ -9,22 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0200-misdreavus",
-   "name": "Misdreavus",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0200-misdreavus.spu",
-   "thumb": "motion/thumbs/black2-white2/0200-misdreavus.png"
-  },
-  {
-   "id": "black2-white2/0202-wobbuffet",
-   "name": "Wobbuffet",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0202-wobbuffet.spu",
-   "thumb": "motion/thumbs/black2-white2/0202-wobbuffet.png"
   }
  ]
 }
