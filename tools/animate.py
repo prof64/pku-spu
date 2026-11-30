@@ -120,6 +120,8 @@ class Rig:
         for part, r in self.rest[view].items():
             if "x" not in r:
                 out[part] = dict(drawing=swaps.get(part, r["drawing"])); continue
+            if part == "whole-sprite" and part not in member:       # it already carries every part: it stays put
+                out[part] = dict(x=r["x"], y=r["y"], rot=r["rot"], sx=r["sx"], sy=r["sy"], drawing=r["drawing"]); continue
             M = matrix(member.get(part, "all"))
             out[part] = dict(x=float(math.floor(M[0] * r["x"] + M[2] * r["y"] + M[4] + 0.5)), y=float(math.floor(M[1] * r["x"] + M[3] * r["y"] + M[5] + 0.5)),
                              rot=round(r["rot"] + M[6], 3), sx=round(r["sx"] * M[7], 3), sy=round(r["sy"] * M[8], 3),
