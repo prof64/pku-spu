@@ -7,20 +7,20 @@
       "id": "black2-white2/0025-pikachu",
       "name": "Pikachu",
       "file": "black2-white2/0025-pikachu.spu",
-      "note": "Attack: drops onto all fours and dashes in, sparks crackling from its cheeks. Faint: collapses flat, eyes shut."
+      "note": "Attack: drops onto all fours and dashes in. Faint: slumps, then falls flat on its belly."
     },
     {
       "id": "black2-white2/0004-charmander",
       "name": "Charmander",
       "file": "black2-white2/0004-charmander.spu",
-      "note": "Attack: Ember, a burst of flame from its open mouth. Faint: falls onto its back, eyes shut, tail flame burning low."
+      "note": "Faint redone: slumps with its head hanging, then lies flat, tail flame low. Attack as before."
     },
     {
       "id": "black2-white2/0058-growlithe",
       "name": "Growlithe",
       "file": "black2-white2/0058-growlithe.spu",
-      "note": "Attack: leaps with its jaws wide open and bites. Faint: drops flat, legs splayed, tongue out."
+      "note": "Faint redone: slumps, then collapses with its tongue out. No bite star."
     }
   ],
-  "note": "Moves now draw new poses and effects. Use the animation picker: Attack, Hit, Faint."
+  "note": "New poses are now drawn from each sprite's own art. No hit flashes (the game draws those). Picker: Attack, Hit, Faint."
 }
