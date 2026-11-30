@@ -1,5 +1,46 @@
 {
  "format": "spu-waiting",
  "version": 1,
- "sprites": []
+ "sprites": [
+  {
+   "id": "black2-white2/0025-pikachu",
+   "name": "Pikachu",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "more-life",
+   "file": "more-life/black2-white2/0025-pikachu.spu",
+   "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0006-charizard",
+   "name": "Charizard",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "more-life",
+   "file": "more-life/black2-white2/0006-charizard.spu",
+   "thumb": "more-life/thumbs/black2-white2/0006-charizard.png"
+  },
+  {
+   "id": "black2-white2/0024-arbok",
+   "name": "Arbok",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "more-life",
+   "file": "more-life/black2-white2/0024-arbok.spu",
+   "thumb": "more-life/thumbs/black2-white2/0024-arbok.png"
+  },
+  {
+   "id": "black2-white2/0081-magnemite",
+   "name": "Magnemite",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "more-life",
+   "file": "more-life/black2-white2/0081-magnemite.spu",
+   "thumb": "more-life/thumbs/black2-white2/0081-magnemite.png"
+  },
+  {
+   "id": "black2-white2/0172-pichu-spiky-eared",
+   "name": "Pichu (Spiky-eared)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "more-life",
+   "file": "more-life/black2-white2/0172-pichu-spiky-eared.spu",
+   "thumb": "more-life/thumbs/black2-white2/0172-pichu-spiky-eared.png"
+  }
+ ]
 }
