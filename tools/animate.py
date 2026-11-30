@@ -26,6 +26,7 @@ written down as a small Python file in tools/motion/<collection>/:
            part's coordinates; copy: start from another drawing's picture, then pixels change single
            pixels (color None erases). Name a drawing after the one it stands in for plus what it is
            ("karada-fours", "atama-dizzy"), so the sprite's lighting rules for that drawing cover it.
+           image="file.png" (in the sprite's palette colors) instead of rows: the picture, top-left at (x, y).
   PARTS    new parts, hidden unless a pose shows them (an effect: sparks, a splash, dust, an impact star;
            an extra limb): {id: dict(name=, z=dict(front=, back=), at=dict(front=(x, y), back=(x, y)))}.
            z: in front of (higher) or behind the sprite's own parts, whose z the `rest` command lists;
@@ -34,6 +35,15 @@ written down as a small Python file in tools/motion/<collection>/:
            dict(MATERIALS=[...], RULES=[...], GLOW=[...], KEEP_TOP=[...]), in that file's own form. After
            drawing, the whole sprite is lit again from its lighting file plus these, so new drawings get
            materials and facing like the rest (an effect that gives off light: its own material and GLOW).
+  POSES    whole-body drawings for poses the art cannot reach by moving its parts (on all fours, lying
+           fainted), drawn by tools/pose.py from the sprite itself: {name: dict(front="poses/<sprite>/<name>-front.png",
+           back=..., at=dict(front=(dx, dy), back=...), keep=dict(front=[parts], back=[parts]),
+           looks={"female": dict(front=png, back=png)})}. A pose with "body": name shows that drawing on the
+           part "pose" and hides every part of the art except `keep` (a flame that goes on flickering on its own
+           part; move it with its group to where the drawing puts it). The drawing's bottom middle sits where the
+           art's lowest point is at rest, moved by `at`. `looks`: the drawing to show instead in that look, when
+           the look changes something the pose shows (Pikachu's female tail, closed eyes). PNG paths are relative
+           to the motion file; the PNGs hold the sprite's own palette colors.
   MOVES    {"Attack": dict(length=54, loop=False, poses=[(tick, pose), ...]), ...}
            Each pose is held from its tick to the next one (Gen 5 moves in held poses). A pose is
            {group or "all": dict(f=, d=, turn=, sx=, sy=, x=, y=, rot=), swap name: state}:
@@ -46,7 +56,8 @@ written down as a small Python file in tools/motion/<collection>/:
 
 Rotating a head or a body ruins its pixels: slide and squash those, and turn only what is thin (ears,
 tails, arms, wings) or a whole body in one go (a fall). Keep feet planted unless the move lifts them.
-Where a move needs a pose the art does not have, draw it (DRAWINGS) instead of forcing the old one.
+Where a move needs a pose the art does not have, have it drawn (tools/pose.py, POSES) instead of forcing
+the old one; hand-placed pixels (DRAWINGS) suit small changes only (eyes shut, a mouth opened).
 """
 import sys, os, json, math, shutil, importlib.util, subprocess, types, collections
 
@@ -137,12 +148,21 @@ class Rig:
                 part, states = per[view]
                 if pose[name] not in states: sys.exit(f'{name}: no state "{pose[name]}" (it has {", ".join(states)})')
                 swaps[part] = states[pose[name]]
+        body = pose.get("body")
+        keep = set()
+        if body:
+            poses = getattr(spec, "POSES", {})
+            if body not in poses: sys.exit(f'"body": no pose "{body}" in POSES')
+            keep = set(poses[body].get("keep", {}).get(view, []))
+            swaps["pose"] = f"pose-{body}"
         out = {}
         for part, r in self.rest[view].items():
+            if body and part != "pose" and part not in keep and not r.get("new"):
+                swaps[part] = None
             if "x" not in r:
                 out[part] = dict(drawing=swaps.get(part, r["drawing"])); continue
             if part == "whole-sprite" and part not in member:       # it already carries every part: it stays put
-                out[part] = dict(x=r["x"], y=r["y"], rot=r["rot"], sx=r["sx"], sy=r["sy"], drawing=r["drawing"]); continue
+                out[part] = dict(x=r["x"], y=r["y"], rot=r["rot"], sx=r["sx"], sy=r["sy"], drawing=swaps.get(part, r["drawing"])); continue
             M = matrix(member.get(part, "all"))
             out[part] = dict(x=float(math.floor(M[0] * r["x"] + M[2] * r["y"] + M[4] + 0.5)), y=float(math.floor(M[1] * r["x"] + M[3] * r["y"] + M[5] + 0.5)),
                              rot=round(r["rot"] + M[6], 3), sx=round(r["sx"] * M[7], 3), sy=round(r["sy"] * M[8], 3),
@@ -157,6 +177,12 @@ class Rig:
                     x, y = p.get("at", {}).get(view, (0, 0))
                     self.rest[view][part] = dict(drawing=None, z=float(p.get("z", {}).get(view, 0)), x=float(x), y=float(y),
                                                  rot=0.0, sx=1.0, sy=1.0, new=True)
+        if getattr(spec, "POSES", None):
+            for view in self.views:
+                if "pose" not in self.rest[view]:
+                    x, y = self.feet(view)
+                    top = max([r["z"] for r in self.rest[view].values()] + [0.0])
+                    self.rest[view]["pose"] = dict(drawing=None, z=float(top + 1), x=float(x), y=float(y), rot=0.0, sx=1.0, sy=1.0, new=True)
         for name, move in spec.MOVES.items():
             aid = name.lower().replace(" ", "-")
             poses = sorted(move["poses"], key=lambda p: p[0])
@@ -177,7 +203,17 @@ class Rig:
                     swapped = {per[view][0] for per in getattr(spec, "SWAPS", {}).values() if view in per}
                     alive = self.flicker.get(view, {}).get(part)
                     if alive and part not in swapped:
-                        if alive["drawings"]: args["drawings"] = [k for k in alive["drawings"] if k[0] < move["length"]]
+                        if alive["drawings"]:
+                            # its own flicker, except while a whole-body pose hides it
+                            hidden = [(t, sp[part]["drawing"] is None) for t, sp in solved]
+                            def shown(t):
+                                h = [v for s, v in hidden if s <= t]; return not (h and h[-1])
+                            ks = sorted({k[0] for k in alive["drawings"] if k[0] < move["length"]} | {t for t, _ in hidden})
+                            args["drawings"] = []
+                            for t in ks:
+                                own = [k[1] for k in alive["drawings"] if k[0] <= t]
+                                v = (own[-1] if own else alive["drawings"][0][1]) if shown(t) else None
+                                if not args["drawings"] or args["drawings"][-1][1] != v: args["drawings"].append([t, v])
                         if alive["emission"]: args["emission"] = [k for k in alive["emission"] if k[0] < move["length"]]
                     if "x" in r:
                         for prop, track in (("x", "x"), ("y", "y"), ("rot", "rotation"), ("sx", "scaleX"), ("sy", "scaleY")):
@@ -186,6 +222,11 @@ class Rig:
             self.s.batch(intent=f"{name}: {move.get('what', 'a new animation')}", calls=calls)
             print(f"  {name}: {move['length']} ticks, {len(poses)} poses")
         return self
+
+    def feet(self, view):
+        """The middle of the art's lowest row at rest (the Idle's first tick), in the sprite's coordinates."""
+        box = self.frame(view, self.idle, 0).getbbox()
+        return (math.floor((box[0] + box[2]) / 2) + self.canvas[view]["x"], box[3] + self.canvas[view]["y"])
 
     # ---------------------------------------------------------------- looking and checking
     def frame(self, view, animation, tick, scale=1):
@@ -298,11 +339,61 @@ class Rig:
 
 def draw(spec, out):
     """Add the motion file's new parts and drawings to the sprite at out, then light it again."""
-    parts, drawings = getattr(spec, "PARTS", {}), getattr(spec, "DRAWINGS", {})
-    if not parts and not drawings and not getattr(spec, "LIGHTING", None): return
+    parts, drawings, poses = getattr(spec, "PARTS", {}), getattr(spec, "DRAWINGS", {}), getattr(spec, "POSES", {})
+    if not parts and not drawings and not poses and not getattr(spec, "LIGHTING", None): return
     s = Sprite(out, agent=os.environ.get("SMEARGLE_AGENT", "Claude Code"))
-    views = [v["id"] for v in s.overview()["views"]]
-    have_parts = {p["id"] for p in s.overview()["parts"]}
+    o = s.overview()
+    views = [v["id"] for v in o["views"]]
+    have_parts = {p["id"] for p in o["parts"]}
+    pal = [c.lower() for c in next((p for p in o["palettes"] if p["id"] == "normal"), o["palettes"][0])["colors"]]
+    here = os.path.dirname(os.path.abspath(spec.__file__))
+
+    def rows_of(png):
+        """A picture in the sprite's palette colors as rows of color numbers ("." where it is clear)."""
+        from PIL import Image
+        im = Image.open(os.path.join(here, png)).convert("RGBA")
+        index = {}
+        for i, c in enumerate(pal):
+            index.setdefault(c, i) if i else None
+        rows = []
+        for y in range(im.height):
+            row = []
+            for x in range(im.width):
+                r, g, b, a = im.getpixel((x, y))
+                if a < 128: row.append("."); continue
+                c = f"#{r:02x}{g:02x}{b:02x}"
+                if c not in index: sys.exit(f"{png}: the color {c} at ({x}, {y}) is not one of the sprite's colors")
+                row.append(str(index[c]))
+            rows.append(" ".join(row))
+        return rows, im.width, im.height
+
+    if poses:
+        if "pose" not in have_parts:
+            s.add_part(id="pose", name="Whole-body pose", intent="a part that shows the drawn whole-body poses of the new moves")
+        variants = {v["id"]: v for v in o["variants"]}
+        replace = {vid: list(v["replace"]) for vid, v in variants.items()}
+        for name, p in poses.items():
+            for view in views:
+                if view not in p: continue
+                for look, png in [(None, p[view])] + [(l, per[view]) for l, per in p.get("looks", {}).items() if view in per]:
+                    d = f"pose-{name}" + (f"-{look}" if look else "")
+                    rows, w, h = rows_of(png)
+                    dx, dy = p.get("at", {}).get(view, (0, 0))
+                    if d not in {x["id"] for x in s.overview()["drawings"]}:
+                        s.add_drawing(id=d, name=d, intent=f"the whole-body pose {name}" + (f", {look}" if look else ""))
+                    s.set_picture(drawing=d, view=view, rows=rows, x=-(w // 2) + dx, y=-h + dy, intent=f"draw the pose {name}")
+                    if look:
+                        if look not in variants: sys.exit(f'{name}: the sprite has no look "{look}" (it has {", ".join(variants)})')
+                        entry = {"from": f"pose-{name}", "to": d, "view": view}
+                        if entry not in replace[look]: replace[look].append(entry)
+        for vid, v in variants.items():
+            if replace[vid] != v["replace"]:
+                s.update_variant(variant=vid, replace=replace[vid], intent=f"{v['name']}: show its own version of the drawn poses")
+            changed = {r["from"] for r in v["replace"]}
+            for name, p in poses.items():
+                if vid not in p.get("looks", {}) and changed and not vid.startswith("shiny"):
+                    print(f'note: the look "{v["name"]}" changes {", ".join(sorted(changed))}; the pose "{name}" has no version '
+                          f'for it (fine if the pose does not show what it changes)')
     for part, p in parts.items():
         if part in have_parts: continue
         s.add_part(id=part, name=p.get("name", part), views=[v for v in views if v in p.get("at", {v: 0 for v in views})],
@@ -311,6 +402,10 @@ def draw(spec, out):
     for d, per in drawings.items():
         if d not in have: s.add_drawing(id=d, name=d, intent="a new drawing for the new moves")
         for view, pic in per.items():
+            if "image" in pic:
+                rows, w, h = rows_of(pic["image"])
+                s.set_picture(drawing=d, view=view, rows=rows, x=pic.get("x", 0), y=pic.get("y", 0), intent=f"draw {d}")
+                continue
             if "copy" in pic:
                 src, src_view = pic["copy"]
                 args = dict(drawing=d, view=view, intent=f"{d}: start from {src}")
