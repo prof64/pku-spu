@@ -19,6 +19,21 @@ written down as a small Python file in tools/motion/<collection>/:
   SWAPS    {name: dict(front=(part, {state: drawing}), back=(part, {state: drawing}))}, a view left out
            where it has no such part: eyes open and closed, a mouth open and shut.
   FOE      which way the foe is on screen, per view. Default dict(front=(-1, 0.4), back=(1, -0.4)).
+  DRAWINGS new pictures a part can show, for a pose its art does not have (down on all fours, lying
+           flat, eyes squeezed shut, a mouth wide open) or for a new part:
+           {id: dict(front=dict(rows=[...], x=, y=), back=dict(copy=(drawing, view), mirror="horizontal",
+           pixels=[[x, y, color], ...]))}. rows: color numbers, "." empty, top-left at (x, y) in the
+           part's coordinates; copy: start from another drawing's picture, then pixels change single
+           pixels (color None erases). Name a drawing after the one it stands in for plus what it is
+           ("karada-fours", "atama-dizzy"), so the sprite's lighting rules for that drawing cover it.
+  PARTS    new parts, hidden unless a pose shows them (an effect: sparks, a splash, dust, an impact star;
+           an extra limb): {id: dict(name=, z=dict(front=, back=), at=dict(front=(x, y), back=(x, y)))}.
+           z: in front of (higher) or behind the sprite's own parts, whose z the `rest` command lists;
+           at: where the part's origin sits at rest. Show one with a SWAPS state, move it with a group.
+  LIGHTING additions to the sprite's lighting file (tools/lighting/...), for the new pixels:
+           dict(MATERIALS=[...], RULES=[...], GLOW=[...], KEEP_TOP=[...]), in that file's own form. After
+           drawing, the whole sprite is lit again from its lighting file plus these, so new drawings get
+           materials and facing like the rest (an effect that gives off light: its own material and GLOW).
   MOVES    {"Attack": dict(length=54, loop=False, poses=[(tick, pose), ...]), ...}
            Each pose is held from its tick to the next one (Gen 5 moves in held poses). A pose is
            {group or "all": dict(f=, d=, turn=, sx=, sy=, x=, y=, rot=), swap name: state}:
@@ -31,6 +46,7 @@ written down as a small Python file in tools/motion/<collection>/:
 
 Rotating a head or a body ruins its pixels: slide and squash those, and turn only what is thin (ears,
 tails, arms, wings) or a whole body in one go (a fall). Keep feet planted unless the move lifts them.
+Where a move needs a pose the art does not have, draw it (DRAWINGS) instead of forcing the old one.
 """
 import sys, os, json, math, shutil, importlib.util, subprocess, types, collections
 
@@ -135,6 +151,12 @@ class Rig:
 
     def build(self, spec):
         have = {a["id"]: a for a in self.s.overview()["animations"]}
+        for part, p in getattr(spec, "PARTS", {}).items():
+            for view in self.views:
+                if part not in self.rest[view]:
+                    x, y = p.get("at", {}).get(view, (0, 0))
+                    self.rest[view][part] = dict(drawing=None, z=float(p.get("z", {}).get(view, 0)), x=float(x), y=float(y),
+                                                 rot=0.0, sx=1.0, sy=1.0, new=True)
         for name, move in spec.MOVES.items():
             aid = name.lower().replace(" ", "-")
             poses = sorted(move["poses"], key=lambda p: p[0])
@@ -151,7 +173,7 @@ class Rig:
                             if not ks or ks[-1][1] != sp[part][prop]: ks.append([t, sp[part][prop]])
                         return ks
                     args = dict(animation=aid, view=view, part=part, clear=True, ease="step", z=[[0, r["z"], "step"]])
-                    if r["drawing"] is not None: args["drawings"] = keys("drawing")
+                    if r["drawing"] is not None or r.get("new"): args["drawings"] = keys("drawing")
                     swapped = {per[view][0] for per in getattr(spec, "SWAPS", {}).values() if view in per}
                     alive = self.flicker.get(view, {}).get(part)
                     if alive and part not in swapped:
@@ -176,6 +198,28 @@ class Rig:
         """Every tick where a pose changes, in the new animations: what is wrong, as lines of text."""
         wrong = []
         anims = [None] + [a for a in self.s.overview()["animations"] if a["name"].lower() in names]
+        idle_tracks = self.s.read_animation(animation=self.idle)["views"]
+        drawn = {}
+
+        def drawing_pieces(view, d):
+            """How many separate pieces a drawing is (an effect part's sparks may be several)."""
+            if (view, d) not in drawn:
+                rows = self.s.read_picture(drawing=d, view=view)["rows"]
+                g = [[c != "." for c in r.split()] for r in rows]
+                seen, n = set(), 0
+                for y, r in enumerate(g):
+                    for x, on in enumerate(r):
+                        if on and (x, y) not in seen:
+                            n += 1; stack = [(x, y)]; seen.add((x, y))
+                            while stack:
+                                cx, cy = stack.pop()
+                                for dy in (-1, 0, 1):
+                                    for dx in (-1, 0, 1):
+                                        nx, ny = cx + dx, cy + dy
+                                        if 0 <= ny < len(g) and 0 <= nx < len(g[ny]) and g[ny][nx] and (nx, ny) not in seen:
+                                            seen.add((nx, ny)); stack.append((nx, ny))
+                drawn[(view, d)] = n
+            return drawn[(view, d)]
         for name in names:
             if not any(a and a["name"].lower() == name for a in anims): wrong.append(f"no animation named {name.title()}")
         for view in self.views:
@@ -190,7 +234,18 @@ class Rig:
                 m = a["views"].get(view)
                 if not m: wrong.append(f'{a["name"]}: no {view} view'); continue
                 ticks = set()
-                for tr in self.s.read_animation(animation=a["id"])["views"][view]["tracks"]:
+                tracks = self.s.read_animation(animation=a["id"])["views"][view]["tracks"]
+                own = {tr["part"] for tr in idle_tracks[view]["tracks"]}
+                effects = [tr for tr in tracks if tr["part"] not in own and tr.get("drawings")]
+
+                def allowance(t):
+                    """New parts (effects) shown at tick t may float apart: as many pieces as they are drawn in."""
+                    n = 0
+                    for tr in effects:
+                        now = [k[1] for k in tr["drawings"] if k[0] <= t]
+                        if now and now[-1]: n += drawing_pieces(view, now[-1])
+                    return n
+                for tr in tracks:
                     for k, v in tr.items():
                         if isinstance(v, list): ticks.update(int(key[0]) for key in v)
                 ticks = sorted(t for t in ticks if t < m["length"])
@@ -205,7 +260,7 @@ class Rig:
                     floor = max(box0[3], -self.canvas[view]["y"])
                     if box[3] > floor + 12: wrong.append(f'{a["name"]} {view} t{t}: {box[3] - floor} px below the floor')
                     n = pieces(im)
-                    if n > pieces0: wrong.append(f'{a["name"]} {view} t{t}: {n} separate pieces (at rest {pieces0}): a part has come loose')
+                    if n > pieces0 + allowance(t): wrong.append(f'{a["name"]} {view} t{t}: {n} separate pieces (at rest {pieces0}): a part has come loose')
                 first = self.frame(view, a["id"], 0)
                 if not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
                 if not a["name"].lower().startswith("faint") and not m.get("looping") and last is not None:
@@ -241,6 +296,56 @@ class Rig:
         sheet.save(out); return sheet.size
 
 
+def draw(spec, out):
+    """Add the motion file's new parts and drawings to the sprite at out, then light it again."""
+    parts, drawings = getattr(spec, "PARTS", {}), getattr(spec, "DRAWINGS", {})
+    if not parts and not drawings and not getattr(spec, "LIGHTING", None): return
+    s = Sprite(out, agent=os.environ.get("SMEARGLE_AGENT", "Claude Code"))
+    views = [v["id"] for v in s.overview()["views"]]
+    have_parts = {p["id"] for p in s.overview()["parts"]}
+    for part, p in parts.items():
+        if part in have_parts: continue
+        s.add_part(id=part, name=p.get("name", part), views=[v for v in views if v in p.get("at", {v: 0 for v in views})],
+                   intent=f"a new part for the new moves: {p.get('name', part)}")
+    have = {d["id"] for d in s.overview()["drawings"]}
+    for d, per in drawings.items():
+        if d not in have: s.add_drawing(id=d, name=d, intent="a new drawing for the new moves")
+        for view, pic in per.items():
+            if "copy" in pic:
+                src, src_view = pic["copy"]
+                args = dict(drawing=d, view=view, intent=f"{d}: start from {src}")
+                args["from"] = src; args["from_view"] = src_view
+                if pic.get("mirror"): args["mirror"] = pic["mirror"]
+                if "x" in pic: args["x"] = pic["x"]
+                if "y" in pic: args["y"] = pic["y"]
+                s.copy_picture(**args)
+            if "rows" in pic:
+                s.set_picture(drawing=d, view=view, rows=pic["rows"], x=pic.get("x", 0), y=pic.get("y", 0), intent=f"draw {d}")
+            if pic.get("pixels"):
+                s.draw_pixels(drawing=d, view=view, pixels=pic["pixels"], intent=f"draw {d}")
+    subprocess.run([os.environ.get("SMEARGLE", "smeargle"), "close", out], capture_output=True)
+    relight(spec, out)
+
+
+def relight(spec, out):
+    """Light the sprite at out again from its lighting file, with the motion file's LIGHTING added."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import light
+    collection, stem = os.path.dirname(spec.SPRITE), os.path.basename(spec.SPRITE)[:-4]
+    path = os.path.join(ROOT, "tools", "lighting", collection, stem + ".py")
+    if not os.path.exists(path): sys.exit(f"new drawings need lighting, and {path} does not exist")
+    ls = light.load(path); more = getattr(spec, "LIGHTING", {}) or {}
+    ls.MATERIALS = list(ls.MATERIALS) + list(more.get("MATERIALS", []))
+    for key in ("RULES", "GLOW", "KEEP_TOP", "AREAS"):
+        if more.get(key): setattr(ls, key, list(getattr(ls, key, [])) + list(more[key]))
+    held = out + ".before-light.spu"; shutil.copyfile(out, held); ls.SOURCE = held
+    try: light.Job(ls, out).run()
+    finally:
+        subprocess.run([os.environ.get("SMEARGLE", "smeargle"), "close", out], capture_output=True)
+        os.remove(held)
+    if not light.check(out): sys.exit("the new drawings are not lit right: see light.py check above")
+
+
 def pieces(im):
     """How many separate pieces a frame is drawn in (pixels touching, corners included)."""
     w, h = im.size; a = im.getchannel("A").tobytes(); seen = bytearray(w * h); n = 0
@@ -271,13 +376,19 @@ def main(argv):
     elif argv[0] == "build":
         spec = load(argv[1]); out = argv[2]
         shutil.copyfile(os.path.join(ROOT, spec.SPRITE) if not os.path.isabs(spec.SPRITE) else spec.SPRITE, out)
+        draw(spec, out)
         r = Rig(out).build(spec); wrong = r.check(tuple(n.lower() for n in spec.MOVES)); r.close()
         print("\n".join(wrong) if wrong else "ok")
     elif argv[0] == "check":
         r = Rig(argv[1]); wrong = r.check(); r.close(); print("\n".join(wrong) if wrong else "ok")
     else:
         lit = argv[argv.index("--lit") + 1] if "--lit" in argv else None
-        r = Rig(argv[1]); print(r.sheet(argv[2], argv[3], lit=lit)); r.close()
+        # the lit renderer keeps a sprite it has seen under the same path: draw from a freshly named copy
+        fresh = f"{argv[1][:-4]}.{os.getpid()}.{int(os.stat(argv[1]).st_mtime_ns)}.spu"
+        shutil.copyfile(argv[1], fresh)
+        try:
+            r = Rig(fresh); print(r.sheet(argv[2], argv[3], lit=lit)); r.close()
+        finally: os.remove(fresh)
 
 if __name__ == "__main__":
     main(sys.argv[1:])
