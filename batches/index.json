@@ -9,38 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0135-jolteon",
-   "name": "Jolteon",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0135-jolteon.spu",
-   "thumb": "motion/thumbs/black2-white2/0135-jolteon.png"
-  },
-  {
-   "id": "black2-white2/0136-flareon",
-   "name": "Flareon",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0136-flareon.spu",
-   "thumb": "motion/thumbs/black2-white2/0136-flareon.png"
-  },
-  {
-   "id": "black2-white2/0126-magmar",
-   "name": "Magmar",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0126-magmar.spu",
-   "thumb": "motion/thumbs/black2-white2/0126-magmar.png"
-  },
-  {
-   "id": "black2-white2/0127-pinsir",
-   "name": "Pinsir",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0127-pinsir.spu",
-   "thumb": "motion/thumbs/black2-white2/0127-pinsir.png"
   }
  ]
 }
