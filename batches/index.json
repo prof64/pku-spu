@@ -9,46 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0113-chansey",
-   "name": "Chansey",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0113-chansey.spu",
-   "thumb": "motion/thumbs/black2-white2/0113-chansey.png"
-  },
-  {
-   "id": "black2-white2/0114-tangela",
-   "name": "Tangela",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0114-tangela.spu",
-   "thumb": "motion/thumbs/black2-white2/0114-tangela.png"
-  },
-  {
-   "id": "black2-white2/0137-porygon",
-   "name": "Porygon",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0137-porygon.spu",
-   "thumb": "motion/thumbs/black2-white2/0137-porygon.png"
-  },
-  {
-   "id": "black2-white2/0109-koffing",
-   "name": "Koffing",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0109-koffing.spu",
-   "thumb": "motion/thumbs/black2-white2/0109-koffing.png"
-  },
-  {
-   "id": "black2-white2/0110-weezing",
-   "name": "Weezing",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0110-weezing.spu",
-   "thumb": "motion/thumbs/black2-white2/0110-weezing.png"
   }
  ]
 }
