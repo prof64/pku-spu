@@ -9,46 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0140-kabuto",
-   "name": "Kabuto",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0140-kabuto.spu",
-   "thumb": "motion/thumbs/black2-white2/0140-kabuto.png"
-  },
-  {
-   "id": "black2-white2/0141-kabutops",
-   "name": "Kabutops",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0141-kabutops.spu",
-   "thumb": "motion/thumbs/black2-white2/0141-kabutops.png"
-  },
-  {
-   "id": "black2-white2/0174-igglybuff",
-   "name": "Igglybuff",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0174-igglybuff.spu",
-   "thumb": "motion/thumbs/black2-white2/0174-igglybuff.png"
-  },
-  {
-   "id": "black2-white2/0142-aerodactyl",
-   "name": "Aerodactyl",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0142-aerodactyl.spu",
-   "thumb": "motion/thumbs/black2-white2/0142-aerodactyl.png"
-  },
-  {
-   "id": "black2-white2/0143-snorlax",
-   "name": "Snorlax",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0143-snorlax.spu",
-   "thumb": "motion/thumbs/black2-white2/0143-snorlax.png"
   }
  ]
 }
