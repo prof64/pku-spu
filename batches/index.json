@@ -9,6 +9,118 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0021-spearow",
+   "name": "Spearow",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0021-spearow.spu",
+   "thumb": "motion/thumbs/black2-white2/0021-spearow.png"
+  },
+  {
+   "id": "black2-white2/0022-fearow",
+   "name": "Fearow",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0022-fearow.spu",
+   "thumb": "motion/thumbs/black2-white2/0022-fearow.png"
+  },
+  {
+   "id": "black2-white2/0041-zubat",
+   "name": "Zubat",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0041-zubat.spu",
+   "thumb": "motion/thumbs/black2-white2/0041-zubat.png"
+  },
+  {
+   "id": "black2-white2/0042-golbat",
+   "name": "Golbat",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0042-golbat.spu",
+   "thumb": "motion/thumbs/black2-white2/0042-golbat.png"
+  },
+  {
+   "id": "black2-white2/0027-sandshrew",
+   "name": "Sandshrew",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0027-sandshrew.spu",
+   "thumb": "motion/thumbs/black2-white2/0027-sandshrew.png"
+  },
+  {
+   "id": "black2-white2/0028-sandslash",
+   "name": "Sandslash",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0028-sandslash.spu",
+   "thumb": "motion/thumbs/black2-white2/0028-sandslash.png"
+  },
+  {
+   "id": "black2-white2/0035-clefairy",
+   "name": "Clefairy",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0035-clefairy.spu",
+   "thumb": "motion/thumbs/black2-white2/0035-clefairy.png"
+  },
+  {
+   "id": "black2-white2/0036-clefable",
+   "name": "Clefable",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0036-clefable.spu",
+   "thumb": "motion/thumbs/black2-white2/0036-clefable.png"
+  },
+  {
+   "id": "black2-white2/0046-paras",
+   "name": "Paras",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0046-paras.spu",
+   "thumb": "motion/thumbs/black2-white2/0046-paras.png"
+  },
+  {
+   "id": "black2-white2/0047-parasect",
+   "name": "Parasect",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0047-parasect.spu",
+   "thumb": "motion/thumbs/black2-white2/0047-parasect.png"
+  },
+  {
+   "id": "black2-white2/0050-diglett",
+   "name": "Diglett",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0050-diglett.spu",
+   "thumb": "motion/thumbs/black2-white2/0050-diglett.png"
+  },
+  {
+   "id": "black2-white2/0051-dugtrio",
+   "name": "Dugtrio",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0051-dugtrio.spu",
+   "thumb": "motion/thumbs/black2-white2/0051-dugtrio.png"
+  },
+  {
+   "id": "black2-white2/0058-growlithe",
+   "name": "Growlithe",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0058-growlithe.spu",
+   "thumb": "motion/thumbs/black2-white2/0058-growlithe.png"
+  },
+  {
+   "id": "black2-white2/0059-arcanine",
+   "name": "Arcanine",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0059-arcanine.spu",
+   "thumb": "motion/thumbs/black2-white2/0059-arcanine.png"
   }
  ]
 }
