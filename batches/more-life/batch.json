@@ -7,8 +7,7 @@
       "id": "black2-white2/0025-pikachu",
       "name": "Pikachu",
       "file": "black2-white2/0025-pikachu.spu",
-      "note": "New: Attack (springs forward), Hit, Faint (falls on its side).",
-      "redo": "the top of pikachus head is liek darke for some reason"
+      "note": "The darker head was a lighting fault, not this sprite: a painted highlight came out gray. Fixed for every sprite. Attack, Hit, Faint unchanged."
     }
   ],
   "note": "Samples to judge before doing all 251. Use the animation picker: Attack, Hit, Faint."
