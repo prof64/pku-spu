@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Give a library sprite more animations: write poses once, get both views, and check every tick.
+
+    tools/animate.py rest   black2-white2/0025-pikachu.spu           every part at rest, per view (to plan from)
+    tools/animate.py build  tools/motion/black2-white2/0025-pikachu.py out.spu
+    tools/animate.py check  out.spu          every tick of every new animation: loose pieces, the frame's
+                                             edge, the ground, and that a move ends where the Idle rests
+    tools/animate.py sheet  out.spu Attack attack.png [--lit field]   front row and back row, 8 ticks
+
+Every change goes through Smeargle's tools (the `smeargle` command must be on PATH). A sprite's motion is
+written down as a small Python file in tools/motion/<collection>/:
+
+  SPRITE   the library sprite to start from, relative to this repository
+  GROUPS   {name: dict(front=[parts], back=[parts], pivot=dict(front=(x, y), back=(x, y)), parent=name)}
+           Parts that move as one rigid piece about a pivot (sprite coordinates at rest: x right, y down,
+           the floor at y = 0). A group follows its parent. Every part in no group follows "all", whose
+           pivot is the feet: (0, 0) unless PIVOT = dict(front=(x, y), back=(x, y)) says otherwise.
+           The two views are different drawings with different part names: `rest` lists them.
+  SWAPS    {name: dict(front=(part, {state: drawing}), back=(part, {state: drawing}))}, a view left out
+           where it has no such part: eyes open and closed, a mouth open and shut.
+  FOE      which way the foe is on screen, per view. Default dict(front=(-1, 0.4), back=(1, -0.4)).
+  MOVES    {"Attack": dict(length=54, loop=False, poses=[(tick, pose), ...]), ...}
+           Each pose is held from its tick to the next one (Gen 5 moves in held poses). A pose is
+           {group or "all": dict(f=, d=, turn=, sx=, sy=, x=, y=, rot=), swap name: state}:
+             f     pixels toward the foe            d     pixels down (negative: up)
+             turn  degrees leaning toward the foe (negative: away). The same number in both views.
+             sx, sy  squash and stretch about the pivot
+             x, y, rot  screen pixels and screen degrees (clockwise), when one view needs its own
+           and any of it per view: {"tail": dict(front=dict(rot=20), back=dict(rot=-35))}.
+           {} is the rest pose: the Idle's first tick. Start every move on it, and end Attack and Hit on it.
+
+Rotating a head or a body ruins its pixels: slide and squash those, and turn only what is thin (ears,
+tails, arms, wings) or a whole body in one go (a fall). Keep feet planted unless the move lifts them.
+"""
+import sys, os, json, math, shutil, importlib.util, subprocess, types, collections
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def _client():
+    out = subprocess.run([os.environ.get("SMEARGLE", "smeargle"), "python"], capture_output=True, text=True)
+    if out.returncode != 0:
+        sys.exit("The `smeargle` command is needed (Smeargle's engine): " + out.stderr.strip())
+    mod = types.ModuleType("smeargle"); exec(out.stdout, mod.__dict__); return mod
+
+_smeargle = _client()
+Sprite, SmeargleError = _smeargle.Sprite, _smeargle.SmeargleError
+FOE = dict(front=(-1.0, 0.4), back=(1.0, -0.4))
+BASE = dict(f=0, d=0, turn=0, sx=1.0, sy=1.0, x=0, y=0, rot=0)
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location("motion", path)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); return mod
+
+
+class Rig:
+    """A sprite open in Smeargle, and where every part is at rest (the Idle's first tick)."""
+
+    def __init__(self, file):
+        self.file = file
+        self.s = Sprite(file, agent=os.environ.get("SMEARGLE_AGENT", "Claude Code"))
+        o = self.s.overview()
+        self.views = [v["id"] for v in o["views"]]
+        self.canvas = {v["id"]: v["canvas"] for v in o["views"]}
+        idle = o["animations"][0]["id"]
+        self.idle = idle
+        self.rest = {}
+        for view, m in self.s.read_animation(animation=idle)["views"].items():
+            self.rest[view] = collections.OrderedDict()
+            for tr in m["tracks"]:
+                r = dict(drawing=tr["drawings"][0][1] if tr.get("drawings") else None, z=tr["z"][0][1] if tr.get("z") else 0.0)
+                if "x" in tr:
+                    first = lambda k, d: tr[k][0][1] if tr.get(k) else d
+                    r.update(x=first("x", 0.0), y=first("y", 0.0), rot=first("rotation", 0.0), sx=first("scaleX", 1.0), sy=first("scaleY", 1.0))
+                self.rest[view][tr["part"]] = r
+
+    def close(self):
+        subprocess.run([os.environ.get("SMEARGLE", "smeargle"), "close", self.file], capture_output=True)
+
+    # ---------------------------------------------------------------- poses to tracks
+    def solve(self, spec, view, pose):
+        """One pose in one view: {part: dict(x, y, rot, sx, sy, drawing)}."""
+        groups = getattr(spec, "GROUPS", {})
+        foe = getattr(spec, "FOE", FOE)[view]
+        side = -1.0 if foe[0] < 0 else 1.0                        # leaning toward the foe: which way on screen
+        root = getattr(spec, "PIVOT", {}).get(view, (0.0, 0.0))
+        member = {}
+        for name, g in groups.items():
+            for part in g.get(view, []):
+                if part not in self.rest[view]: sys.exit(f'{view}: group "{name}" names a part "{part}" the sprite does not have')
+                member[part] = name
+
+        def of(name):
+            v = pose.get(name, {})
+            if "front" in v or "back" in v: v = v.get(view, {})
+            return dict(BASE, **v)
+
+        def matrix(name):
+            """(a, b, c, d, tx, ty, degrees, sx, sy): where a point at rest goes, through this group and its parents."""
+            p = of(name)
+            px, py = root if name == "all" else groups[name]["pivot"][view]
+            th = side * p["turn"] + p["rot"]
+            c, s = math.cos(math.radians(th)), math.sin(math.radians(th))
+            a, b, cc, d = c * p["sx"], s * p["sx"], -s * p["sy"], c * p["sy"]
+            tx = px - (a * px + cc * py) + foe[0] * p["f"] + p["x"]
+            ty = py - (b * px + d * py) + foe[1] * p["f"] + p["d"] + p["y"]
+            own = (a, b, cc, d, tx, ty, th, p["sx"], p["sy"])
+            if name == "all": return own
+            A = matrix(groups[name].get("parent") or "all")
+            return (A[0] * a + A[2] * b, A[1] * a + A[3] * b, A[0] * cc + A[2] * d, A[1] * cc + A[3] * d,
+                    A[0] * tx + A[2] * ty + A[4], A[1] * tx + A[3] * ty + A[5], A[6] + th, A[7] * p["sx"], A[8] * p["sy"])
+
+        swaps = {}
+        for name, per in getattr(spec, "SWAPS", {}).items():
+            if view in per and name in pose:
+                part, states = per[view]
+                if pose[name] not in states: sys.exit(f'{name}: no state "{pose[name]}" (it has {", ".join(states)})')
+                swaps[part] = states[pose[name]]
+        out = {}
+        for part, r in self.rest[view].items():
+            if "x" not in r:
+                out[part] = dict(drawing=swaps.get(part, r["drawing"])); continue
+            M = matrix(member.get(part, "all"))
+            out[part] = dict(x=float(math.floor(M[0] * r["x"] + M[2] * r["y"] + M[4] + 0.5)), y=float(math.floor(M[1] * r["x"] + M[3] * r["y"] + M[5] + 0.5)),
+                             rot=round(r["rot"] + M[6], 3), sx=round(r["sx"] * M[7], 3), sy=round(r["sy"] * M[8], 3),
+                             drawing=swaps.get(part, r["drawing"]))
+        return out
+
+    def build(self, spec):
+        have = {a["id"]: a for a in self.s.overview()["animations"]}
+        for name, move in spec.MOVES.items():
+            aid = name.lower().replace(" ", "-")
+            poses = sorted(move["poses"], key=lambda p: p[0])
+            if poses[0][0] != 0: sys.exit(f"{name}: the first pose must be at tick 0")
+            calls = []
+            if aid in have: calls.append(dict(tool="remove_animation", args=dict(animation=aid)))
+            calls.append(dict(tool="add_animation", args=dict(id=aid, name=name, length=move["length"], looping=bool(move.get("loop")))))
+            for view in self.views:
+                solved = [(t, self.solve(spec, view, p)) for t, p in poses]
+                for part, r in self.rest[view].items():
+                    def keys(prop):
+                        ks = []
+                        for t, sp in solved:
+                            if not ks or ks[-1][1] != sp[part][prop]: ks.append([t, sp[part][prop]])
+                        return ks
+                    args = dict(animation=aid, view=view, part=part, clear=True, ease="step", z=[[0, r["z"], "step"]])
+                    if r["drawing"] is not None: args["drawings"] = keys("drawing")
+                    if "x" in r:
+                        for prop, track in (("x", "x"), ("y", "y"), ("rot", "rotation"), ("sx", "scaleX"), ("sy", "scaleY")):
+                            args[track] = [[t, v, "step"] for t, v in keys(prop)]
+                    calls.append(dict(tool="set_track", args=args))
+            self.s.batch(intent=f"{name}: {move.get('what', 'a new animation')}", calls=calls)
+            print(f"  {name}: {move['length']} ticks, {len(poses)} poses")
+        return self
+
+    # ---------------------------------------------------------------- looking and checking
+    def frame(self, view, animation, tick, scale=1):
+        from PIL import Image
+        p = self.file + ".frame.png"
+        self.s.render(view=view, animation=animation, tick=tick, scale=scale, background="none", png=p)
+        im = Image.open(p).convert("RGBA").copy(); os.remove(p); return im
+
+    def check(self, names=("attack", "hit", "faint")):
+        """Every tick where a pose changes, in the new animations: what is wrong, as lines of text."""
+        wrong = []
+        anims = [None] + [a for a in self.s.overview()["animations"] if a["name"].lower() in names]
+        for name in names:
+            if not any(a and a["name"].lower() == name for a in anims): wrong.append(f"no animation named {name.title()}")
+        for view in self.views:
+            rest = self.frame(view, self.idle, 0)
+            box0 = rest.getchannel("A").getbbox()
+            # a flame or a puff of gas is drawn in pieces that come and go: as many as the Idle ever shows are fine
+            long = self.s.overview()["animations"][0]["views"][view]["length"]
+            pieces0 = max(pieces(self.frame(view, self.idle, round(i * (long - 1) / 7))) for i in range(8))
+            solid = sum(1 for v in rest.getchannel("A").tobytes() if v)
+            same = lambda im: im.size == rest.size and sum(1 for a, b in zip(im.tobytes()[3::4], rest.tobytes()[3::4]) if (a > 0) != (b > 0)) <= 0.1 * solid
+            for a in anims[1:]:
+                m = a["views"].get(view)
+                if not m: wrong.append(f'{a["name"]}: no {view} view'); continue
+                ticks = set()
+                for tr in self.s.read_animation(animation=a["id"])["views"][view]["tracks"]:
+                    for k, v in tr.items():
+                        if isinstance(v, list): ticks.update(int(key[0]) for key in v)
+                ticks = sorted(t for t in ticks if t < m["length"])
+                last = None
+                for t in ticks:
+                    im = self.frame(view, a["id"], t); box = im.getchannel("A").getbbox(); last = im
+                    if box is None: wrong.append(f'{a["name"]} {view} t{t}: nothing is drawn'); continue
+                    if box[0] <= 0 or box[1] <= 0 or box[2] >= im.width or box[3] >= im.height:
+                        wrong.append(f'{a["name"]} {view} t{t}: cut off at the edge of the frame')
+                    # toward the foe is down the screen in the front view, so a lunge may dip; sinking further is a fault
+                    if box[3] > max(box0[3], -self.canvas[view]["y"]) + 12:   # (one that floats may fall to the floor) wrong.append(f'{a["name"]} {view} t{t}: {box[3] - max(box0[3], -self.canvas[view]['y'])} px below the floor')
+                    n = pieces(im)
+                    if n > pieces0: wrong.append(f'{a["name"]} {view} t{t}: {n} separate pieces (at rest {pieces0}): a part has come loose')
+                first = self.frame(view, a["id"], 0)
+                if not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
+                if not a["name"].lower().startswith("faint") and not m.get("looping") and last is not None:
+                    end = self.frame(view, a["id"], m["length"] - 1)
+                    if not same(end): wrong.append(f'{a["name"]} {view}: does not end on the Idle\'s rest pose')
+        return wrong
+
+    def sheet(self, name, out, lit=None, count=8, scale=3):
+        """Front row and back row of one animation at evenly spaced ticks, cropped to what moves, the ground drawn."""
+        from PIL import Image, ImageDraw
+        a = next(x for x in self.s.overview()["animations"] if x["name"].lower() == name.lower() or x["id"] == name)
+        rows = []
+        for view in self.views:
+            length = a["views"][view]["length"]; cells = []; ground = self.frame(view, self.idle, 0).getchannel("A").getbbox()[3]
+            for i in range(count):
+                t = min(length - 1, round(i * (length - 1) / (count - 1)))
+                if lit:
+                    p = out + ".t.png"; self.s.render_lit(view=view, animation=a["id"], tick=t, scale=1, place=lit, background=False, png=p)
+                    im = Image.open(p).convert("RGBA").copy(); os.remove(p)
+                else: im = self.frame(view, a["id"], t)
+                cells.append((t, im))
+            boxes = [im.getchannel("A").getbbox() or (0, 0, 1, 1) for _, im in cells]
+            box = (max(0, min(b[0] for b in boxes) - 4), max(0, min(b[1] for b in boxes) - 10), max(b[2] for b in boxes) + 4, max(max(b[3] for b in boxes), ground) + 4)
+            row = Image.new("RGB", (((box[2] - box[0]) * scale + 4) * count, (box[3] - box[1]) * scale), (20, 20, 26)); x = 0
+            for t, im in cells:
+                im = im.crop(box); im = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
+                cell = Image.new("RGB", im.size, (38, 38, 46)); cell.paste(im, (0, 0), im); d = ImageDraw.Draw(cell)
+                if not lit: d.line((0, (ground - box[1]) * scale, cell.width, (ground - box[1]) * scale), fill=(90, 90, 110))
+                d.text((3, 2), f"{view} t{t}", fill=(210, 210, 220)); row.paste(cell, (x, 0)); x += cell.width + 4
+            rows.append(row)
+        sheet = Image.new("RGB", (max(r.width for r in rows), sum(r.height + 4 for r in rows)), (20, 20, 26)); y = 0
+        for r in rows: sheet.paste(r, (0, y)); y += r.height + 4
+        sheet.save(out); return sheet.size
+
+
+def pieces(im):
+    """How many separate pieces a frame is drawn in (pixels touching, corners included)."""
+    w, h = im.size; a = im.getchannel("A").tobytes(); seen = bytearray(w * h); n = 0
+    for i in range(w * h):
+        if a[i] and not seen[i]:
+            size = 0; stack = [i]; seen[i] = 1
+            while stack:
+                j = stack.pop(); x, y = j % w, j // w; size += 1
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        xx, yy = x + dx, y + dy
+                        if 0 <= xx < w and 0 <= yy < h:
+                            k = yy * w + xx
+                            if a[k] and not seen[k]: seen[k] = 1; stack.append(k)
+            if size >= 6: n += 1                                  # a spark of a few pixels is not a piece
+    return n
+
+
+def main(argv):
+    if len(argv) < 2 or argv[0] not in ("rest", "build", "check", "sheet"): sys.exit(__doc__)
+    if argv[0] == "rest":
+        r = Rig(argv[1])
+        for view in r.views:
+            print(f"{view}  (frame {r.canvas[view]})")
+            for part, p in r.rest[view].items():
+                print(f"  {part:22} drawing {str(p['drawing']):22} " + (f"at ({p['x']:g}, {p['y']:g}) turned {p['rot']:g} z {p['z']:g}" if "x" in p else "(follows its part; swaps drawings only)"))
+        r.close()
+    elif argv[0] == "build":
+        spec = load(argv[1]); out = argv[2]
+        shutil.copyfile(os.path.join(ROOT, spec.SPRITE) if not os.path.isabs(spec.SPRITE) else spec.SPRITE, out)
+        r = Rig(out).build(spec); wrong = r.check(tuple(n.lower() for n in spec.MOVES)); r.close()
+        print("\n".join(wrong) if wrong else "ok")
+    elif argv[0] == "check":
+        r = Rig(argv[1]); wrong = r.check(); r.close(); print("\n".join(wrong) if wrong else "ok")
+    else:
+        lit = argv[argv.index("--lit") + 1] if "--lit" in argv else None
+        r = Rig(argv[1]); print(r.sheet(argv[2], argv[3], lit=lit)); r.close()
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
