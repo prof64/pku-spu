@@ -9,6 +9,78 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0069-bellsprout",
+   "name": "Bellsprout",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0069-bellsprout.spu",
+   "thumb": "motion/thumbs/black2-white2/0069-bellsprout.png"
+  },
+  {
+   "id": "black2-white2/0070-weepinbell",
+   "name": "Weepinbell",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0070-weepinbell.spu",
+   "thumb": "motion/thumbs/black2-white2/0070-weepinbell.png"
+  },
+  {
+   "id": "black2-white2/0071-victreebel",
+   "name": "Victreebel",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0071-victreebel.spu",
+   "thumb": "motion/thumbs/black2-white2/0071-victreebel.png"
+  },
+  {
+   "id": "black2-white2/0084-doduo",
+   "name": "Doduo",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0084-doduo.spu",
+   "thumb": "motion/thumbs/black2-white2/0084-doduo.png"
+  },
+  {
+   "id": "black2-white2/0085-dodrio",
+   "name": "Dodrio",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0085-dodrio.spu",
+   "thumb": "motion/thumbs/black2-white2/0085-dodrio.png"
+  },
+  {
+   "id": "black2-white2/0088-grimer",
+   "name": "Grimer",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0088-grimer.spu",
+   "thumb": "motion/thumbs/black2-white2/0088-grimer.png"
+  },
+  {
+   "id": "black2-white2/0089-muk",
+   "name": "Muk",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0089-muk.spu",
+   "thumb": "motion/thumbs/black2-white2/0089-muk.png"
+  },
+  {
+   "id": "black2-white2/0090-shellder",
+   "name": "Shellder",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0090-shellder.spu",
+   "thumb": "motion/thumbs/black2-white2/0090-shellder.png"
+  },
+  {
+   "id": "black2-white2/0091-cloyster",
+   "name": "Cloyster",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0091-cloyster.spu",
+   "thumb": "motion/thumbs/black2-white2/0091-cloyster.png"
   }
  ]
 }
