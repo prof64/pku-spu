@@ -1,0 +1,25 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0158-totodile",
+      "name": "Totodile",
+      "file": "black2-white2/0158-totodile.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0159-croconaw",
+      "name": "Croconaw",
+      "file": "black2-white2/0159-croconaw.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0160-feraligatr",
+      "name": "Feraligatr",
+      "file": "black2-white2/0160-feraligatr.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
