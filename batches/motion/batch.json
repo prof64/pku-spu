@@ -1,0 +1,19 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0196-espeon",
+      "name": "Espeon",
+      "file": "black2-white2/0196-espeon.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0197-umbreon",
+      "name": "Umbreon",
+      "file": "black2-white2/0197-umbreon.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
