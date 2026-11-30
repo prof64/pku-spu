@@ -1,0 +1,25 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0144-articuno",
+      "name": "Articuno",
+      "file": "black2-white2/0144-articuno.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0149-dragonite",
+      "name": "Dragonite",
+      "file": "black2-white2/0149-dragonite.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0163-hoothoot",
+      "name": "Hoothoot",
+      "file": "black2-white2/0163-hoothoot.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
