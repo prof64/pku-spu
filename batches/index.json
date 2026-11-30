@@ -9,6 +9,22 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0185-sudowoodo",
+   "name": "Sudowoodo",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0185-sudowoodo.spu",
+   "thumb": "motion/thumbs/black2-white2/0185-sudowoodo.png"
+  },
+  {
+   "id": "black2-white2/0186-politoed",
+   "name": "Politoed",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0186-politoed.spu",
+   "thumb": "motion/thumbs/black2-white2/0186-politoed.png"
   }
  ]
 }
