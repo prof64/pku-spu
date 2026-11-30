@@ -9,30 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0155-cyndaquil",
-   "name": "Cyndaquil",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0155-cyndaquil.spu",
-   "thumb": "motion/thumbs/black2-white2/0155-cyndaquil.png"
-  },
-  {
-   "id": "black2-white2/0156-quilava",
-   "name": "Quilava",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0156-quilava.spu",
-   "thumb": "motion/thumbs/black2-white2/0156-quilava.png"
-  },
-  {
-   "id": "black2-white2/0157-typhlosion",
-   "name": "Typhlosion",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0157-typhlosion.spu",
-   "thumb": "motion/thumbs/black2-white2/0157-typhlosion.png"
   }
  ]
 }
