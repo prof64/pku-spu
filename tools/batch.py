@@ -409,11 +409,24 @@ def send(args):
     git("push", "-q", "origin", "HEAD")
     at = git("rev-parse", "HEAD")
 
+    page = PAGE.format(name=args.batch, at=at)
+    # A card is read cold, by someone who knows nothing of how the sprites were made: what this
+    # is, the sprites themselves (Smeargle's review page, which hands back the answer), and the
+    # one question.
+    what = (f'{count} Pokémon battle sprite{" was" if count == 1 else "s were"} remade for your sprite library '
+            f'(batch "{batch["name"]}") and wait for you to look at them before they are filed. The page shows '
+            f'each one lit and moving; mark it Good or Redo, with a note on what is wrong.')
+    note = batch.get("note", "").strip()
+    if note:
+        what += f" What to look at: {note}"
+    if len(what) > 2000:
+        what = what[:1999].rstrip() + "…"
     question = {
-        "title": f'Sprites to look at: {batch["name"]} ({count})',
-        "text": batch.get("note", ""),
-        "about": f"pku-spu batch {args.batch}",
-        "page": PAGE.format(name=args.batch, at=at),
+        "kind": "page",
+        "what": what,
+        "thing": {"page": page},
+        "question": f"Which of these {count} sprite{'' if count == 1 else 's'} are good enough to file in the library?"
+                    if count > 1 else "Is this sprite good enough to file in the library?",
     }
     if follows:
         question["follows"] = follows
@@ -421,18 +434,18 @@ def send(args):
     if asked.returncode:
         fail(f"the queue did not take the question:\n{asked.stderr or asked.stdout}")
     answer = json.loads(asked.stdout)
-    if answer.get("page") != question["page"]:
+    if (answer.get("thing") or {}).get("page") != page:
         # A queue that does not know about pages would show a question with nothing to look at.
         subprocess.run(["switchboard", "DELETE", answer["address"]], capture_output=True)
         fail("the queue took the question without its page, so it was withdrawn")
     (folder(args.batch) / "question.json").write_text(json.dumps(
         {"id": answer["id"], "address": answer["address"], "thread": answer.get("thread"), "round": answer.get("round"),
-         "page": question["page"], "at": at, "asked": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=2) + "\n")
+         "page": page, "at": at, "asked": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=2) + "\n")
     git("add", "--", str(there))
     git("commit", "-q", "-m", f"Batch {args.batch}: asked in the queue", "--", str(there))
     git("push", "-q", "origin", "HEAD")
-    print(f'Asked{f" (round {answer['round']})" if (answer.get("round") or 1) > 1 else ""}: https://console.prof64.net/queue/{answer["id"]}')
-    print(f'The page: {question["page"]}')
+    print(f'Asked{f" (round {answer['round']})" if (answer.get("round") or 1) > 1 else ""}: https://console.prof64.net/queue?card={answer["id"]}')
+    print(f'The page: {page}')
 
 
 def asked_answer(name, wait=False):
@@ -448,7 +461,7 @@ def asked_answer(name, wait=False):
 def answer(args):
     item = asked_answer(args.batch, args.wait)
     if item["state"] != "answered":
-        print(f'Not answered yet ({item["state"]}): https://console.prof64.net/queue/{item["id"]}')
+        print(f'Not answered yet ({item["state"]}): https://console.prof64.net/queue?card={item["id"]}')
         return
     print(json.dumps(item["answer"], indent=2, ensure_ascii=False))
 
