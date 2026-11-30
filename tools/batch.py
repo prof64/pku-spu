@@ -64,17 +64,40 @@ SHELVES = {
 PLAIN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 
 
-def number(sprite_id):
-    """The number a sprite is filed under: `black2-white2/0025-pikachu` is 25."""
-    digits = re.match(r"\d+", sprite_id.split("/")[-1])
-    return int(digits.group()) if digits else None
+def species():
+    """Each species' number by the name its file is filed under, from the sources: `unown` is 201."""
+    listed = json.loads((ROOT / "sources" / "index.json").read_text())["sprites"]
+    return {s["id"].split("/")[0] + "/" + s["id"].split("/")[1].split("-", 1)[1]: int(s["id"].split("/")[1].split("-")[0])
+            for s in listed if re.match(r"\d+-", s["id"].split("/")[1])}
+
+
+def number(sprite_id, known=None):
+    """The number a sprite is filed under: `black2-white2/0025-pikachu` is 25.
+
+    A form the game keeps in a file of its own (`0685-unown-b`, `0712-castform-sunny`) is filed under
+    its species' number, so it sits beside it on the shelf.
+    """
+    collection, _, stem = sprite_id.partition("/")
+    digits = re.match(r"(\d+)-(.*)", stem)
+    if not digits:
+        return None
+    name = digits.group(2)
+    while known and "-" in name:
+        name = name.rsplit("-", 1)[0]
+        base = known.get(f"{collection}/{name}")
+        if base is not None and base < int(digits.group(1)):
+            return base
+    return int(digits.group(1))
 
 
 def catalog(index):
     """Give the library's index its shelves: each sprite's number, and each game's sections and pictures."""
+    known = species()
     for entry in index["sprites"]:
-        if number(entry["id"]) is not None:
-            entry["number"] = number(entry["id"])
+        if number(entry["id"], known) is not None:
+            entry["number"] = number(entry["id"], known)
+    # in each game by number, a species before its forms
+    index["sprites"].sort(key=lambda s: (s["id"].split("/")[0], s.get("number", 10 ** 6), s["id"]))
     collections = []
     for cid, name in COLLECTIONS.items():
         inside = [s for s in index["sprites"] if s["id"].split("/")[0] == cid]
