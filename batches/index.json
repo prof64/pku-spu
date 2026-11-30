@@ -9,30 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0187-hoppip",
-   "name": "Hoppip",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0187-hoppip.spu",
-   "thumb": "motion/thumbs/black2-white2/0187-hoppip.png"
-  },
-  {
-   "id": "black2-white2/0188-skiploom",
-   "name": "Skiploom",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0188-skiploom.spu",
-   "thumb": "motion/thumbs/black2-white2/0188-skiploom.png"
-  },
-  {
-   "id": "black2-white2/0189-jumpluff",
-   "name": "Jumpluff",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0189-jumpluff.spu",
-   "thumb": "motion/thumbs/black2-white2/0189-jumpluff.png"
   }
  ]
 }
