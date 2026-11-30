@@ -64,7 +64,7 @@ class Rig:
         self.canvas = {v["id"]: v["canvas"] for v in o["views"]}
         idle = o["animations"][0]["id"]
         self.idle = idle
-        self.rest = {}
+        self.rest = {}; self.flicker = {}
         for view, m in self.s.read_animation(animation=idle)["views"].items():
             self.rest[view] = collections.OrderedDict()
             for tr in m["tracks"]:
@@ -73,6 +73,11 @@ class Rig:
                     first = lambda k, d: tr[k][0][1] if tr.get(k) else d
                     r.update(x=first("x", 0.0), y=first("y", 0.0), rot=first("rotation", 0.0), sx=first("scaleX", 1.0), sy=first("scaleY", 1.0))
                 self.rest[view][tr["part"]] = r
+                # a flame, a light or a puff the Idle keeps flickering (its drawing swapped every few ticks,
+                # its glow following): the new animations keep that going
+                quick = [k for k in tr.get("drawings") or [] if k[0] < 60]
+                if len(quick) >= 3 or tr.get("emission"):
+                    self.flicker.setdefault(view, {})[tr["part"]] = dict(drawings=tr.get("drawings") if len(quick) >= 3 else None, emission=tr.get("emission"))
 
     def close(self):
         subprocess.run([os.environ.get("SMEARGLE", "smeargle"), "close", self.file], capture_output=True)
@@ -147,6 +152,11 @@ class Rig:
                         return ks
                     args = dict(animation=aid, view=view, part=part, clear=True, ease="step", z=[[0, r["z"], "step"]])
                     if r["drawing"] is not None: args["drawings"] = keys("drawing")
+                    swapped = {per[view][0] for per in getattr(spec, "SWAPS", {}).values() if view in per}
+                    alive = self.flicker.get(view, {}).get(part)
+                    if alive and part not in swapped:
+                        if alive["drawings"]: args["drawings"] = [k for k in alive["drawings"] if k[0] < move["length"]]
+                        if alive["emission"]: args["emission"] = [k for k in alive["emission"] if k[0] < move["length"]]
                     if "x" in r:
                         for prop, track in (("x", "x"), ("y", "y"), ("rot", "rotation"), ("sx", "scaleX"), ("sy", "scaleY")):
                             args[track] = [[t, v, "step"] for t, v in keys(prop)]
