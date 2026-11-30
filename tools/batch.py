@@ -65,29 +65,28 @@ PLAIN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 
 
 def species():
-    """Each species' number by the name its file is filed under, from the sources: `unown` is 201."""
+    """Which species each form belongs to, from the sources' names: `Unown (B)` is a form of `Unown`, number 201."""
     listed = json.loads((ROOT / "sources" / "index.json").read_text())["sprites"]
-    return {s["id"].split("/")[0] + "/" + s["id"].split("/")[1].split("-", 1)[1]: int(s["id"].split("/")[1].split("-")[0])
-            for s in listed if re.match(r"\d+-", s["id"].split("/")[1])}
+    numbered = {(s["id"].split("/")[0], s["name"]): number(s["id"]) for s in listed}
+    forms = {}
+    for s in listed:
+        named = re.match(r"(.+) \(.+\)$", s["name"])
+        base = numbered.get((s["id"].split("/")[0], named.group(1))) if named else None
+        if base is not None and number(s["id"]) is not None and base < number(s["id"]):
+            forms[s["id"]] = base
+    return forms
 
 
-def number(sprite_id, known=None):
+def number(sprite_id, forms=None):
     """The number a sprite is filed under: `black2-white2/0025-pikachu` is 25.
 
     A form the game keeps in a file of its own (`0685-unown-b`, `0712-castform-sunny`) is filed under
     its species' number, so it sits beside it on the shelf.
     """
-    collection, _, stem = sprite_id.partition("/")
-    digits = re.match(r"(\d+)-(.*)", stem)
-    if not digits:
-        return None
-    name = digits.group(2)
-    while known and "-" in name:
-        name = name.rsplit("-", 1)[0]
-        base = known.get(f"{collection}/{name}")
-        if base is not None and base < int(digits.group(1)):
-            return base
-    return int(digits.group(1))
+    if forms and sprite_id in forms:
+        return forms[sprite_id]
+    digits = re.match(r"\d+", sprite_id.split("/")[-1])
+    return int(digits.group()) if digits else None
 
 
 def catalog(index):
