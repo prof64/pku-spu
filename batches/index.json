@@ -1,22 +1,5 @@
 {
  "format": "spu-waiting",
  "version": 1,
- "sprites": [
-  {
-   "id": "black2-white2/0710-unown",
-   "name": "Unown (!)",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "unown",
-   "file": "unown/black2-white2/0710-unown.spu",
-   "thumb": "unown/thumbs/black2-white2/0710-unown.png"
-  },
-  {
-   "id": "black2-white2/0711-unown",
-   "name": "Unown (?)",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "unown",
-   "file": "unown/black2-white2/0711-unown.spu",
-   "thumb": "unown/thumbs/black2-white2/0711-unown.png"
-  }
- ]
+ "sprites": []
 }
