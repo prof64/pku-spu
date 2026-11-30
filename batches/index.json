@@ -9,62 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0063-abra",
-   "name": "Abra",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0063-abra.spu",
-   "thumb": "motion/thumbs/black2-white2/0063-abra.png"
-  },
-  {
-   "id": "black2-white2/0064-kadabra",
-   "name": "Kadabra",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0064-kadabra.spu",
-   "thumb": "motion/thumbs/black2-white2/0064-kadabra.png"
-  },
-  {
-   "id": "black2-white2/0065-alakazam",
-   "name": "Alakazam",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0065-alakazam.spu",
-   "thumb": "motion/thumbs/black2-white2/0065-alakazam.png"
-  },
-  {
-   "id": "black2-white2/0082-magneton",
-   "name": "Magneton",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0082-magneton.spu",
-   "thumb": "motion/thumbs/black2-white2/0082-magneton.png"
-  },
-  {
-   "id": "black2-white2/0083-farfetch-d",
-   "name": "Farfetch'd",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0083-farfetch-d.spu",
-   "thumb": "motion/thumbs/black2-white2/0083-farfetch-d.png"
-  },
-  {
-   "id": "black2-white2/0102-exeggcute",
-   "name": "Exeggcute",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0102-exeggcute.spu",
-   "thumb": "motion/thumbs/black2-white2/0102-exeggcute.png"
-  },
-  {
-   "id": "black2-white2/0103-exeggutor",
-   "name": "Exeggutor",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0103-exeggutor.spu",
-   "thumb": "motion/thumbs/black2-white2/0103-exeggutor.png"
   }
  ]
 }
