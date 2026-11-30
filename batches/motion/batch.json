@@ -1,0 +1,49 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0063-abra",
+      "name": "Abra",
+      "file": "black2-white2/0063-abra.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0064-kadabra",
+      "name": "Kadabra",
+      "file": "black2-white2/0064-kadabra.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0065-alakazam",
+      "name": "Alakazam",
+      "file": "black2-white2/0065-alakazam.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0082-magneton",
+      "name": "Magneton",
+      "file": "black2-white2/0082-magneton.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0083-farfetch-d",
+      "name": "Farfetch'd",
+      "file": "black2-white2/0083-farfetch-d.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0102-exeggcute",
+      "name": "Exeggcute",
+      "file": "black2-white2/0102-exeggcute.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0103-exeggutor",
+      "name": "Exeggutor",
+      "file": "black2-white2/0103-exeggutor.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
