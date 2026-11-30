@@ -9,30 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0179-mareep",
-   "name": "Mareep",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0179-mareep.spu",
-   "thumb": "motion/thumbs/black2-white2/0179-mareep.png"
-  },
-  {
-   "id": "black2-white2/0180-flaaffy",
-   "name": "Flaaffy",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0180-flaaffy.spu",
-   "thumb": "motion/thumbs/black2-white2/0180-flaaffy.png"
-  },
-  {
-   "id": "black2-white2/0181-ampharos",
-   "name": "Ampharos",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0181-ampharos.spu",
-   "thumb": "motion/thumbs/black2-white2/0181-ampharos.png"
   }
  ]
 }
