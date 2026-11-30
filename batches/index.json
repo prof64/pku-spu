@@ -1,5 +1,206 @@
 {
  "format": "spu-waiting",
  "version": 1,
- "sprites": []
+ "sprites": [
+  {
+   "id": "black2-white2/0685-unown-b",
+   "name": "Unown (B)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0685-unown-b.spu",
+   "thumb": "unown/thumbs/black2-white2/0685-unown-b.png"
+  },
+  {
+   "id": "black2-white2/0686-unown-c",
+   "name": "Unown (C)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0686-unown-c.spu",
+   "thumb": "unown/thumbs/black2-white2/0686-unown-c.png"
+  },
+  {
+   "id": "black2-white2/0687-unown-d",
+   "name": "Unown (D)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0687-unown-d.spu",
+   "thumb": "unown/thumbs/black2-white2/0687-unown-d.png"
+  },
+  {
+   "id": "black2-white2/0688-unown-e",
+   "name": "Unown (E)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0688-unown-e.spu",
+   "thumb": "unown/thumbs/black2-white2/0688-unown-e.png"
+  },
+  {
+   "id": "black2-white2/0689-unown-f",
+   "name": "Unown (F)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0689-unown-f.spu",
+   "thumb": "unown/thumbs/black2-white2/0689-unown-f.png"
+  },
+  {
+   "id": "black2-white2/0690-unown-g",
+   "name": "Unown (G)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0690-unown-g.spu",
+   "thumb": "unown/thumbs/black2-white2/0690-unown-g.png"
+  },
+  {
+   "id": "black2-white2/0691-unown-h",
+   "name": "Unown (H)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0691-unown-h.spu",
+   "thumb": "unown/thumbs/black2-white2/0691-unown-h.png"
+  },
+  {
+   "id": "black2-white2/0692-unown-i",
+   "name": "Unown (I)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0692-unown-i.spu",
+   "thumb": "unown/thumbs/black2-white2/0692-unown-i.png"
+  },
+  {
+   "id": "black2-white2/0693-unown-j",
+   "name": "Unown (J)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0693-unown-j.spu",
+   "thumb": "unown/thumbs/black2-white2/0693-unown-j.png"
+  },
+  {
+   "id": "black2-white2/0694-unown-k",
+   "name": "Unown (K)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0694-unown-k.spu",
+   "thumb": "unown/thumbs/black2-white2/0694-unown-k.png"
+  },
+  {
+   "id": "black2-white2/0695-unown-l",
+   "name": "Unown (L)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0695-unown-l.spu",
+   "thumb": "unown/thumbs/black2-white2/0695-unown-l.png"
+  },
+  {
+   "id": "black2-white2/0696-unown-m",
+   "name": "Unown (M)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0696-unown-m.spu",
+   "thumb": "unown/thumbs/black2-white2/0696-unown-m.png"
+  },
+  {
+   "id": "black2-white2/0697-unown-n",
+   "name": "Unown (N)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0697-unown-n.spu",
+   "thumb": "unown/thumbs/black2-white2/0697-unown-n.png"
+  },
+  {
+   "id": "black2-white2/0698-unown-o",
+   "name": "Unown (O)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0698-unown-o.spu",
+   "thumb": "unown/thumbs/black2-white2/0698-unown-o.png"
+  },
+  {
+   "id": "black2-white2/0699-unown-p",
+   "name": "Unown (P)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0699-unown-p.spu",
+   "thumb": "unown/thumbs/black2-white2/0699-unown-p.png"
+  },
+  {
+   "id": "black2-white2/0700-unown-q",
+   "name": "Unown (Q)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0700-unown-q.spu",
+   "thumb": "unown/thumbs/black2-white2/0700-unown-q.png"
+  },
+  {
+   "id": "black2-white2/0701-unown-r",
+   "name": "Unown (R)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0701-unown-r.spu",
+   "thumb": "unown/thumbs/black2-white2/0701-unown-r.png"
+  },
+  {
+   "id": "black2-white2/0702-unown-s",
+   "name": "Unown (S)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0702-unown-s.spu",
+   "thumb": "unown/thumbs/black2-white2/0702-unown-s.png"
+  },
+  {
+   "id": "black2-white2/0703-unown-t",
+   "name": "Unown (T)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0703-unown-t.spu",
+   "thumb": "unown/thumbs/black2-white2/0703-unown-t.png"
+  },
+  {
+   "id": "black2-white2/0704-unown-u",
+   "name": "Unown (U)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0704-unown-u.spu",
+   "thumb": "unown/thumbs/black2-white2/0704-unown-u.png"
+  },
+  {
+   "id": "black2-white2/0705-unown-v",
+   "name": "Unown (V)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0705-unown-v.spu",
+   "thumb": "unown/thumbs/black2-white2/0705-unown-v.png"
+  },
+  {
+   "id": "black2-white2/0706-unown-w",
+   "name": "Unown (W)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0706-unown-w.spu",
+   "thumb": "unown/thumbs/black2-white2/0706-unown-w.png"
+  },
+  {
+   "id": "black2-white2/0707-unown-x",
+   "name": "Unown (X)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0707-unown-x.spu",
+   "thumb": "unown/thumbs/black2-white2/0707-unown-x.png"
+  },
+  {
+   "id": "black2-white2/0708-unown-y",
+   "name": "Unown (Y)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0708-unown-y.spu",
+   "thumb": "unown/thumbs/black2-white2/0708-unown-y.png"
+  },
+  {
+   "id": "black2-white2/0709-unown-z",
+   "name": "Unown (Z)",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "unown",
+   "file": "unown/black2-white2/0709-unown-z.spu",
+   "thumb": "unown/thumbs/black2-white2/0709-unown-z.png"
+  }
+ ]
 }
