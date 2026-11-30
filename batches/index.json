@@ -9,30 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0172-pichu",
-   "name": "Pichu",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0172-pichu.spu",
-   "thumb": "motion/thumbs/black2-white2/0172-pichu.png"
-  },
-  {
-   "id": "black2-white2/0173-cleffa",
-   "name": "Cleffa",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0173-cleffa.spu",
-   "thumb": "motion/thumbs/black2-white2/0173-cleffa.png"
-  },
-  {
-   "id": "black2-white2/0172-pichu-spiky-eared",
-   "name": "Pichu (Spiky-eared)",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0172-pichu-spiky-eared.spu",
-   "thumb": "motion/thumbs/black2-white2/0172-pichu-spiky-eared.png"
   }
  ]
 }
