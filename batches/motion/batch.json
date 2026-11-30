@@ -1,0 +1,61 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0019-rattata",
+      "name": "Rattata",
+      "file": "black2-white2/0019-rattata.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0020-raticate",
+      "name": "Raticate",
+      "file": "black2-white2/0020-raticate.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0037-vulpix",
+      "name": "Vulpix",
+      "file": "black2-white2/0037-vulpix.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0038-ninetales",
+      "name": "Ninetales",
+      "file": "black2-white2/0038-ninetales.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0039-jigglypuff",
+      "name": "Jigglypuff",
+      "file": "black2-white2/0039-jigglypuff.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0040-wigglytuff",
+      "name": "Wigglytuff",
+      "file": "black2-white2/0040-wigglytuff.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0074-geodude",
+      "name": "Geodude",
+      "file": "black2-white2/0074-geodude.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0075-graveler",
+      "name": "Graveler",
+      "file": "black2-white2/0075-graveler.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0076-golem",
+      "name": "Golem",
+      "file": "black2-white2/0076-golem.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
