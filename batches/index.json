@@ -9,6 +9,38 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0106-hitmonlee",
+   "name": "Hitmonlee",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0106-hitmonlee.spu",
+   "thumb": "motion/thumbs/black2-white2/0106-hitmonlee.png"
+  },
+  {
+   "id": "black2-white2/0107-hitmonchan",
+   "name": "Hitmonchan",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0107-hitmonchan.spu",
+   "thumb": "motion/thumbs/black2-white2/0107-hitmonchan.png"
+  },
+  {
+   "id": "black2-white2/0108-lickitung",
+   "name": "Lickitung",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0108-lickitung.spu",
+   "thumb": "motion/thumbs/black2-white2/0108-lickitung.png"
+  },
+  {
+   "id": "black2-white2/0115-kangaskhan",
+   "name": "Kangaskhan",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0115-kangaskhan.spu",
+   "thumb": "motion/thumbs/black2-white2/0115-kangaskhan.png"
   }
  ]
 }
