@@ -9,30 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0158-totodile",
-   "name": "Totodile",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0158-totodile.spu",
-   "thumb": "motion/thumbs/black2-white2/0158-totodile.png"
-  },
-  {
-   "id": "black2-white2/0159-croconaw",
-   "name": "Croconaw",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0159-croconaw.spu",
-   "thumb": "motion/thumbs/black2-white2/0159-croconaw.png"
-  },
-  {
-   "id": "black2-white2/0160-feraligatr",
-   "name": "Feraligatr",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0160-feraligatr.spu",
-   "thumb": "motion/thumbs/black2-white2/0160-feraligatr.png"
   }
  ]
 }
