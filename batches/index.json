@@ -9,6 +9,158 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0001-bulbasaur",
+   "name": "Bulbasaur",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0001-bulbasaur.spu",
+   "thumb": "motion/thumbs/black2-white2/0001-bulbasaur.png"
+  },
+  {
+   "id": "black2-white2/0002-ivysaur",
+   "name": "Ivysaur",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0002-ivysaur.spu",
+   "thumb": "motion/thumbs/black2-white2/0002-ivysaur.png"
+  },
+  {
+   "id": "black2-white2/0003-venusaur",
+   "name": "Venusaur",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0003-venusaur.spu",
+   "thumb": "motion/thumbs/black2-white2/0003-venusaur.png"
+  },
+  {
+   "id": "black2-white2/0004-charmander",
+   "name": "Charmander",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0004-charmander.spu",
+   "thumb": "motion/thumbs/black2-white2/0004-charmander.png"
+  },
+  {
+   "id": "black2-white2/0005-charmeleon",
+   "name": "Charmeleon",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0005-charmeleon.spu",
+   "thumb": "motion/thumbs/black2-white2/0005-charmeleon.png"
+  },
+  {
+   "id": "black2-white2/0007-squirtle",
+   "name": "Squirtle",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0007-squirtle.spu",
+   "thumb": "motion/thumbs/black2-white2/0007-squirtle.png"
+  },
+  {
+   "id": "black2-white2/0008-wartortle",
+   "name": "Wartortle",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0008-wartortle.spu",
+   "thumb": "motion/thumbs/black2-white2/0008-wartortle.png"
+  },
+  {
+   "id": "black2-white2/0009-blastoise",
+   "name": "Blastoise",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0009-blastoise.spu",
+   "thumb": "motion/thumbs/black2-white2/0009-blastoise.png"
+  },
+  {
+   "id": "black2-white2/0010-caterpie",
+   "name": "Caterpie",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0010-caterpie.spu",
+   "thumb": "motion/thumbs/black2-white2/0010-caterpie.png"
+  },
+  {
+   "id": "black2-white2/0011-metapod",
+   "name": "Metapod",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0011-metapod.spu",
+   "thumb": "motion/thumbs/black2-white2/0011-metapod.png"
+  },
+  {
+   "id": "black2-white2/0012-butterfree",
+   "name": "Butterfree",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0012-butterfree.spu",
+   "thumb": "motion/thumbs/black2-white2/0012-butterfree.png"
+  },
+  {
+   "id": "black2-white2/0016-pidgey",
+   "name": "Pidgey",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0016-pidgey.spu",
+   "thumb": "motion/thumbs/black2-white2/0016-pidgey.png"
+  },
+  {
+   "id": "black2-white2/0017-pidgeotto",
+   "name": "Pidgeotto",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0017-pidgeotto.spu",
+   "thumb": "motion/thumbs/black2-white2/0017-pidgeotto.png"
+  },
+  {
+   "id": "black2-white2/0018-pidgeot",
+   "name": "Pidgeot",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0018-pidgeot.spu",
+   "thumb": "motion/thumbs/black2-white2/0018-pidgeot.png"
+  },
+  {
+   "id": "black2-white2/0092-gastly",
+   "name": "Gastly",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0092-gastly.spu",
+   "thumb": "motion/thumbs/black2-white2/0092-gastly.png"
+  },
+  {
+   "id": "black2-white2/0093-haunter",
+   "name": "Haunter",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0093-haunter.spu",
+   "thumb": "motion/thumbs/black2-white2/0093-haunter.png"
+  },
+  {
+   "id": "black2-white2/0094-gengar",
+   "name": "Gengar",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0094-gengar.spu",
+   "thumb": "motion/thumbs/black2-white2/0094-gengar.png"
+  },
+  {
+   "id": "black2-white2/0129-magikarp",
+   "name": "Magikarp",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0129-magikarp.spu",
+   "thumb": "motion/thumbs/black2-white2/0129-magikarp.png"
+  },
+  {
+   "id": "black2-white2/0130-gyarados",
+   "name": "Gyarados",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0130-gyarados.spu",
+   "thumb": "motion/thumbs/black2-white2/0130-gyarados.png"
   }
  ]
 }

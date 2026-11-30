@@ -1,0 +1,121 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "motion",
+  "sprites": [
+    {
+      "id": "black2-white2/0001-bulbasaur",
+      "name": "Bulbasaur",
+      "file": "black2-white2/0001-bulbasaur.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0002-ivysaur",
+      "name": "Ivysaur",
+      "file": "black2-white2/0002-ivysaur.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0003-venusaur",
+      "name": "Venusaur",
+      "file": "black2-white2/0003-venusaur.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0004-charmander",
+      "name": "Charmander",
+      "file": "black2-white2/0004-charmander.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0005-charmeleon",
+      "name": "Charmeleon",
+      "file": "black2-white2/0005-charmeleon.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0007-squirtle",
+      "name": "Squirtle",
+      "file": "black2-white2/0007-squirtle.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0008-wartortle",
+      "name": "Wartortle",
+      "file": "black2-white2/0008-wartortle.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0009-blastoise",
+      "name": "Blastoise",
+      "file": "black2-white2/0009-blastoise.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0010-caterpie",
+      "name": "Caterpie",
+      "file": "black2-white2/0010-caterpie.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0011-metapod",
+      "name": "Metapod",
+      "file": "black2-white2/0011-metapod.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0012-butterfree",
+      "name": "Butterfree",
+      "file": "black2-white2/0012-butterfree.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0016-pidgey",
+      "name": "Pidgey",
+      "file": "black2-white2/0016-pidgey.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0017-pidgeotto",
+      "name": "Pidgeotto",
+      "file": "black2-white2/0017-pidgeotto.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0018-pidgeot",
+      "name": "Pidgeot",
+      "file": "black2-white2/0018-pidgeot.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0092-gastly",
+      "name": "Gastly",
+      "file": "black2-white2/0092-gastly.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0093-haunter",
+      "name": "Haunter",
+      "file": "black2-white2/0093-haunter.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0094-gengar",
+      "name": "Gengar",
+      "file": "black2-white2/0094-gengar.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0129-magikarp",
+      "name": "Magikarp",
+      "file": "black2-white2/0129-magikarp.spu",
+      "note": "Attack, Hit and Faint added."
+    },
+    {
+      "id": "black2-white2/0130-gyarados",
+      "name": "Gyarados",
+      "file": "black2-white2/0130-gyarados.spu",
+      "note": "Attack, Hit and Faint added."
+    }
+  ]
+}
