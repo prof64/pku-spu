@@ -9,30 +9,6 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0152-chikorita",
-   "name": "Chikorita",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0152-chikorita.spu",
-   "thumb": "motion/thumbs/black2-white2/0152-chikorita.png"
-  },
-  {
-   "id": "black2-white2/0153-bayleef",
-   "name": "Bayleef",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0153-bayleef.spu",
-   "thumb": "motion/thumbs/black2-white2/0153-bayleef.png"
-  },
-  {
-   "id": "black2-white2/0154-meganium",
-   "name": "Meganium",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "motion",
-   "file": "motion/black2-white2/0154-meganium.spu",
-   "thumb": "motion/thumbs/black2-white2/0154-meganium.png"
   }
  ]
 }
