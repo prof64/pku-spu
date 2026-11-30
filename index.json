@@ -1378,6 +1378,14 @@
    "number": 172
   },
   {
+   "id": "black2-white2/0172-pichu-spiky-eared",
+   "name": "Pichu (Spiky-eared)",
+   "game": "Pokémon Black 2 & White 2",
+   "file": "black2-white2/0172-pichu-spiky-eared.spu",
+   "thumb": "thumbs/black2-white2/0172-pichu-spiky-eared.png",
+   "number": 172
+  },
+  {
    "id": "black2-white2/0173-cleffa",
    "name": "Cleffa",
    "game": "Pokémon Black 2 & White 2",
@@ -2398,7 +2406,7 @@
   {
    "id": "black2-white2",
    "name": "Pokémon Black 2 & White 2",
-   "count": 290,
+   "count": 291,
    "samples": [
     "black2-white2/0001-bulbasaur",
     "black2-white2/0004-charmander",
@@ -2420,7 +2428,7 @@
      "name": "Generation 2 · Johto",
      "from": 152,
      "to": 251,
-     "count": 127,
+     "count": 128,
      "samples": [
       "black2-white2/0152-chikorita",
       "black2-white2/0155-cyndaquil",
