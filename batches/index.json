@@ -9,6 +9,70 @@
    "batch": "more-life",
    "file": "more-life/black2-white2/0025-pikachu.spu",
    "thumb": "more-life/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0052-meowth",
+   "name": "Meowth",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0052-meowth.spu",
+   "thumb": "motion/thumbs/black2-white2/0052-meowth.png"
+  },
+  {
+   "id": "black2-white2/0053-persian",
+   "name": "Persian",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0053-persian.spu",
+   "thumb": "motion/thumbs/black2-white2/0053-persian.png"
+  },
+  {
+   "id": "black2-white2/0056-mankey",
+   "name": "Mankey",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0056-mankey.spu",
+   "thumb": "motion/thumbs/black2-white2/0056-mankey.png"
+  },
+  {
+   "id": "black2-white2/0057-primeape",
+   "name": "Primeape",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0057-primeape.spu",
+   "thumb": "motion/thumbs/black2-white2/0057-primeape.png"
+  },
+  {
+   "id": "black2-white2/0072-tentacool",
+   "name": "Tentacool",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0072-tentacool.spu",
+   "thumb": "motion/thumbs/black2-white2/0072-tentacool.png"
+  },
+  {
+   "id": "black2-white2/0073-tentacruel",
+   "name": "Tentacruel",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0073-tentacruel.spu",
+   "thumb": "motion/thumbs/black2-white2/0073-tentacruel.png"
+  },
+  {
+   "id": "black2-white2/0079-slowpoke",
+   "name": "Slowpoke",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0079-slowpoke.spu",
+   "thumb": "motion/thumbs/black2-white2/0079-slowpoke.png"
+  },
+  {
+   "id": "black2-white2/0080-slowbro",
+   "name": "Slowbro",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "motion",
+   "file": "motion/black2-white2/0080-slowbro.spu",
+   "thumb": "motion/thumbs/black2-white2/0080-slowbro.png"
   }
  ]
 }
