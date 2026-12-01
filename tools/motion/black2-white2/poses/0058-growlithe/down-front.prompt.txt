@@ -1,0 +1,22 @@
+Asset: one complete pixel-art battle sprite of Growlithe, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Growlithe in a NEW POSE: knocked out cold, lying flat on its SIDE on the ground, seen from its belly side, like a dog sprawled asleep on its side. Its body is one long low horizontal shape lying on the ground: its back runs along the top edge, its pale cream belly faces the viewer, and all four legs stick out limp from its belly toward the bottom of the image, lying on the ground with the paws loose and pointing toward the viewer. Its head lies on its cheek on the ground at image-left, tipped over sideways, face toward the viewer: both eyes shut tight, each a short hard dark line; the mouth hangs open and the pink tongue lolls out onto the ground. The cream crest lies flat on the ground, and the big fluffy cream tail lies flat along the ground behind it at image-right. The sprite is much wider than tall, about half as tall as Input 1. Paint it exactly as Input 1 is painted: body and legs the deep red-orange of Input 1 with its black stripes, the head the lighter orange, crest, ruff and tail cream. Its head is exactly as large as in Input 1.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+Note: candidate 2 kept, snapped with the art's own colors (no mouth colors), the pink fringe on the cream fur recolored to its outline (palette 10); then its face edited with tools/pose.py edit (prompt below, edit 2 of 3 kept); the lolling tongue's 19 pixels given the art's mouth red (palette 5, the mouth material) in place of the coat red (13).
+
+--- edit ---
+Input 1 is a pixel-art battle sprite of Growlithe in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: its face only, to look knocked out: both eyes shut tight, each a short hard straight dark line (not curved); its mouth hangs open and a pink tongue lolls out of it onto the ground.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.

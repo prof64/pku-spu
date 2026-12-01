@@ -1,0 +1,12 @@
+Asset: one complete pixel-art battle sprite of Pikachu, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Pikachu in a NEW POSE: it has FAINTED and lies limp on the ground. It has fallen onto its belly, its whole body flat on the ground; its head rests on the ground at image-left, face toward the viewer, both eyes shut (each a short dark curved line), mouth a little open; both arms lie limp on the ground in front of it; its legs are splayed out behind; both ears droop down onto the ground; the lightning-bolt tail lies FLAT on the ground behind it, not raised.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
