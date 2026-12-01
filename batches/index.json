@@ -25,22 +25,6 @@
    "batch": "all-moves",
    "file": "all-moves/black2-white2/0130-gyarados.spu",
    "thumb": "all-moves/thumbs/black2-white2/0130-gyarados.png"
-  },
-  {
-   "id": "black2-white2/0025-pikachu",
-   "name": "Pikachu",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "all-moves",
-   "file": "all-moves/black2-white2/0025-pikachu.spu",
-   "thumb": "all-moves/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
-   "id": "black2-white2/0094-gengar",
-   "name": "Gengar",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "all-moves",
-   "file": "all-moves/black2-white2/0094-gengar.spu",
-   "thumb": "all-moves/thumbs/black2-white2/0094-gengar.png"
   }
  ]
 }

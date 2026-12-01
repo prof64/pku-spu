@@ -20,16 +20,6 @@
       "name": "Gyarados",
       "file": "black2-white2/0130-gyarados.spu",
       "note": "Special: rears up, then lunges jaws wide (Hyper Beam). Sleep: coiled. Faint redone; Attack kept."
-    },
-    {
-      "id": "black2-white2/0025-pikachu",
-      "name": "Pikachu",
-      "file": "black2-white2/0025-pikachu.spu"
-    },
-    {
-      "id": "black2-white2/0094-gengar",
-      "name": "Gengar",
-      "file": "black2-white2/0094-gengar.spu"
     }
   ],
   "note": "Every animation at the approved bar. New for all: Special and Sleep (in the animation picker). Kept what was already good."
