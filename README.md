@@ -12,7 +12,7 @@ page.
 | `sources/` | Where new sprites start: every sprite of Pokémon Black 2 & White 2 (750, as the game stores them), Pokémon Uranium (334) and Pokémon Insurgence (50), as parts and animation without lighting. `sources/index.json` lists them. |
 | `tools/` | `batch.py` (below); `light.py`, which lights a sprite from a small file in `tools/lighting/` saying what every pixel is made of; `animate.py`, which gives a sprite more animations (Attack, Hit, Faint) from a motion file in `tools/motion/`, written once for both views; and `pose.py`, which has an image model draw a pose the art does not have from the sprite itself, snapped to its own pixels and colors (kept in `tools/motion/<game>/poses/`). |
 | `skills/` | `sprite-library`: how an agent brings sprites up to the library's bar (lighting, moves, review, filing), with approved and rejected examples. |
-| `docs/` | What each surface of a Pokémon is made of, and how to set its material: [materials.md](docs/materials.md), with [material-hints.md](docs/material-hints.md) listing the surfaces easy to get wrong for every Pokémon in the sources. |
+| `docs/` | What each surface of a Pokémon is made of, and how to set its material: [materials.md](docs/materials.md), with [material-hints.md](docs/material-hints.md) listing the surfaces easy to get wrong for every Pokémon in the sources. The animations every sprite has, and how a game picks one: [animations.md](docs/animations.md). |
 
 The artwork belongs to its original creators and the teams behind each game;
 nothing here grants a license to it. The rigging and animation were made for

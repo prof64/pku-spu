@@ -1,8 +1,10 @@
-# Moves: Attack, Hit and Faint
+# Moves: Attack, Special, Hit, Faint, Sleep
 
-Every library sprite has the game's Idle. Its other moves come from a motion file,
-`tools/motion/<game>/<id>.py`, which `tools/animate.py` builds onto a copy of the library sprite (the
-tool's docstring is the file format). Read the approved examples before writing one:
+Every library sprite has the game's Idle and the same five more animations (`docs/animations.md`: what
+each is for, how a game picks one, and animations of a sprite's own moves, named after the move). They
+come from a motion file, `tools/motion/<game>/<id>.py`, which `tools/animate.py` builds onto a copy of
+the library sprite (the tool's docstring is the file format). Read the approved examples before
+writing one:
 
 - `tools/motion/black2-white2/0025-pikachu.py`: drawn whole-body poses (on all fours, slumping, lying
   down), their female and eyes-closed versions, small hand edits (squeezed eyes), its own sparks.
@@ -12,13 +14,19 @@ tool's docstring is the file format). Read the approved examples before writing 
 
 Their pose drawings, with the prompts that made them, are in `tools/motion/black2-white2/poses/<id>/`.
 
-## What each move should be
+## What each animation should be
 
 - **Attack**: the species' own strike, in three beats. Anticipation with the art's parts (a crouch:
   squash the torso, ears back, cheeks crackling). The strike: where the art cannot reach the pose
   (down on all fours, a leap with jaws wide open, a fist drawn back), a drawn whole-body pose moved
   toward the foe; where it can, the parts themselves. Recovery back to rest. A breath or burst that is
   the creature's own (Ember) may be an effect part; an impact star where it lands may not.
+- **Special**: power gathered and released from where the species' moves come from (the mouth for a
+  beam or breath, Pikachu's cheeks, a horn, the hands, the wings, Bulbasaur's bulb). Gathering: the body
+  draws back and braces, parts flare, its own glowing parts brighten (a flame flares, cheeks crackle).
+  Release: the firing pose (often drawn: mouth wide open, head thrust forward, wings swept), a small
+  recoil, held about as long as a beam would play (10 to 20 ticks). Then back to rest. No beam, no
+  projectile: the game draws those.
 - **Hit**: a flinch that reads: eyes squeezed shut (a small hand edit of the eye drawing), mouth open,
   the body knocked back, limbs and ears thrown; then back to rest. No flash.
 - **Faint**: the eyes shut, a sway or two, the knees give (squash), then a drawn SLUMP (sagging, head
@@ -26,9 +34,29 @@ Their pose drawings, with the prompts that made them, are in `tools/motion/black
   end. DOWN must read knocked out, not asleep: on its side or its belly, the face showing, eyes shut
   tight, mouth open (a dog's tongue lolling), limbs and tail lying limp on the ground. A curled pose
   with closed eyes and a smile read as sleep and was sent back.
+- **Sleep**: a loop, in a drawn pose of the species asleep the way its kind sleeps: curled up or lying
+  down, a bird with its head tucked into its wing, a floater sunk low and drifting, a serpent coiled.
+  Eyes shut, peaceful (this is where the calm, curled pose belongs). It breathes: the whole pose rises
+  and falls a little (`sy` 0.97 to 1.0, held steps over 60 to 120 ticks); an ear or tail may twitch once.
+  Its own glow burns low. No "Zzz": the game draws that.
 
 Gen 5 style: held poses, each held 2 to 10 ticks; the fast part of a strike 3 to 6 ticks; no smooth
 tweening. Both views do the same move on the same ticks.
+
+## Keeping what is already good
+
+Most sprites already have Attack, Hit and Faint, made from the art's own parts. The owner, having gone
+through them: "a lot of them are good, especially hits and, for a lot of them, the attack, but the faints
+for a lot of them are weird. For some, they are actually fine." So look at each before redoing it:
+
+- **Hit**: keep it, minus any flash or impact star.
+- **Attack**: keep it when it already reads as the species' own strike; redo it when only a drawn pose
+  would make it read (a Pokémon that should drop to all fours, open its jaws wide, rear up).
+- **Faint**: keep it only when it already reads as a real collapse: every part slumping onto the ground
+  with gravity, as the approved Charizard, Arbok and Magnemite do; or a rigid body that naturally tips or
+  rolls over (a cocoon, a ball). The standing pose tipped onto its side, rigid, is the "weird" one:
+  redo it with drawn poses.
+- **Special** and **Sleep** are new for every sprite.
 
 ## Drawing a pose: tools/pose.py
 
@@ -90,6 +118,12 @@ effect gets its own material with no shades, and `GLOW`.
     python3 tools/animate.py check <id>.spu              # loose pieces, frame edges, floor, start and end on rest
     python3 tools/animate.py sheet <id>.spu Faint faint.png --lit field
 
-Look at all three moves lit; render the new poses in every look (Smeargle's `render` with `variants`);
-the Idle's first tick must render as it did. Then ask what the owner would: is that a real faint, is
-that the creature itself in every frame, in both views?
+Look at every animation lit; render the new poses in every look (Smeargle's `render` with `variants`);
+the Idle's first tick must render as it did. Then ask what the owner would: is that a real faint, a
+real sleep, its own kind of special move, the creature itself in every frame, in both views?
+
+## A move of its own
+
+An animation for one move ("Roar of Time" for Dialga) is made the same way and named after the move
+(`docs/animations.md`); a game plays it instead of Attack or Special and instead of its own effect, so it
+may draw the move's effect when that effect is part of the performance.
