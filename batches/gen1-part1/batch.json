@@ -7,14 +7,14 @@
       "id": "black2-white2/0006-charizard",
       "name": "Charizard",
       "file": "black2-white2/0006-charizard.spu",
-      "note": "New: Special (Flamethrower) and Sleep. Attack, Hit, Faint as approved."
+      "note": "Faint redone: slumps, then collapses flat. New: Fall Asleep and Wake Up, so it no longer just drops into sleep."
     },
     {
       "id": "black2-white2/0010-caterpie",
       "name": "Caterpie",
       "file": "black2-white2/0010-caterpie.spu",
-      "note": "Attack: a long lunge. Special: String Shot. Faint redone; Sleep: curled up."
+      "note": "The red antenna now keeps its shape in Attack and Faint. New: Fall Asleep and Wake Up."
     }
   ],
-  "note": "All six animations for #002 to #011. Picker: Attack, Special, Hit, Faint, Sleep."
+  "note": "Redone to your notes, with Fall Asleep and Wake Up (in the picker)."
 }
