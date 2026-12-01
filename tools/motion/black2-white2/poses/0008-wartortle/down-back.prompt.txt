@@ -1,0 +1,16 @@
+Asset: one complete pixel-art battle sprite of Wartortle, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Wartortle in a NEW POSE: knocked out cold, fallen forward flat on its belly on the ground, limp, seen from behind. Its body is one long low shape lying along the ground, much wider than tall, about half as tall as Input 1. We see the dome of its shell on its back, facing up, painted as in Input 1 with dark seams between its plates and a pale rim. Its head lies on the ground at image-right, beyond the shell, its two feathery ears lying flat on the ground. Its arms lie limp on the ground ahead of it, its legs stretched out limp behind it. Its big fluffy tail has flopped down and lies limp and flat along the ground behind it at image-left, nearest to us, not curled up. Paint it exactly as Input 1 is painted. Its head is exactly as large as in Input 1.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+Note: candidate 3 of 4 kept (tail flat on the ground, as in the front drawing). The rim's cream and tan (8, 9, 10) recolored to the art's rim lavender (3), 55 pixels.

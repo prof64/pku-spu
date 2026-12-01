@@ -1,0 +1,1 @@
+Not drawn by the image model: the art's own flower drawing (front), with every pixel the bloom edit changed taken from that edit (bloom-front.png kept the rest of the sprite pixel for pixel). The Special swaps the flower part to it, so the leaves, the face and the body stay the art's own parts.

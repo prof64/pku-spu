@@ -1,0 +1,8 @@
+Input 1 is a pixel-art battle sprite of Charmeleon in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: make it breathe a jet of fire at a foe at image-right (but draw NO fire): open its jaws WIDE, the lower jaw dropped far down so the dark red inside of its mouth shows; push its head forward toward image-right a little; pull both arms back at its sides with the claws spread; give the plain tail tip at the upper left a rounded end (no flame on it). Its eye stays open and fierce. Keep its size exactly: the head, body and legs as many sprite pixels across and tall as in Input 1. The legs and feet stay as they are.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+Hand fix after snapping: a one-pixel hole in the outline filled with dark red.

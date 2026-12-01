@@ -19,6 +19,22 @@
    "thumb": "all-moves/thumbs/black2-white2/0018-pidgeot.png"
   },
   {
+   "id": "black2-white2/0006-charizard",
+   "name": "Charizard",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part1",
+   "file": "gen1-part1/black2-white2/0006-charizard.spu",
+   "thumb": "gen1-part1/thumbs/black2-white2/0006-charizard.png"
+  },
+  {
+   "id": "black2-white2/0010-caterpie",
+   "name": "Caterpie",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part1",
+   "file": "gen1-part1/black2-white2/0010-caterpie.spu",
+   "thumb": "gen1-part1/thumbs/black2-white2/0010-caterpie.png"
+  },
+  {
    "id": "black2-white2/0002-ivysaur",
    "name": "Ivysaur",
    "game": "Pokémon Black 2 & White 2",
@@ -51,14 +67,6 @@
    "thumb": "gen1-part1/thumbs/black2-white2/0005-charmeleon.png"
   },
   {
-   "id": "black2-white2/0006-charizard",
-   "name": "Charizard",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "gen1-part1",
-   "file": "gen1-part1/black2-white2/0006-charizard.spu",
-   "thumb": "gen1-part1/thumbs/black2-white2/0006-charizard.png"
-  },
-  {
    "id": "black2-white2/0007-squirtle",
    "name": "Squirtle",
    "game": "Pokémon Black 2 & White 2",
@@ -81,14 +89,6 @@
    "batch": "gen1-part1",
    "file": "gen1-part1/black2-white2/0009-blastoise.spu",
    "thumb": "gen1-part1/thumbs/black2-white2/0009-blastoise.png"
-  },
-  {
-   "id": "black2-white2/0010-caterpie",
-   "name": "Caterpie",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "gen1-part1",
-   "file": "gen1-part1/black2-white2/0010-caterpie.spu",
-   "thumb": "gen1-part1/thumbs/black2-white2/0010-caterpie.png"
   },
   {
    "id": "black2-white2/0011-metapod",

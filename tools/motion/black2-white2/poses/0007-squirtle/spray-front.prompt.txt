@@ -1,0 +1,7 @@
+(an edit of the sprite at rest (tools/pose.py rest); candidate 1 of 2; then 20 pixels put back in the colors the art paints their surface with: shell, belly plate, mouth, eye)
+Input 1 is a pixel-art battle sprite of Squirtle in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: it sprays a jet of water at a foe at image-left: its mouth is now wide open in a big round O, showing the dark inside of its mouth and its tongue; both eyes squeezed tightly shut, each a short dark line bent like an arrowhead pointing toward its nose (the big near eye where it is now, the far eye at the left edge of its head where it is now). Its head stays the same size and in the same place; its arms, shell, belly plate, legs and tail stay exactly as they are. No water drawn.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.

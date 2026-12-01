@@ -6,9 +6,16 @@ SPRITE = "black2-white2/0004-charmander.spu"
 #   Faint:          its eyes shut, it sways, its knees give and it slumps, head hanging, then it falls forward and
 #                   lies limp on the ground, its face to us with the eyes shut, the tail flat along the floor and its
 #                   flame burning low.
-# The slumping and lying poses are whole-body drawings (POSES), drawn by tools/pose.py from the sprite itself with the
-# tail drawn without its flame, and snapped to its pixels and colors. The flame goes on flickering on its own part,
-# moved to the drawn tail's tip in each pose. The moves into the slump use the art's own parts.
+#   Special (Flamethrower): it braces and rears back, then throws its head back to draw in a deep breath, its chest
+#                   swelling and its tail flame blazing up; through the art's own parts, jaws opening, it lunges into a
+#                   braced stance with its head thrust forward and its jaws wide, held while the fire pours out, pushed
+#                   back a little by it, then settles to rest. No fire: the game draws that.
+#   Sleep:          curled up on its belly with its chin on its arms, eyes shut, breathing slowly; the tail curls up
+#                   behind it so its flame, burning low, stays off the ground.
+# The slumping, lying, breathing-in, fire-breathing and sleeping poses are whole-body drawings (POSES), drawn by
+# tools/pose.py from the sprite itself with the tail drawn without its flame, and snapped to its pixels and colors (the
+# breath and the fire are edits of the art at rest). The flame goes on flickering on its own part, moved to the drawn
+# tail's tip in each pose. The moves into and out of the drawn poses use the art's own parts.
 PIVOT = dict(front=(4, -2), back=(1, -1))
 GROUPS = {
     # everything above the feet (the thighs too, so a lean does not slide the body over them): slides and squashes
@@ -35,9 +42,23 @@ POSES = {
                   keep=dict(front=["hi"], back=["ef01"])),
     "down": dict(front="poses/0004-charmander/down-front.png", back="poses/0004-charmander/down-back.png",
                  at=dict(front=(-6, 0), back=(4, 0)), keep=dict(front=["hi"], back=["ef01"])),
+    # Special: the deep breath, head thrown back, chest swelling, eyes shut...
+    "inhale": dict(front="poses/0004-charmander/inhale-front.png", back="poses/0004-charmander/inhale-back.png",
+                   keep=dict(front=["hi"], back=["ef01"])),
+    # ...and the fire pouring out: a braced lunge, head thrust forward, jaws wide, eye narrowed (its own closed eye in
+    # the eyes-closed look; from behind the eye is a dark slit either way)
+    "fire": dict(front="poses/0004-charmander/fire-front.png", back="poses/0004-charmander/fire-back.png",
+                 keep=dict(front=["hi"], back=["ef01"]),
+                 looks={"eyes-closed": dict(front="poses/0004-charmander/fire-front-eyes-closed.png")}),
+    # Sleep: curled up on its belly, chin on its arms, the tail curled up behind it
+    "sleep": dict(front="poses/0004-charmander/sleep-front.png", back="poses/0004-charmander/sleep-back.png",
+                  keep=dict(front=["hi"], back=["ef01"])),
 }
-# where the flame's base goes in each pose: screen pixels from where it is at rest
-FLAME_AT = {"slump": dict(front=(1, 8), back=(-1, 14)), "down": dict(front=(6, 8), back=(-6, 13))}
+# where the flame's base goes in each pose: screen pixels from where it is at rest (its bottom row just above the drawn
+# tail's tip, which is drawn over it)
+FLAME_AT = {"slump": dict(front=(1, 8), back=(-1, 14)), "down": dict(front=(6, 8), back=(-6, 13)),
+            "inhale": dict(front=(1, -3), back=(0, -3)), "fire": dict(front=(1, -3), back=(0, -12)),
+            "sleep": dict(front=(-7, -12), back=(6, -5))}
 
 
 def pic(text, x, y):
@@ -264,7 +285,13 @@ LIGHTING = dict(
            dict(drawings=["atama-ember"], rect=[2, 16, 7, 4], colors={9: "mouth"}),
            dict(drawings=["head01-ember"], colors={15: "mouth"}),
            dict(drawings=["head01-ember"], rect=[13, 15, 2, 2], colors={9: "mouth"}),
-           dict(drawings=["fx-ember-*"], colors={13: "ember", 14: "ember", 15: "ember"})],
+           dict(drawings=["fx-ember-*"], colors={13: "ember", 14: "ember", 15: "ember"}),
+           # the fire-breathing pose (rects in the PNGs' own pixels): the dark inside of the wide-open jaws is the mouth;
+           # the eye's white glints are the eye, as on the art's eye drawings
+           dict(view="front", drawings=["pose-fire*"], rect=[3, 13, 9, 4], colors={9: "mouth"}),
+           dict(view="back", drawings=["pose-fire*"], rect=[35, 12, 5, 5], colors={9: "mouth"}),
+           dict(view="front", drawings=["pose-fire"], rect=[8, 5, 6, 6], colors={3: "eye (line art)", 2: "eye (line art)"}),
+           dict(view="front", drawings=["pose-fire"], rect=[1, 5, 3, 4], colors={3: "eye (line art)", 2: "eye (line art)"})],
     GLOW=[dict(material="ember", colors=[13], glow=245, intent="the burst of flame: its yellow core is the brightest"),
           dict(material="ember", colors=[14], glow=215, intent="the burst's orange body"),
           dict(material="ember", colors=[15], glow=180, intent="the burst's red tongues"),
@@ -294,7 +321,7 @@ def tail(a, flare=1.0):
 def alive(poses, length, low_from=None):
     """The held poses with the tail flame's flicker written in: every 6 ticks the next drawing of the Idle's
     flicker, and from `low_from` on the small low flame, every 8 ticks."""
-    keys = [(t, IDLE_FIRE[(t // 6) % len(IDLE_FIRE)]) for t in range(0, low_from or length, 6)]
+    keys = [(t, IDLE_FIRE[(t // 6) % len(IDLE_FIRE)]) for t in range(0, length if low_from is None else low_from, 6)]
     if low_from is not None:
         keys += [(t, LOW_FIRE[i % len(LOW_FIRE)]) for i, t in enumerate(range(low_from, length, 8))]
     ticks = sorted({t for t, _ in poses} | {t for t, _ in keys})
@@ -319,6 +346,23 @@ def sag(sway, sy, head, droop, tail_a):
     slides `sway` pixels toward the foe (negative: away) and sinks (squashed about the feet, the face kept unsquashed),
     the head lags and droops by `head` (f, d), the arms hang `droop` degrees, the tail sags; eyes shut."""
     return {"upper": dict(f=sway, sy=sy), "head": dict(f=head[0], d=head[1], sy=round(1 / sy, 3)), **arms(droop), **tail(tail_a), **SHUT}
+
+
+def flaring(name, f=0, flare=1.0, sy=1.0):
+    """A drawn pose of the Special (body()), the kept tail flame flaring up by `flare` (scaled about its base)."""
+    p = body(name, f=f, sy=sy)
+    for view in ("front", "back"):
+        p["flame"][view].update(sx=flare, sy=flare)
+    return p
+
+
+def lean(f, head, jaw=None, arm=(0, 0), tail_a=0, flare=1.0, sy=1.0, **more):
+    """The art's own parts between the drawn poses of the Special: the body over the planted feet slid `f` pixels
+    toward the foe (negative: back) and squashed, the head led by `head` (f, d), the arms turned, the tail and flame."""
+    pose = {"all": dict(f=round(f / 2)), "upper": dict(f=f - round(f / 2), sy=sy), "head": dict(f=head[0], d=head[1]),
+            **arms(*arm), **tail(tail_a, flare), **more}
+    if jaw: pose["jaw"] = jaw
+    return pose
 
 
 MOVES = {
@@ -357,4 +401,34 @@ MOVES = {
         (43, body("down", f=2, sx=1.03, sy=0.95)),
         (46, body("down", f=2)),
     ], 84, low_from=37)),
+    "Special": dict(length=58, what="Flamethrower: braces and throws its head back to draw a deep breath, its tail flame blazing, then lunges with its jaws wide and holds it while the fire pours out, pushed back a little, and settles", poses=alive([
+        (0, REST),
+        # gathering: it braces and rears back on the art's own parts, the flame flaring...
+        (3, lean(-1, (-1, -1), arm=(-14,), tail_a=5, flare=1.15, sy=0.97)),
+        (7, lean(-3, (-2, -1), arm=(-28, -22), tail_a=10, flare=1.25, sy=0.95, **SHUT)),
+        # ...throws its head back and draws the breath in, chest swelling, the flame blazing up
+        (11, flaring("inhale", f=-1, flare=1.3)),
+        (15, flaring("inhale", f=-1, flare=1.4, sy=1.02)),
+        (19, flaring("inhale", f=-1, flare=1.45, sy=1.03)),
+        # the art's own parts on the way into the lunge: leaning in, jaws opening
+        (24, lean(2, (2, 1), jaw="open", arm=(20, 10), tail_a=-6, flare=1.3)),
+        # the fire pours out: the braced lunge, jaws wide, held while it plays and pushed back a little by it
+        (27, flaring("fire", f=3, flare=1.35)),
+        (30, flaring("fire", f=3, flare=1.45)),
+        (33, flaring("fire", f=2, flare=1.35)),
+        (36, flaring("fire", f=2, flare=1.45)),
+        (39, flaring("fire", f=1, flare=1.35)),
+        (42, flaring("fire", f=1, flare=1.25)),
+        # and back to rest the same way
+        (45, lean(2, (1, 1), jaw="open", arm=(12, 6), tail_a=-4, flare=1.15)),
+        (49, lean(0, (0, 0), tail_a=3, flare=1.05, sy=0.97)),
+        (53, REST)], 58)),
+    # asleep: the curled body sinks a pixel and rises again in held steps, the flame burning low
+    "Sleep": dict(length=96, loop=True, what="curled up asleep on its belly, chin on its arms, breathing slowly, its tail flame burning low", poses=alive([
+        (0, body("sleep")),
+        (18, body("sleep", sy=0.985)),
+        (30, body("sleep", sy=0.97)),
+        (54, body("sleep", sy=0.985)),
+        (66, body("sleep")),
+    ], 96, low_from=0)),
 }

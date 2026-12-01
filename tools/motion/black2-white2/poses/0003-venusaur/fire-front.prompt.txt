@@ -1,0 +1,14 @@
+Asset: one complete pixel-art battle sprite of Venusaur, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Venusaur in a NEW POSE: firing a blast of sunlight from its flower at the foe off to image-left: braced low on all four legs, the front legs planted wide apart and the claws dug in, its body leaning forward toward image-left; its head thrust forward with its huge mouth wide open in a roar, both eyes open and fierce. The big flower on its back is tilted forward toward image-left, aimed at the foe, its petals flared wide open. Nothing comes out of the flower: no beam, no glow.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+(The chosen answer was snapped to the sprite's pixels with `pose.py snap --cell 12.3 --ref <the reference>`, which keeps the creature its own size; its stray pink edge pixels were cleared by hand.)

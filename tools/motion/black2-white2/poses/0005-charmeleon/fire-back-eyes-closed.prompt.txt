@@ -1,0 +1,1 @@
+Not drawn by the image model: fire-back.png with its open eye (5 x 3 pixels) replaced by hand with a closed eye drawn like the sprite's own "Eyes closed" look (head01-eyes-closed: a dark curve, its lowest pixels black), the brow above it kept.

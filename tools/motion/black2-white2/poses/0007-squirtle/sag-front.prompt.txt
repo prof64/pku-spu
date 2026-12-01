@@ -1,0 +1,13 @@
+(candidate 1 of 4 (candidate 4 of the same call is slump-front); then 25 pixels put back in the colors the art paints their surface with: shell, belly plate, mouth, eye)
+Asset: one complete pixel-art battle sprite of Squirtle, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Squirtle in a NEW POSE: fainting: its knees have just given way and it is sinking toward the ground, halfway down: both knees bent and buckling under it, its body sagging and tipping forward toward image-left, its big round head drooping forward and down, both eyes shut (each a short dark curved line), mouth hanging a little open, both arms dangling limp in front of its belly plate, its curly tail sagging down behind it to rest on the ground at image-right. The brown shell stays on its back and the yellow belly plate in front, as in Input 1.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
