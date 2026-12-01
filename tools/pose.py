@@ -11,6 +11,7 @@ that is shown the sprite, then snapped to the sprite's own pixel grid and palett
 same style. This tool does that; tools/animate.py then shows the result in a move (POSES, "body").
 
     uv run tools/pose.py ref  SPRITE.spu VIEW OUT.png            the reference the model is shown
+    uv run tools/pose.py rest SPRITE.spu VIEW OUT.png            the sprite at rest as a pose picture (to `edit` from)
     uv run tools/pose.py draw SPRITE.spu VIEW OUT_PREFIX --pose "..." [--like POSE.png] [--n 3]
     uv run tools/pose.py edit SPRITE.spu VIEW POSE.png OUT_PREFIX --change "..." [--look female]
     uv run tools/pose.py snap SPRITE.spu GENERATED.png OUT.png [--ref PREFIX.ref.png]
@@ -237,6 +238,7 @@ def main(argv):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = a.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("ref"); r.add_argument("spu"); r.add_argument("view"); r.add_argument("out")
+    q = sub.add_parser("rest"); q.add_argument("spu"); q.add_argument("view"); q.add_argument("out")
     d = sub.add_parser("draw"); d.add_argument("spu"); d.add_argument("view"); d.add_argument("prefix")
     d.add_argument("--pose", required=True); d.add_argument("--like"); d.add_argument("--n", type=int, default=3)
     d.add_argument("--model", default=MODEL)
@@ -252,6 +254,12 @@ def main(argv):
     o = a.parse_args(argv)
     if o.cmd == "ref":
         reference(o.spu, o.view, o.out); print(o.out); return
+    if o.cmd == "rest":
+        # the Idle's first tick, cropped, in the sprite's own colors: a start for `edit` when a pose is close
+        # to standing (a bulb opening, settling down to sleep), which keeps the likeness better than a new drawing
+        with tempfile.TemporaryDirectory() as tmp:
+            big = os.path.join(tmp, "ref.png"); im = reference(o.spu, o.view, big)
+        im.save(o.out); print(f"{o.out}: {im.width} x {im.height} px"); return
     pal, name = palette(o.spu)
     if o.cmd == "numbers":
         # every pixel as its palette number in hex ("." clear), with column and row numbers: where a

@@ -20,6 +20,11 @@ Their motion files are `tools/motion/black2-white2/0025-pikachu.py`, `0004-charm
 One fix came with the approval: "Pikachu's ass crack is a little too pronounced" (a crease on its rump in
 the back view's dash, softened by hand before filing).
 
+Then all six animations (Attack, Special, Hit, Faint, Sleep): Pikachu (Special: charges up with its cheeks
+crackling, then throws its arms wide; Sleep: curled up) and Gengar (Special: hands together, then a thrust;
+Faint: tongue lolling; Sleep: chin on its arms) were approved. Their motion files and poses are filed the
+same way.
+
 ## Rejected
 
 | Picture | What the owner said | Why |
@@ -27,6 +32,11 @@ the back view's dash, softened by hand before filing).
 | [rejected-pikachu-attack-hand-drawn.png](rejected-pikachu-attack-hand-drawn.png) | "The attack animation is bad, Pikachu looks very strange." | the all-fours body drawn by hand, pixel by pixel |
 | [rejected-charmander-faint-hand-drawn.png](rejected-charmander-faint-hand-drawn.png) | "Faint animation is weird." | a hand-drawn lying body |
 | [rejected-pikachu-faint-tipped-over.png](rejected-pikachu-faint-tipped-over.png) | "the fainting could be more convincing" | the standing pose turned onto its side, rigid |
+
+Sent back in the round that added Special and Sleep: a Bulbasaur whose drawn Special and Sleep poses
+"look different" from it, and that smiled in its Hit; a Pidgeot whose Sleep "makes it look a little
+fatter"; a Gyarados Special that cut "too quickly between the two poses"; and Pikachu's first Sleep, which
+"looks like he's flying" because its tail was drawn under it.
 
 Before those, moves that only moved the art's own parts were "not ambitious enough" for sprites like
 Pikachu, though fine for others: the approved Charizard, Arbok and Magnemite collapse onto the ground

@@ -41,7 +41,14 @@ Their pose drawings, with the prompts that made them, are in `tools/motion/black
   Its own glow burns low. No "Zzz": the game draws that.
 
 Gen 5 style: held poses, each held 2 to 10 ticks; the fast part of a strike 3 to 6 ticks; no smooth
-tweening. Both views do the same move on the same ticks.
+tweening. Both views do the same move on the same ticks. Between two very different drawn poses, do not
+cut straight from one to the other: hold the first a moment, pass through an in-between (an `edit` of one
+of them, or the art's own parts), then the second; and come back to rest the same way. The owner, on a
+Gyarados special that jumped from rearing up to the lunge: "a little strange... it animates too quickly
+between the two poses. Or abruptly."
+
+A kept Hit must show pain: where the art's own face smiles (Bulbasaur), give the Hit a pained face (eyes
+squeezed shut, a grimace): "it shouldn't be smiling during getting hit".
 
 ## Keeping what is already good
 
@@ -65,6 +72,7 @@ for a lot of them are weird. For some, they are actually fine." So look at each 
     uv run -q $P draw $S front g/down-front --n 4 --pose "..."
     uv run -q $P draw $S back  g/down-back  --n 4 --like g/down-front-2.png --pose "..."
     uv run -q $P edit $S front poses/<id>/down-front.png e/down-front-female --look female --n 2 --change "..."
+    uv run -q $P rest $S front rest-front.png        # the art at rest, to edit a pose close to standing from
     uv run -q $P snap $S g/down-front-3.model.png out.png --ref g/down-front.ref.png
     uv run -q $P numbers $S poses/<id>/down-front.png
 
@@ -79,6 +87,16 @@ art uses, and `-sheet.png` puts the sprite at rest beside every candidate at the
   describe it as seen from behind ("we see its back with the two brown stripes").
 - **A part that animates on its own** (a tail flame) is left out of the drawing ("the tail drawn
   WITHOUT its flame") and kept: POSES `keep`, moved by its group onto the drawn tail's tip in each pose.
+- **Keep the creature itself.** Every drawn pose must be the same individual as the art: the same face
+  (eye shape and size, the mouth), head size, body proportions, markings. The owner sent back a Bulbasaur
+  that "looks different in the middle of its special and also kind of its sleep", and a Pidgeot whose
+  sleep "makes it look a little fatter". Compare each candidate with the sprite at rest at the same pixel
+  size, silhouette and face, and reject any that drift. For a pose close to standing (a bulb opening,
+  wings spreading, settling down to sleep), start from the art itself: `pose.py rest` gives the sprite at
+  rest as a picture, and `pose.py edit` changes one thing in it, which keeps the likeness far better than a
+  fresh drawing.
+- **On the ground.** A body at rest on the floor touches it: nothing drawn under it that lifts it ("Pikachu
+  looks like he's flying in the air when he sleeps because of how you placed the tail under him").
 - **Choose by looking**: the same creature, the same size (the head as wide as at rest), the pose asked
   for, nothing odd. Then look at the one you chose enlarged. Faults seen so far: a candidate too big or
   too small (the grid was misread: `snap --ref` it again, or drop it); the model ignoring the pose (it
