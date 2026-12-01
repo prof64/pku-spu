@@ -7,8 +7,9 @@
                                              edge, the ground, and that a move ends where the Idle rests
     tools/animate.py sheet  out.spu Attack attack.png [--lit field]   front row and back row, 8 ticks
 
-The animations every library sprite has, and how a game picks one, are in docs/animations.md (Idle,
-Attack, Special, Hit, Faint, Sleep, and animations of a sprite's own moves, named after the move).
+The animations every library sprite has, how a game picks one and how they connect, are in
+docs/animations.md (Idle, Attack, Special, Hit, Faint, Sleep with Fall Asleep and Wake Up, and animations of a
+sprite's own moves, named after the move).
 
 Every change goes through Smeargle's tools (the `smeargle` command must be on PATH). A sprite's motion is
 written down as a small Python file in tools/motion/<collection>/:
@@ -78,7 +79,7 @@ FOE = dict(front=(-1.0, 0.4), back=(1.0, -0.4))
 BASE = dict(f=0, d=0, turn=0, sx=1.0, sy=1.0, x=0, y=0, rot=0)
 
 
-STANDARD = ("attack", "special", "hit", "faint", "sleep")
+STANDARD = ("attack", "special", "hit", "faint", "sleep", "fall asleep", "wake up")
 
 
 def slug(name):
@@ -318,11 +319,24 @@ class Rig:
                     if box[3] > floor + 12: wrong.append(f'{a["name"]} {view} t{t}: {box[3] - floor} px below the floor')
                     n = pieces(im)
                     if n > pieces0 + allowance(t): wrong.append(f'{a["name"]} {view} t{t}: {n} separate pieces (at rest {pieces0}): a part has come loose')
+                # Idle is the hub: every animation starts on its rest pose and the moves end on it, so a game can
+                # cut between any of them through Idle. Sleep is a state of its own: Fall Asleep ends on its first
+                # frame and Wake Up starts there (docs/animations.md).
+                name = a["name"].lower()
+                sleep = next((x for x in self.s.overview()["animations"] if x["name"].lower() == "sleep"), None)
+                like = lambda im, ref: im.size == ref.size and sum(1 for p, q in zip(im.tobytes()[3::4], ref.tobytes()[3::4]) if (p > 0) != (q > 0)) <= 0.1 * max(1, sum(1 for v in ref.getchannel("A").tobytes() if v))
+                asleep = self.frame(view, sleep["id"], 0) if sleep else None
                 first = self.frame(view, a["id"], 0)
-                if not m.get("looping") and not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
-                if not a["name"].lower().startswith("faint") and not m.get("looping") and last is not None:
+                if name == "wake up":
+                    if asleep is None: wrong.append(f'{a["name"]}: there is no Sleep to wake from')
+                    elif not like(first, asleep): wrong.append(f'{a["name"]} {view}: does not start on Sleep\'s first frame')
+                elif not m.get("looping") and not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
+                if not name.startswith("faint") and not m.get("looping") and last is not None:
                     end = self.frame(view, a["id"], m["length"] - 1)
-                    if not same(end): wrong.append(f'{a["name"]} {view}: does not end on the Idle\'s rest pose')
+                    if name == "fall asleep":
+                        if asleep is None: wrong.append(f'{a["name"]}: there is no Sleep to fall into')
+                        elif not like(end, asleep): wrong.append(f'{a["name"]} {view}: does not end on Sleep\'s first frame')
+                    elif not same(end): wrong.append(f'{a["name"]} {view}: does not end on the Idle\'s rest pose')
         return wrong
 
     def sheet(self, name, out, lit=None, count=8, scale=3):
