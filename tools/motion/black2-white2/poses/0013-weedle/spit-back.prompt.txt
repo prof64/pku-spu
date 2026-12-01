@@ -1,0 +1,17 @@
+Asset: one complete pixel-art battle sprite of Weedle, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Weedle in a NEW POSE: String Shot, seen from behind, the instant it spits at the foe on the right: its head is pushed forward to the right and tipped down a little, the horn leaning forward to the right, the pink nose pointing down-right; its front body segments lean forward with the head, braced, and the tail end with its gray-white stinger is raised up behind it at the left. The head is exactly as large as in Input 1. Draw no thread, no silk and no effect.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+---
+Chosen: candidate 4 of 4 (draw, like spit-front). Then by hand: the horn shortened a little along its own axis to the art's length (scale 0.85).

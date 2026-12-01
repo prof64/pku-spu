@@ -1,0 +1,18 @@
+Asset: one complete pixel-art battle sprite of Butterfree, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. Input 1 has empty magenta room around the creature: use it for whatever the new pose reaches out with; the creature itself stays exactly as large as in Input 1. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Butterfree in a NEW POSE: unleashing its power at the foe with one mighty beat of its wings, hovering in the air: both pairs of wings swept forward and flung wide open, the big upper wings stretched forward toward the foe at image-left and outward to their fullest, the lower wings spread wide below; its round purple body thrust forward toward the foe, its head held up, exactly as large as in Input 1, its two big red compound eyes drawn exactly as in Input 1 (they have no lids), its small blue mouth open; its two thin black antennae streaming back; its little blue hands and feet spread.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+(drawn with tools/pose.py draw's prompt and snapping, the reference with 14,6,14,6 sprite pixels of magenta room left, top, right, bottom)
+
+Note: candidate 4 of 4 kept (the far wing swept forward at the foe, the mouth open; the other three turned the head to face image-right).
+
+Fix: the open mouth was drawn in the eyes' dark red and pink (palette 7 and 9), which the shiny look turns green: its 8 pixels were recolored to black (7 to 15) and navy (9 to 1), a dark open mouth that stays dark in every look.

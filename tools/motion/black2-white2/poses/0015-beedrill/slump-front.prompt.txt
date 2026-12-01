@@ -1,0 +1,19 @@
+# pose.py edit of the sprite at rest (pose.py rest, front), candidate 1:
+Input 1 is a pixel-art battle sprite of Beedrill in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: it is fainting and has started to fall: its four wings have stopped beating and droop limply downward, folded down against its back; its head sags forward and down; both big red eyes are shut, each drawn as a short dark curved line; both white drill stingers dangle limply, hanging straight down below its body; its long antennae droop down; its thin black legs hang limp; its striped abdomen hangs straight down beneath it, the tail stinger pointing at the ground.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+# then pose.py edit of that drawing, candidate 1 (this file's PNG):
+Input 1 is a pixel-art battle sprite of Beedrill in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: its wings give out: its four wings now hang limply down and back from its shoulders, drooping toward the ground behind and below its body, crumpled, instead of standing up; its head sags a little lower. Everything else stays exactly as it is: the dangling drill stingers, the shut eyes, the abdomen, the legs.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+# By hand afterwards: both eyes shut like the art's own shut eyes (head-eyes-shut in the motion file): the yellow lid
+# drawn over each eye with a dark curved lid line and no red showing (its near eye is the picture's columns 20-25,
+# rows 9-14; the far eye columns 12-15, rows 10-15). The model's shut eyes kept the red and read as open at full size.

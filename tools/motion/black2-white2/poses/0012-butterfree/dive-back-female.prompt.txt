@@ -1,0 +1,12 @@
+Input 1 is a pixel-art battle sprite of Butterfree in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Input 2 shows Butterfree at rest in its Female look, enlarged the same way: take the difference this look makes from there.
+
+Change ONLY this: give the two smaller lower wings (the hind wings) the female's dark purple patch: on each lower wing that shows, the inner part of the wing, nearest the body, is filled with a solid dark purple spot, exactly as on the lower wings in Input 2. Change nothing else: keep the pose, the upper wings, the head, the body and every outline exactly as they are.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+Note: made with tools/pose.py edit from dive-back.png with --look female (edit 1 of 2 kept). Only the female spot was kept from the edit: every pixel it turned from the white or lavender of a lower wing (or a vein on it) to a dark purple or navy is the art's own spot color (palette 2, as on the art's female wings); every other pixel it changed was put back as in dive-back.png.
+
+Fix: the legs were drawn with the wings' lavender (palette 13) on their light side, where the back view of the art paints its feet in its blue alone: those pixels were recolored blue (13 to 5), so they are the legs' own color in every look.

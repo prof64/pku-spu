@@ -1,0 +1,9 @@
+Input 1 is a pixel-art battle sprite of Weedle in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: Make it start to faint: droop its head forward and down to the right so the horn tips forward to the right and the pink nose hangs down, its eye closed; let its raised front body sag lower toward the ground, the tail end with its gray-white stinger drooping onto the ground at the left. It is still half upright, not lying flat. Keep the head's size and its colors.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+---
+Chosen: edit 1 of 2, from the art at rest (pose.py rest; the first draws, like slump-front, came out lying flat). Then by hand: the horn shortened along its own axis to the art's length (scale 0.75).
