@@ -7,20 +7,20 @@
       "id": "black2-white2/0001-bulbasaur",
       "name": "Bulbasaur",
       "file": "black2-white2/0001-bulbasaur.spu",
-      "note": "Special: its bulb swells and bursts open. Sleep: lying down. Attack and Faint redone."
+      "note": "Special and Sleep now made from its own art, so it looks like itself. Hit: a pained face, no smile."
     },
     {
       "id": "black2-white2/0018-pidgeot",
       "name": "Pidgeot",
       "file": "black2-white2/0018-pidgeot.spu",
-      "note": "Special: wings beating (Gust). Sleep: head tucked in. Attack and Faint redone."
+      "note": "Sleep redone at its own size: head tucked in, no fatter."
     },
     {
       "id": "black2-white2/0130-gyarados",
       "name": "Gyarados",
       "file": "black2-white2/0130-gyarados.spu",
-      "note": "Special: rears up, then lunges jaws wide (Hyper Beam). Sleep: coiled. Faint redone; Attack kept."
+      "note": "Special: holds the rear-up, then swings into the lunge in steps and eases back, no jump."
     }
   ],
-  "note": "Every animation at the approved bar. New for all: Special and Sleep (in the animation picker). Kept what was already good."
+  "note": "Redone to your notes; Pikachu and Gengar are filed."
 }
