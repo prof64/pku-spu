@@ -7,8 +7,8 @@
       "id": "black2-white2/0001-bulbasaur",
       "name": "Bulbasaur",
       "file": "black2-white2/0001-bulbasaur.spu",
-      "note": "Its face now acts in Attack and Special. New: Fall Asleep and Wake Up."
+      "note": "Faint: its own proportions, the same pose front and back. Attack/Special face: eyes only narrow, nothing added."
     }
   ],
-  "note": "Redone to your notes, and the first sprites with Fall Asleep and Wake Up (in the picker)."
+  "note": "Redone to your notes."
 }
