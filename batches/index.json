@@ -3,14 +3,6 @@
  "version": 1,
  "sprites": [
   {
-   "id": "black2-white2/0025-pikachu",
-   "name": "Pikachu",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "all-moves",
-   "file": "all-moves/black2-white2/0025-pikachu.spu",
-   "thumb": "all-moves/thumbs/black2-white2/0025-pikachu.png"
-  },
-  {
    "id": "black2-white2/0001-bulbasaur",
    "name": "Bulbasaur",
    "game": "Pokémon Black 2 & White 2",
@@ -27,20 +19,28 @@
    "thumb": "all-moves/thumbs/black2-white2/0018-pidgeot.png"
   },
   {
-   "id": "black2-white2/0094-gengar",
-   "name": "Gengar",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "all-moves",
-   "file": "all-moves/black2-white2/0094-gengar.spu",
-   "thumb": "all-moves/thumbs/black2-white2/0094-gengar.png"
-  },
-  {
    "id": "black2-white2/0130-gyarados",
    "name": "Gyarados",
    "game": "Pokémon Black 2 & White 2",
    "batch": "all-moves",
    "file": "all-moves/black2-white2/0130-gyarados.spu",
    "thumb": "all-moves/thumbs/black2-white2/0130-gyarados.png"
+  },
+  {
+   "id": "black2-white2/0025-pikachu",
+   "name": "Pikachu",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "all-moves",
+   "file": "all-moves/black2-white2/0025-pikachu.spu",
+   "thumb": "all-moves/thumbs/black2-white2/0025-pikachu.png"
+  },
+  {
+   "id": "black2-white2/0094-gengar",
+   "name": "Gengar",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "all-moves",
+   "file": "all-moves/black2-white2/0094-gengar.spu",
+   "thumb": "all-moves/thumbs/black2-white2/0094-gengar.png"
   }
  ]
 }

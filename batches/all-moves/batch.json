@@ -4,12 +4,6 @@
   "name": "All six animations",
   "sprites": [
     {
-      "id": "black2-white2/0025-pikachu",
-      "name": "Pikachu",
-      "file": "black2-white2/0025-pikachu.spu",
-      "note": "New: Special (charges up, then releases) and Sleep (curled up). The rest as approved."
-    },
-    {
       "id": "black2-white2/0001-bulbasaur",
       "name": "Bulbasaur",
       "file": "black2-white2/0001-bulbasaur.spu",
@@ -22,16 +16,20 @@
       "note": "Special: wings beating (Gust). Sleep: head tucked in. Attack and Faint redone."
     },
     {
-      "id": "black2-white2/0094-gengar",
-      "name": "Gengar",
-      "file": "black2-white2/0094-gengar.spu",
-      "note": "Special: hands together, then a thrust (Shadow Ball). Sleep: chin on its arms. Attack and Faint redone."
-    },
-    {
       "id": "black2-white2/0130-gyarados",
       "name": "Gyarados",
       "file": "black2-white2/0130-gyarados.spu",
       "note": "Special: rears up, then lunges jaws wide (Hyper Beam). Sleep: coiled. Faint redone; Attack kept."
+    },
+    {
+      "id": "black2-white2/0025-pikachu",
+      "name": "Pikachu",
+      "file": "black2-white2/0025-pikachu.spu"
+    },
+    {
+      "id": "black2-white2/0094-gengar",
+      "name": "Gengar",
+      "file": "black2-white2/0094-gengar.spu"
     }
   ],
   "note": "Every animation at the approved bar. New for all: Special and Sleep (in the animation picker). Kept what was already good."

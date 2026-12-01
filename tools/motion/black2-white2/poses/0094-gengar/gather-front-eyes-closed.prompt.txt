@@ -1,0 +1,1 @@
+Not drawn by the image model: gather-front.png with the eyes of the sprite's own "Eyes closed" look (its drawing hand-r-eyes-closed, as the art renders at rest) put over its eyes, pixel for pixel. The model kept the face of the art exactly, so the closed eyes fit it.
