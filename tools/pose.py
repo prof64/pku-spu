@@ -14,6 +14,7 @@ same style. This tool does that; tools/animate.py then shows the result in a mov
     uv run tools/pose.py draw SPRITE.spu VIEW OUT_PREFIX --pose "..." [--like POSE.png] [--n 3]
     uv run tools/pose.py edit SPRITE.spu VIEW POSE.png OUT_PREFIX --change "..." [--look female]
     uv run tools/pose.py snap SPRITE.spu GENERATED.png OUT.png [--ref PREFIX.ref.png]
+    uv run tools/pose.py numbers SPRITE.spu POSE.png              the pose as color numbers (for lighting rules)
 
 `draw` shows the model the sprite at rest in that view (the Idle's first tick, enlarged 8 times on
 magenta) and asks for the same creature in the pose described; `--like` adds a picture of the pose
@@ -245,12 +246,27 @@ def main(argv):
     e.add_argument("--model", default=MODEL)
     e.add_argument("--colors", type=lambda s: [int(c) for c in s.split(",")], help="more palette numbers it may use")
     n = sub.add_parser("snap"); n.add_argument("spu"); n.add_argument("src"); n.add_argument("out"); n.add_argument("--cell", type=float)
+    m = sub.add_parser("numbers"); m.add_argument("spu"); m.add_argument("png")
     n.add_argument("--ref", help="the reference the model was shown (the .ref.png): keeps the creature its size and colors")
     n.add_argument("--colors", type=lambda s: [int(c) for c in s.split(",")], help="more palette numbers it may use")
     o = a.parse_args(argv)
     if o.cmd == "ref":
         reference(o.spu, o.view, o.out); print(o.out); return
     pal, name = palette(o.spu)
+    if o.cmd == "numbers":
+        # every pixel as its palette number in hex ("." clear), with column and row numbers: where a
+        # lighting rule's rect goes (rects are in the picture's own pixels, top-left 0, 0)
+        im = Image.open(o.png).convert("RGBA")
+        index = {}
+        for i, c in enumerate(pal):
+            if i: index.setdefault(c, i)
+        print("    " + "".join(str(x // 10 % 10) for x in range(im.width)))
+        print("    " + "".join(str(x % 10) for x in range(im.width)))
+        for y in range(im.height):
+            row = "".join("." if a < 128 else format(index.get((r, g, b), 0), "x")
+                          for r, g, b, a in (im.getpixel((x, y)) for x in range(im.width)))
+            print(f"{y:3d} {row}")
+        return
     if o.cmd == "snap":
         area = colors = None
         if o.ref:   # the reference the model was shown: 8 x 8 screen pixels for each of the sprite's

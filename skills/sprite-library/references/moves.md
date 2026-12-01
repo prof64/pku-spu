@@ -1,0 +1,95 @@
+# Moves: Attack, Hit and Faint
+
+Every library sprite has the game's Idle. Its other moves come from a motion file,
+`tools/motion/<game>/<id>.py`, which `tools/animate.py` builds onto a copy of the library sprite (the
+tool's docstring is the file format). Read the approved examples before writing one:
+
+- `tools/motion/black2-white2/0025-pikachu.py`: drawn whole-body poses (on all fours, slumping, lying
+  down), their female and eyes-closed versions, small hand edits (squeezed eyes), its own sparks.
+- `tools/motion/black2-white2/0004-charmander.py`: a tail flame that keeps flickering on its own part
+  through the drawn poses; Ember, a burst of flame from the mouth.
+- `tools/motion/black2-white2/0058-growlithe.py`: a four-legged leap and bite; a knocked-out sprawl.
+
+Their pose drawings, with the prompts that made them, are in `tools/motion/black2-white2/poses/<id>/`.
+
+## What each move should be
+
+- **Attack**: the species' own strike, in three beats. Anticipation with the art's parts (a crouch:
+  squash the torso, ears back, cheeks crackling). The strike: where the art cannot reach the pose
+  (down on all fours, a leap with jaws wide open, a fist drawn back), a drawn whole-body pose moved
+  toward the foe; where it can, the parts themselves. Recovery back to rest. A breath or burst that is
+  the creature's own (Ember) may be an effect part; an impact star where it lands may not.
+- **Hit**: a flinch that reads: eyes squeezed shut (a small hand edit of the eye drawing), mouth open,
+  the body knocked back, limbs and ears thrown; then back to rest. No flash.
+- **Faint**: the eyes shut, a sway or two, the knees give (squash), then a drawn SLUMP (sagging, head
+  hanging, eyes shut), then a drawn DOWN pose, landing with a small squash and settling; it holds to the
+  end. DOWN must read knocked out, not asleep: on its side or its belly, the face showing, eyes shut
+  tight, mouth open (a dog's tongue lolling), limbs and tail lying limp on the ground. A curled pose
+  with closed eyes and a smile read as sleep and was sent back.
+
+Gen 5 style: held poses, each held 2 to 10 ticks; the fast part of a strike 3 to 6 ticks; no smooth
+tweening. Both views do the same move on the same ticks.
+
+## Drawing a pose: tools/pose.py
+
+    export OPENROUTER_API_KEY=...      # the owner's OpenRouter key: the credentials skill finds it
+    P=tools/pose.py; S=black2-white2/<id>.spu
+    uv run -q $P draw $S front g/down-front --n 4 --pose "..."
+    uv run -q $P draw $S back  g/down-back  --n 4 --like g/down-front-2.png --pose "..."
+    uv run -q $P edit $S front poses/<id>/down-front.png e/down-front-female --look female --n 2 --change "..."
+    uv run -q $P snap $S g/down-front-3.model.png out.png --ref g/down-front.ref.png
+    uv run -q $P numbers $S poses/<id>/down-front.png
+
+`draw` shows the model the sprite at rest in that view and asks for the same creature in the pose
+described, a few times at once; each answer is snapped to the sprite's pixel grid and to the colors the
+art uses, and `-sheet.png` puts the sprite at rest beside every candidate at the same pixel size.
+
+- **Describe the pose as an animator would**: what touches the ground; where the head, each limb, the
+  tail and the ears are; the face ("both eyes shut, drawn as short dark curved lines"; "mouth hanging
+  open, tongue lolling out"). The prompts kept beside the approved poses are good starting points.
+- **Front first.** Then the back view with `--like` the chosen front drawing, so the two are one pose;
+  describe it as seen from behind ("we see its back with the two brown stripes").
+- **A part that animates on its own** (a tail flame) is left out of the drawing ("the tail drawn
+  WITHOUT its flame") and kept: POSES `keep`, moved by its group onto the drawn tail's tip in each pose.
+- **Choose by looking**: the same creature, the same size (the head as wide as at rest), the pose asked
+  for, nothing odd. Then look at the one you chose enlarged. Faults seen so far: a candidate too big or
+  too small (the grid was misread: `snap --ref` it again, or drop it); the model ignoring the pose (it
+  drew it standing); a tail or limb changed or added; a crease drawn too hard (the owner: "Pikachu's
+  ass crack is a little too pronounced"; soften such a line into the fur's middle shades by hand); a
+  stray or pink pixel. If none is right, describe the pose better and ask again.
+- **Looks**: when a look changes something a pose shows (a female's tail or head; closed eyes, for a
+  pose with open eyes), `edit --look <look> --change "..."` makes that look's version; list it in POSES
+  `looks`. The build prints a note for every look without one: fine only when the pose does not show
+  what the look changes (eyes already shut). Edits sometimes change more than asked: compare.
+- **Cost**: about $0.04 a drawing with the default model. Ask for 3 or 4 candidates, 2 for an edit.
+- Keep each chosen PNG with its `.prompt.txt` in `poses/<id>/` next to the motion file.
+
+## The motion file
+
+`SPRITE`; `GROUPS`, parts that move together, with a pivot per view; `PIVOT`; `POSES`, the drawn
+whole-body poses (a PNG per view, `at` to move it, `keep`, `looks`); `PARTS`, new effect parts hidden at
+rest; `SWAPS`, named drawing states (eyes open, closed, squeezed); `DRAWINGS`, small hand edits (a PNG
+or rows of color numbers); `LIGHTING`, rules for the new drawings; `MOVES`. A pose `{"body": "down"}`
+shows that drawing and hides the art's parts except `keep`; `"all": dict(f=...)` moves everything along
+the line to the foe (front view: left and down; back view: right and up); `sx`/`sy` squash it (a
+landing). `python3 tools/animate.py rest <sprite>` prints every part and where it is at rest.
+
+## Lighting the new drawings
+
+The build lights the whole sprite again from its lighting file (`tools/lighting/<game>/<id>.py`) plus the
+motion file's `LIGHTING`. Whatever the lighting file decides by drawing or by region needs the same for
+each pose drawing: `RULES` with `drawings=["pose-<name>*"]` and `rect=[x, y, w, h]` in the PNG's own
+pixels (`pose.py numbers` prints them with column and row numbers). Usually: the eyes and closed-eye
+lines as `eye (line art)`; an open mouth as `mouth`; stripes and markings in their own row (a stripe
+left in the fur row lightens into the fur in bright light); the colored part of a tail or limb. An
+effect gets its own material with no shades, and `GLOW`.
+
+## Build, look, check
+
+    python3 tools/animate.py build <id>.py <id>.spu      # the lighting line must say ok, misses 0
+    python3 tools/animate.py check <id>.spu              # loose pieces, frame edges, floor, start and end on rest
+    python3 tools/animate.py sheet <id>.spu Faint faint.png --lit field
+
+Look at all three moves lit; render the new poses in every look (Smeargle's `render` with `variants`);
+the Idle's first tick must render as it did. Then ask what the owner would: is that a real faint, is
+that the creature itself in every frame, in both views?
