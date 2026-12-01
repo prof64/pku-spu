@@ -1,0 +1,8 @@
+Input 1 is a pixel-art battle sprite of Pidgeot in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: BOTH wings, nothing else. They are now at the BOTTOM of a powerful wingbeat, both swept DOWN: the wing that is raised high at image-left now hangs spread out to image-left and DOWN, below its shoulder, its fanned tan flight feathers pointing down toward the ground, its tip level with the tail; the wing raised high at image-right now hangs spread out to image-right and DOWN, its fanned flight feathers pointing down, its tip level with the feet. No wing is raised any more: nothing rises above its head. The body, head, crest, tail, legs and feet stay exactly as they are, in the same place.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+Note: made with tools/pose.py edit from wings-up-back.png (this prompt's edit 2 of 2 kept: both wings swept down; a first try with a shorter prompt moved only the near wing). No fixes.
