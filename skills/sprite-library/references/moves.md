@@ -67,7 +67,8 @@ for a lot of them are weird. For some, they are actually fine." So look at each 
 
 ## Drawing a pose: tools/pose.py
 
-    export OPENROUTER_API_KEY=...      # the owner's OpenRouter key: the credentials skill finds it
+    export GEMINI_API_KEY=...          # the owner's Gemini key (Google asked directly); the credentials skill finds it
+                                       # (OPENROUTER_API_KEY works too, through OpenRouter)
     P=tools/pose.py; S=black2-white2/<id>.spu
     uv run -q $P draw $S front g/down-front --n 4 --pose "..."
     uv run -q $P draw $S back  g/down-back  --n 4 --like g/down-front-2.png --pose "..."

@@ -34,7 +34,8 @@ Describe the pose the way an animator would: what touches the ground, where the 
 tail and the ears are, the face (eyes shut for a faint). Say what to leave out when another part
 draws it (a flame that keeps flickering on its own part: "draw the tail without its flame").
 
-Needs OPENROUTER_API_KEY in the environment. Each drawing costs a few cents.
+Needs GEMINI_API_KEY (Google's API, asked directly) or OPENROUTER_API_KEY in the environment. Each drawing
+costs a few cents.
 """
 import argparse, base64, concurrent.futures, json, math, os, subprocess, sys, tempfile, types, urllib.error, urllib.request
 from pathlib import Path
@@ -122,6 +123,25 @@ def reference(spu, view, out, k=8, look=None):
 
 
 def ask(model, prompt, images, out):
+    """One drawing from the model, saved at out; None, or what went wrong. With GEMINI_API_KEY, Google's own
+    API is asked (a Google model, named without "google/"); otherwise OpenRouter, with OPENROUTER_API_KEY."""
+    if os.environ.get("GEMINI_API_KEY") and model.startswith("google/"):
+        parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/png", "data": base64.b64encode(Path(p).read_bytes()).decode()}}
+                                      for p in images]
+        body = {"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]}}
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model.split('/', 1)[1]}:generateContent",
+                                     data=json.dumps(body).encode(),
+                                     headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                d = json.load(r)
+        except urllib.error.HTTPError as e:
+            return f"{model}: HTTP {e.code}: {e.read()[:300]!r}"
+        for part in (d.get("candidates") or [{}])[0].get("content", {}).get("parts", []):
+            data = part.get("inlineData") or part.get("inline_data")
+            if data:
+                Path(out).write_bytes(base64.b64decode(data["data"])); return None
+        return f"no drawing came back: {str(d)[:300]}"
     content = [{"type": "text", "text": prompt}]
     for path in images:
         content.append({"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(Path(path).read_bytes()).decode()}})
@@ -283,7 +303,7 @@ def main(argv):
             have = {tuple(int(v) for v in c) for c in r.reshape(-1, 3)}
             colors = sorted({i for i, c in enumerate(pal) if i and tuple(c) in have} | set(o.colors or []))
         print(json.dumps(snap(o.src, pal, o.out, o.cell, area, colors))); return
-    if "OPENROUTER_API_KEY" not in os.environ: sys.exit("needs OPENROUTER_API_KEY")
+    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENROUTER_API_KEY")): sys.exit("needs GEMINI_API_KEY or OPENROUTER_API_KEY")
     if o.view not in VIEWS: sys.exit(f"view is one of {', '.join(VIEWS)}")
     prefix = Path(o.prefix); prefix.parent.mkdir(parents=True, exist_ok=True)
     if o.cmd == "edit":
