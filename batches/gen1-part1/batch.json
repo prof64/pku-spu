@@ -14,46 +14,6 @@
       "name": "Caterpie",
       "file": "black2-white2/0010-caterpie.spu",
       "note": "Attack: a long lunge. Special: String Shot. Faint redone; Sleep: curled up."
-    },
-    {
-      "id": "black2-white2/0002-ivysaur",
-      "name": "Ivysaur",
-      "file": "black2-white2/0002-ivysaur.spu"
-    },
-    {
-      "id": "black2-white2/0003-venusaur",
-      "name": "Venusaur",
-      "file": "black2-white2/0003-venusaur.spu"
-    },
-    {
-      "id": "black2-white2/0004-charmander",
-      "name": "Charmander",
-      "file": "black2-white2/0004-charmander.spu"
-    },
-    {
-      "id": "black2-white2/0005-charmeleon",
-      "name": "Charmeleon",
-      "file": "black2-white2/0005-charmeleon.spu"
-    },
-    {
-      "id": "black2-white2/0007-squirtle",
-      "name": "Squirtle",
-      "file": "black2-white2/0007-squirtle.spu"
-    },
-    {
-      "id": "black2-white2/0008-wartortle",
-      "name": "Wartortle",
-      "file": "black2-white2/0008-wartortle.spu"
-    },
-    {
-      "id": "black2-white2/0009-blastoise",
-      "name": "Blastoise",
-      "file": "black2-white2/0009-blastoise.spu"
-    },
-    {
-      "id": "black2-white2/0011-metapod",
-      "name": "Metapod",
-      "file": "black2-white2/0011-metapod.spu"
     }
   ],
   "note": "All six animations for #002 to #011. Picker: Attack, Special, Hit, Faint, Sleep."
