@@ -161,11 +161,14 @@ class Rig:
                 part, states = per[view]
                 if pose[name] not in states: sys.exit(f'{name}: no state "{pose[name]}" (it has {", ".join(states)})')
                 swaps[part] = states[pose[name]]
-        body = pose.get("body")
+        # "body" names a drawn whole-body pose; an older motion file may have a group or a swap of that
+        # name instead, which keeps working as one
+        poses = getattr(spec, "POSES", {})
+        body = pose.get("body") if isinstance(pose.get("body"), str) and pose.get("body") in poses else None
+        if isinstance(pose.get("body"), str) and not body and "body" not in getattr(spec, "SWAPS", {}):
+            sys.exit(f'"body": no pose "{pose.get("body")}" in POSES')
         keep = set()
         if body:
-            poses = getattr(spec, "POSES", {})
-            if body not in poses: sys.exit(f'"body": no pose "{body}" in POSES')
             keep = set(poses[body].get("keep", {}).get(view, []))
             swaps["pose"] = f"pose-{body}"
         out = {}
