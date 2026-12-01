@@ -1,0 +1,6 @@
+Input 1 is a pixel-art battle sprite of Gengar in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: seen from behind, it gathers dark power between its hands: its arm at image-right is now lowered and brought round in front of its belly, so that only its shoulder, its elbow and the curled fingers of its hand show at the body's edge at image-right, low down; both hands are held together in front of it, out of sight. Its body, back spikes, ears and feet stay exactly as they are. No ball, no glow.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.

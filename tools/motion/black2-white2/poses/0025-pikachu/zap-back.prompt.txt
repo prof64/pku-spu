@@ -1,0 +1,14 @@
+Asset: one complete pixel-art battle sprite of Pikachu, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Pikachu in a NEW POSE: releasing a Thunderbolt at a foe at image-right, seen from behind: the instant the electricity bursts out of its cheeks, its whole body rigid with the charge. Its feet are planted wide apart on the ground, knees bent, braced; BOTH ARMS are flung out WIDE to its two sides, held stiff and straight, paws spread open (one arm sticking out at image-right beside its face, the other sticking out at image-left); its head faces image-right, pushed forward, the edge of its red cheek showing at the right side of its face; both ears standing stiffly straight up; we see its back with the two brown stripes; the lightning-bolt tail raised stiff and straight up behind it at image-left. No electricity drawn.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
