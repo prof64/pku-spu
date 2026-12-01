@@ -1,4 +1,4 @@
-# Moves: Attack, Special, Hit, Faint, Sleep
+# Moves: Attack, Special, Hit, Faint, Sleep, Fall Asleep, Wake Up
 
 Every library sprite has the game's Idle and the same five more animations (`docs/animations.md`: what
 each is for, how a game picks one, and animations of a sprite's own moves, named after the move). They
@@ -34,6 +34,13 @@ Their pose drawings, with the prompts that made them, are in `tools/motion/black
   end. DOWN must read knocked out, not asleep: on its side or its belly, the face showing, eyes shut
   tight, mouth open (a dog's tongue lolling), limbs and tail lying limp on the ground. A curled pose
   with closed eyes and a smile read as sleep and was sent back.
+- **Fall Asleep** and **Wake Up**: the bridges between rest and Sleep (`docs/animations.md`: Idle is the
+  hub; Sleep is reached and left only through these). Fall Asleep: eyes drooping shut, a nod or a sway, the
+  body sinking (squash), then the sleeping pose, settling with a small squash; it ends on Sleep's first
+  frame exactly. Wake Up: a stir in the sleeping pose, the body pushing up into the rest pose with its eyes
+  still shut, a blink open, maybe a small stretch or shake; it ends on rest. One in-between drawing (an
+  `edit` of the sleep pose: "lifting its head, eyes still shut") smooths either. 30 to 50 ticks each.
+  The owner, seeing Sleep without them: "is there any animation to sleeping or does it just happen?"
 - **Sleep**: a loop, in a drawn pose of the species asleep the way its kind sleeps: curled up or lying
   down, a bird with its head tucked into its wing, a floater sunk low and drifting, a serpent coiled.
   Eyes shut, peaceful (this is where the calm, curled pose belongs). It breathes: the whole pose rises
@@ -97,7 +104,15 @@ art uses, and `-sheet.png` puts the sprite at rest beside every candidate at the
   rest as a picture, and `pose.py edit` changes one thing in it, which keeps the likeness far better than a
   fresh drawing.
 - **On the ground.** A body at rest on the floor touches it: nothing drawn under it that lifts it ("Pikachu
-  looks like he's flying in the air when he sleeps because of how you placed the tail under him").
+  looks like he's flying in the air when he sleeps because of how you placed the tail under him"). A
+  fainted body lies flat on the floor, not propped or tilted ("the faint is weird because it's like it's
+  not laying flat on the ground", on a Pidgeot).
+- **Its features keep their shape.** A distinctive part keeps its size and shape in every pose and every
+  frame, whole: the owner on a Caterpie whose red antenna came out the wrong size in the attack and lost
+  its left side in the faint ("not proportionally correct").
+- **The face acts.** In Attack and Special the expression changes at least a little (eyes narrowed, mouth
+  open, a shout): a strike made with the resting face reads as blank ("Bulbasaur's expression should
+  change when it attacks/specials, at least a little").
 - **Choose by looking**: the same creature, the same size (the head as wide as at rest), the pose asked
   for, nothing odd. Then look at the one you chose enlarged. Faults seen so far: a candidate too big or
   too small (the grid was misread: `snap --ref` it again, or drop it); the model ignoring the pose (it
