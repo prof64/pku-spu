@@ -1,0 +1,24 @@
+Asset: one complete pixel-art battle sprite of Pidgeot, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. Input 1 has empty magenta room around the creature: use it for whatever the new pose reaches out with; the creature itself stays exactly as large as in Input 1. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Pidgeot in a NEW POSE: knocked out cold, collapsed FLAT on the ground, lying on its belly. Its whole body lies flat along the ground: the underside of its chest, belly and tail rests on the ground, a straight horizontal line along the very bottom of the sprite; nothing is under it and it is not tilted. It is much wider than tall, about half as tall as Input 1. Both wings have flopped open and lie flat and limp on the ground on either side of its body. Its neck lies stretched out along the ground toward image-left and its head lies flat on the ground on its cheek, the face toward the viewer: the eye shut tight (a short hard dark line), the beak hanging open. Its long crest of yellow and red head feathers lies spread flat on the ground behind its head. Its red tail feathers lie flat on the ground at image-right. Its pink feet stick out limp behind it, lying on the ground. Paint it exactly as Input 1 is painted: brown back and wings, cream-yellow chest, the black mask through the eye, pink beak and legs, white talons, red tail. Its head and body are exactly as large as in Input 1.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+(drawn with mypose.py: Input 1 had 16,0,16,2 sprite pixels of magenta room left, top, right, bottom)
+
+Note: candidate 3 of 4 kept, snapped again on the model's own grid (--cell 13.24: the first snap misread it and drew the bird too big); then its face and back edited with tools/pose.py edit (the prompt below, edit 2 of 2 kept). It replaces a knocked-out pose on its side that the owner found not lying flat on the ground ("it's like it's not laying flat on the ground"): here the whole underside rests on the floor.
+
+--- edit ---
+Input 1 is a pixel-art battle sprite of Pidgeot in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: two things only. (1) Its head lies on its cheek on the ground, the side of its face toward the viewer: the eye shut tight, drawn as a short hard dark line in the black mask, and the beak hanging open. (2) The few red and yellow feather tips that stick straight up from the middle of its back lie down flat along its back instead. The body stays flat on the ground exactly as it is; the wings, tail, legs and feet stay exactly as they are.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.

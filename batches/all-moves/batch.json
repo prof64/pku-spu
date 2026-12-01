@@ -12,8 +12,7 @@
     {
       "id": "black2-white2/0018-pidgeot",
       "name": "Pidgeot",
-      "file": "black2-white2/0018-pidgeot.spu",
-      "note": "Faint: now lies flat on the ground. New: Fall Asleep and Wake Up."
+      "file": "black2-white2/0018-pidgeot.spu"
     }
   ],
   "note": "Redone to your notes, and the first sprites with Fall Asleep and Wake Up (in the picker)."

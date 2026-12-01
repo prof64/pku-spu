@@ -1,0 +1,18 @@
+Asset: one complete pixel-art battle sprite of Pidgeot, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. Input 1 has empty magenta room around the creature: use it for whatever the new pose reaches out with; the creature itself stays exactly as large as in Input 1. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Pidgeot in a NEW POSE: knocked out cold, collapsed FLAT on the ground, lying on its belly, seen from behind. Its whole body lies flat along the ground: the underside of its body rests on the ground, a straight line along the very bottom of the sprite; nothing is under it and it is not tilted. It is much wider than tall, about half as tall as Input 1. We see its brown back. Both wings have flopped open and lie flat and limp on the ground on either side of its body. Its neck lies stretched out along the ground toward image-right and its head lies flat on the ground on its cheek: the eye shut tight (a short hard dark line), the beak hanging open. Its long crest of yellow and red head feathers lies spread flat over its back. Its red tail feathers lie flat at image-left. Its pink feet stick out limp behind it, lying on the ground. Paint it exactly as Input 1 is painted: brown back and wings, cream-yellow belly, the black mask through the eye, pink beak and legs, white talons, red tail. Its head and body are exactly as large as in Input 1.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+(drawn with mypose.py: Input 1 had 16,0,16,2 sprite pixels of magenta room left, top, right, bottom)
+
+Note: candidate 3 of 4 kept (drawn --like down-front.png), snapped again on the model's own grid (--cell 12.63); the magenta fringe on its outer edges (50 pixels of palette 11: a line under its belly, a row over a foot, single pixels on the crest, tail and face) cleared where an outline was already there, else recolored to the outline (15).
