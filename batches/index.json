@@ -11,14 +11,6 @@
    "thumb": "all-moves/thumbs/black2-white2/0001-bulbasaur.png"
   },
   {
-   "id": "black2-white2/0018-pidgeot",
-   "name": "Pidgeot",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "all-moves",
-   "file": "all-moves/black2-white2/0018-pidgeot.spu",
-   "thumb": "all-moves/thumbs/black2-white2/0018-pidgeot.png"
-  },
-  {
    "id": "black2-white2/0006-charizard",
    "name": "Charizard",
    "game": "Pokémon Black 2 & White 2",
