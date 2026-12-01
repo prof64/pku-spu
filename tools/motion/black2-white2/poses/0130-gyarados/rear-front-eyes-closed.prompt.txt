@@ -1,0 +1,1 @@
+Hand edit of rear-front.png for the eyes-closed look, as the art closes its own eyes: the near eye's white and red pixels painted over in the skin's blues (3, 4) and its lid drawn as one dark line, (20, 20) (21, 20) (18, 21) (19, 21); the far eye's red pixel (11, 21) darkened into a lid line.

@@ -19,14 +19,6 @@
    "thumb": "all-moves/thumbs/black2-white2/0018-pidgeot.png"
   },
   {
-   "id": "black2-white2/0130-gyarados",
-   "name": "Gyarados",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "all-moves",
-   "file": "all-moves/black2-white2/0130-gyarados.spu",
-   "thumb": "all-moves/thumbs/black2-white2/0130-gyarados.png"
-  },
-  {
    "id": "black2-white2/0002-ivysaur",
    "name": "Ivysaur",
    "game": "Pokémon Black 2 & White 2",

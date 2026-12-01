@@ -1,0 +1,11 @@
+The female's version of down-front.png, made the way the art makes its own female: the barbels' blues recolored to the female's whites with the art's own mapping (2 and 3 -> 7, 4 -> 8, 5 and 6 -> 9); nothing else changed. The barbels: every blue pixel of a thin stroke (in no 3 x 3 block of blue) inside the boxes [4, 45, 15, 10], [30, 38, 18, 20]. Two edits with tools/pose.py edit --look female (prompt below) showed where the barbels are; the rest of what they changed was dropped.
+
+--- edit ---
+Input 1 is a pixel-art battle sprite of Gyarados in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Input 2 shows Gyarados at rest in its Female look, enlarged the same way: take the difference this look makes from there.
+
+Change ONLY this: make its barbels (the long thin whiskers that hang down from its jaws) white with a gray outline, exactly as the female's barbels are in Input 2; change nothing else.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.

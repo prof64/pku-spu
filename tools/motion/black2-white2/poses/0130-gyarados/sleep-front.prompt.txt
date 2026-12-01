@@ -1,0 +1,14 @@
+Asset: one complete pixel-art battle sprite of Gyarados, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Gyarados in a NEW POSE: fast asleep, coiled up on the ground like a sleeping snake. Its long body is wound into a low, round pile of two or three coils lying on the ground, the cream belly segments showing along the coils' undersides; its head rests on top of the coils at image-left, the chin laid on its own body, the face toward the viewer: both eyes shut, each a gentle curved dark line; the jaws are CLOSED, the mouth shut, only the tips of the fangs showing; the three-pronged crest and the white face fins lie relaxed; the long barbels hang relaxed over the coils; the white back fins lie relaxed; the tail curls around the outside of the coils, the white tail fin resting on the ground at image-right. Calm and peaceful. About as wide as Input 1 and two thirds as tall. Paint it exactly as Input 1 is painted: the blue body with its cream belly segments and cream spots, the white fins. Its head is exactly as large as in Input 1.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+Note: candidate 2 of 4 kept as drawn.
