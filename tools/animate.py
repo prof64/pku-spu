@@ -7,6 +7,9 @@
                                              edge, the ground, and that a move ends where the Idle rests
     tools/animate.py sheet  out.spu Attack attack.png [--lit field]   front row and back row, 8 ticks
 
+The animations every library sprite has, and how a game picks one, are in docs/animations.md (Idle,
+Attack, Special, Hit, Faint, Sleep, and animations of a sprite's own moves, named after the move).
+
 Every change goes through Smeargle's tools (the `smeargle` command must be on PATH). A sprite's motion is
 written down as a small Python file in tools/motion/<collection>/:
 
@@ -73,6 +76,16 @@ _smeargle = _client()
 Sprite, SmeargleError = _smeargle.Sprite, _smeargle.SmeargleError
 FOE = dict(front=(-1.0, 0.4), back=(1.0, -0.4))
 BASE = dict(f=0, d=0, turn=0, sx=1.0, sy=1.0, x=0, y=0, rot=0)
+
+
+STANDARD = ("attack", "special", "hit", "faint", "sleep")
+
+
+def slug(name):
+    """An animation's id from its name: lowercase, words joined by hyphens, other punctuation dropped, as
+    PokeAPI names moves ("Roar of Time" -> roar-of-time, "King's Shield" -> kings-shield)."""
+    s = "".join(c for c in name.lower().replace(" ", "-") if c.isalnum() or c == "-")
+    return "-".join(w for w in s.split("-") if w)
 
 
 def load(path):
@@ -184,7 +197,7 @@ class Rig:
                     top = max([r["z"] for r in self.rest[view].values()] + [0.0])
                     self.rest[view]["pose"] = dict(drawing=None, z=float(top + 1), x=float(x), y=float(y), rot=0.0, sx=1.0, sy=1.0, new=True)
         for name, move in spec.MOVES.items():
-            aid = name.lower().replace(" ", "-")
+            aid = slug(name)
             poses = sorted(move["poses"], key=lambda p: p[0])
             if poses[0][0] != 0: sys.exit(f"{name}: the first pose must be at tick 0")
             calls = []
@@ -235,7 +248,7 @@ class Rig:
         self.s.render(view=view, animation=animation, tick=tick, scale=scale, background="none", png=p)
         im = Image.open(p).convert("RGBA").copy(); os.remove(p); return im
 
-    def check(self, names=("attack", "hit", "faint")):
+    def check(self, names=STANDARD):
         """Every tick where a pose changes, in the new animations: what is wrong, as lines of text."""
         wrong = []
         anims = [None] + [a for a in self.s.overview()["animations"] if a["name"].lower() in names]
@@ -303,7 +316,7 @@ class Rig:
                     n = pieces(im)
                     if n > pieces0 + allowance(t): wrong.append(f'{a["name"]} {view} t{t}: {n} separate pieces (at rest {pieces0}): a part has come loose')
                 first = self.frame(view, a["id"], 0)
-                if not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
+                if not m.get("looping") and not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
                 if not a["name"].lower().startswith("faint") and not m.get("looping") and last is not None:
                     end = self.frame(view, a["id"], m["length"] - 1)
                     if not same(end): wrong.append(f'{a["name"]} {view}: does not end on the Idle\'s rest pose')

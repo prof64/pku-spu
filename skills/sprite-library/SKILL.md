@@ -1,6 +1,6 @@
 ---
 name: sprite-library
-description: Bring Pokémon battle sprites in the pku-spu sprite library up to the owner's approved bar and file them - every pixel lit with the right material, new moves (Attack, Hit, Faint) whose new poses an image model draws from the sprite itself, its looks (shiny, female, eyes closed), review through the owner's queue, and filing. Use for lighting or animating library sprites, drawing a new whole-body pose for a sprite, redoing a sprite the owner sent back, or running any of that across a generation with agents.
+description: Bring Pokémon battle sprites in the pku-spu sprite library up to the owner's approved bar and file them - every pixel lit with the right material, its animations (Attack, Special, Hit, Faint, Sleep, and moves of its own) whose new poses an image model draws from the sprite itself, its looks (shiny, female, eyes closed), review through the owner's queue, and filing. Use for lighting or animating library sprites, drawing a new whole-body pose for a sprite, redoing a sprite the owner sent back, or running any of that across a generation with agents.
 ---
 
 # The sprite library
@@ -29,7 +29,7 @@ through Smeargle (its engine: the `smeargle` command, or these tools, which use 
 | Task | Read |
 |---|---|
 | Light a sprite (what every pixel is made of) | [references/lighting.md](references/lighting.md) |
-| Give a sprite moves, redo its moves, draw a new pose | [references/moves.md](references/moves.md) |
+| Give a sprite its animations (Attack, Special, Hit, Faint, Sleep, a move of its own), redo them, draw a new pose | [references/moves.md](references/moves.md); the set itself: `docs/animations.md` |
 | Send sprites to the owner, read the answer, file them | [references/review.md](references/review.md) |
 | A line, a section or a generation at once, with agents | [references/agents.md](references/agents.md) |
 | What approved and rejected work looks like | [examples/README.md](examples/README.md) |
