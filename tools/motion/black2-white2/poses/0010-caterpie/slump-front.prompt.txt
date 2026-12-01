@@ -1,0 +1,18 @@
+Input: the art's own parts sagging (Faint, tick 26 before the slump: head dropped 7 pixels, chest squashed to 0.78, eye shut), rendered at rest size; the antenna is the art's own and the edits kept it pixel for pixel (checked).
+
+=== slump3-front
+Input 1 is a pixel-art battle sprite of Caterpie in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: it is fainting, its body sagging under its own weight: redraw the squashed cream underside and green body below its head as a natural soft crumpled sag, its segments pressed together; open its mouth a little (a small dark open mouth at the bottom front of the light green snout, image-left). Keep its head, its shut eye and its red forked antenna exactly as they are.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+=== slump4-front
+Input 1 is a pixel-art battle sprite of Caterpie in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: lower its raised tail: the tail droops limp and lies along the ground to image-right, its pale cream tip resting on the ground. Keep its head, its shut eye, its red forked antenna and its body exactly as they are.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+

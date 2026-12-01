@@ -1,0 +1,2 @@
+The knocked-out pose without its antenna (down-back's last edit), squashed about its bottom middle to 1.04 x 0.86 for the landing; then the art's own antenna put back unsquashed. Then the antenna this edit removed was put back as the art's own antenna, pixel for pixel, where it sits on the art's head at rest (antenna.py in the working folder: the drawn head is found by matching the art's head; in front the whole antenna is drawn over the head, from behind only what shows above the head at rest), so it keeps its size and shape in every frame.
+

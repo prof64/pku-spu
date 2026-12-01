@@ -8,12 +8,6 @@
       "name": "Charizard",
       "file": "black2-white2/0006-charizard.spu",
       "note": "Faint redone: slumps, then collapses flat. New: Fall Asleep and Wake Up, so it no longer just drops into sleep."
-    },
-    {
-      "id": "black2-white2/0010-caterpie",
-      "name": "Caterpie",
-      "file": "black2-white2/0010-caterpie.spu",
-      "note": "The red antenna now keeps its shape in Attack and Faint. New: Fall Asleep and Wake Up."
     }
   ],
   "note": "Redone to your notes, with Fall Asleep and Wake Up (in the picker)."

@@ -17,14 +17,6 @@
    "batch": "gen1-part1",
    "file": "gen1-part1/black2-white2/0006-charizard.spu",
    "thumb": "gen1-part1/thumbs/black2-white2/0006-charizard.png"
-  },
-  {
-   "id": "black2-white2/0010-caterpie",
-   "name": "Caterpie",
-   "game": "Pokémon Black 2 & White 2",
-   "batch": "gen1-part1",
-   "file": "gen1-part1/black2-white2/0010-caterpie.spu",
-   "thumb": "gen1-part1/thumbs/black2-white2/0010-caterpie.png"
   }
  ]
 }
