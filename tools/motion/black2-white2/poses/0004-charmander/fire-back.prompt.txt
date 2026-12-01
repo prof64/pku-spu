@@ -1,0 +1,8 @@
+Input 1 is a pixel-art battle sprite of Charmander in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: Charmander breathes a stream of fire at the foe (do NOT draw the fire), seen from behind: lean its whole body forward toward image-right in a braced lunge, thrust its head forward and a little down toward image-right, and open its jaws as wide as they go (the inside of the mouth dark red); pull both small arms back along its sides; bend the near knee forward and stretch the other leg back so its feet are planted wide apart. The tail stays behind it at image-left, with nothing on its tip.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+--- Input 1 was the sprite at rest drawn without its tail flame (tools/pose.py rest on a copy of the sprite whose flame drawings were cleared): the flame keeps flickering on its own part, set on the drawn tail's tip. Kept: the first of two answers (the second turned toward us with a white belly); three fresh drawings stood more upright.

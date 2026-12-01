@@ -1,0 +1,16 @@
+Asset: one complete pixel-art battle sprite of Wartortle, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Wartortle in a NEW POSE: fast asleep, curled up on the ground, seen from behind: it lies on its belly, its body low and rounded, much wider than tall. We see the dome of its shell on its back, painted as in Input 1 with its pale rim; its head rests on its folded arms at image-right, beyond the shell, its two feathery ears relaxed; its legs are tucked in, and its big fluffy curled tail curls up beside it at image-left, nearest to us. Its body rests flat on the ground: nothing under it. Paint it exactly as Input 1 is painted. Its head is exactly as large as in Input 1.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+Note: candidate 1 of 4 kept. Its shell's tan (9, 10) recolored to the shell's mauve (6), its cream rim (8) to the rim lavender (3), and the broad dark-brown areas of the shell (7 in 2x2 blocks) to mauve, keeping the one-pixel seams in 7: drawn dark, the lower half of the shell lit nearly black.

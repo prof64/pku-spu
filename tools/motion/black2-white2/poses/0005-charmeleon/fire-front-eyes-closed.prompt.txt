@@ -1,0 +1,1 @@
+Not drawn by the image model: fire-front.png with the eye of the sprite's own "Eyes closed" look (its drawing atama-eyes-closed, rows -2 to 1, pixel for pixel) put over its open eye. The edit kept the art's eye exactly (moved with the head), so the closed eye fits it.

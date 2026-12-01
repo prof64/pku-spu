@@ -1,0 +1,14 @@
+Asset: one complete pixel-art battle sprite of Charmander, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Charmander in a NEW POSE: fast ASLEEP, curled up on the ground: it lies on its belly with its body hunched into a low rounded loaf, wider than tall, its legs folded under it; its big head (the same shape and size as in Input 1, facing image-left) is lowered at image-left with its chin resting on its two small folded arms on the ground; both eyes peacefully shut, each a short dark curved line where its eyes are in Input 1; its mouth closed in a small, calm, contented smile; its tail lies along the ground behind it at image-right and curves up at the end exactly as in Input 1, its rounded tip pointing up at the upper right. The tail ends in a plain rounded tip of the same orange as the rest of the tail, with nothing on it.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+--- Input 1 was the sprite at rest drawn without its tail flame (the flame keeps flickering on its own part, burning low, set on the curled-up tail's tip). Kept: the third of four answers; earlier rounds that wrapped the tail round its front hid the flame behind the body.

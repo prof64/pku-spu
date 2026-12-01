@@ -1,0 +1,8 @@
+Input 1 is a pixel-art battle sprite of Wartortle in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: it draws in a deep breath to gather water for a Water Gun: its cheeks puff out round and full, its mouth clamped shut, both eyes squeezed shut with effort, its head tipped back a little.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+Note: edit 1 of 2 kept, made from the sprite at rest. The pixels it changed on the head, outside the eye strip, were moved onto the head's own drawing (atama-puff, at x -14, y -18); its eye strip is eyes-strain-front. A fang pixel (2) given the fang's white (1). An edit that also leaned the body back swelled the head and was dropped.
