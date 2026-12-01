@@ -7,14 +7,14 @@
       "id": "black2-white2/0001-bulbasaur",
       "name": "Bulbasaur",
       "file": "black2-white2/0001-bulbasaur.spu",
-      "note": "Special and Sleep now made from its own art, so it looks like itself. Hit: a pained face, no smile."
+      "note": "Its face now acts in Attack and Special. New: Fall Asleep and Wake Up."
     },
     {
       "id": "black2-white2/0018-pidgeot",
       "name": "Pidgeot",
       "file": "black2-white2/0018-pidgeot.spu",
-      "note": "Sleep redone at its own size: head tucked in, no fatter."
+      "note": "Faint: now lies flat on the ground. New: Fall Asleep and Wake Up."
     }
   ],
-  "note": "Redone to your notes; Pikachu and Gengar are filed."
+  "note": "Redone to your notes, and the first sprites with Fall Asleep and Wake Up (in the picker)."
 }
