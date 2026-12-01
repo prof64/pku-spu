@@ -1,0 +1,15 @@
+# pose.py edit of the sprite at rest (pose.py rest, back), candidate 2:
+Input 1 is a pixel-art battle sprite of Beedrill in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: it is fainting and has started to fall: both white drill stingers dangle limply, hanging straight down below its body; its head sags forward and down; its long antennae droop down; its thin black legs hang limp; its striped abdomen hangs straight down beneath it, the tail stinger pointing at the ground. The wings stay where they are.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+# then pose.py edit of that drawing, candidate 2 (this file's PNG):
+Input 1 is a pixel-art battle sprite of Beedrill in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: its wings give out: its four wings now hang limply down and back from its shoulders, drooping toward the ground behind and below its body (toward image-left and down), crumpled, instead of standing up, so more of its yellow back and striped abdomen shows; its head sags a little lower. Everything else stays exactly as it is: the dangling drill stingers, the abdomen, the legs.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.

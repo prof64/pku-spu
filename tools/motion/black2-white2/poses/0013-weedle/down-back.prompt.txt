@@ -1,0 +1,17 @@
+Asset: one complete pixel-art battle sprite of Weedle, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Weedle in a NEW POSE: Fainted, knocked out cold, seen from behind: it lies collapsed flat on the ground, limp. Its segmented brown body lies stretched out in a long low line along the ground from the tail on the left to the head on the right, every segment resting on the ground with its round pink feet splayed out. Its head lies on the ground at the right end, flopped over onto its side, the gray-white horn tipped over to the right along the ground, the pink nose at the bottom. The gray-white tail stinger lies flat on the ground at the left end. Nothing is raised; it is not curled up and not asleep.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+---
+Chosen: candidate 2 of 4 (draw, like down-front). Then by hand: the horn shortened along its own axis to the art's length (scale 0.8).

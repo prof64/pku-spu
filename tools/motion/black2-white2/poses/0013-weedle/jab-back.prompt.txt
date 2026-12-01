@@ -1,0 +1,17 @@
+Asset: one complete pixel-art battle sprite of Weedle, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Weedle in a NEW POSE: Poison Sting, the instant of the strike, seen from behind. It lunges at the foe on the right: its head is thrust far forward to the right and bowed down, tipped forward so the sharp gray-white horn on top of its head points straight out to the right at the foe like a spear; we see the back of its round head and the pink nose at its front, pointing down. Behind the head its segmented brown body is stretched out long and low to the left along the ground, the round pink feet touching the ground, and the last segment with the gray-white tail stinger is raised up at the left end. The head stays exactly as large as in Input 1.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+---
+Chosen: candidate 3 of 4 (draw, like jab-front). Then by hand: the horn, drawn too long, shortened along its own axis toward its base to the art's length (tools: a scale of the drawing's own horn pixels by 0.7 along the horn).

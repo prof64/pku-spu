@@ -1,0 +1,1 @@
+Not drawn by the image model: rear-front.png with the sprite's own "Eyes closed" look put over its open eyes by hand, pixel for pixel: each eye's highlight and pupil become skin above a short dark line, as the art's closed eyes (head-eyes-closed) draw them.

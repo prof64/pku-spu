@@ -1,0 +1,15 @@
+# pose.py draw, back, --like down-front.png, candidate 3, snapped again at its own size: pose.py snap ... --ref down-back.ref.png --cell 18
+Asset: one complete pixel-art battle sprite of Beedrill, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Beedrill in a NEW POSE: it has FAINTED: it has crashed to the ground and lies sprawled there knocked out cold, its whole body on the ground, much wider than tall, seen from behind at three-quarters: its head lies on the ground at image-right, tilted, the back of its head toward us; its two big white drill stingers have flopped onto the ground, splayed out limp in front of it at image-right. Its four wings are crumpled and splayed out flat against the ground on both sides, not raised; we see its yellow back between them. Its striped yellow-and-black abdomen lies on the ground stretching toward image-left, the yellow tail stinger resting on the ground. Its thin black legs stick out limp and crooked, and its long antennae lie flat on the ground.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.

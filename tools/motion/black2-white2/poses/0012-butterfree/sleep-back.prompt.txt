@@ -1,0 +1,29 @@
+Asset: one complete pixel-art battle sprite of Butterfree, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the back battle view: the creature seen from behind at three-quarters, facing image-right), enlarged 8 times: every 8x8 block is one sprite pixel. Input 1 has empty magenta room around the creature: use it for whatever the new pose reaches out with; the creature itself stays exactly as large as in Input 1. It defines the creature's design, colors, outline, shading and pixel density.
+
+Input 2 shows the same pose already drawn from the other side. Match its pose exactly: the same limbs, head, ears and tail in the same places, seen from this camera.
+
+Redraw the same Butterfree in a NEW POSE: ASLEEP, settled on the ground like a resting butterfly, seen from behind. It has landed and sits low on the ground: its round purple body rests on the ground, its little blue feet folded under it. Both pairs of wings are folded shut and held together straight up above its back, pressed flat against each other the way a resting butterfly holds them: a tall white wing shape with its black veins and black markings rises above its body, seen from behind and the side. Its head, at image-right, is bowed a little; its two thin black antennae relaxed, drooping forward toward image-right. Its head and body exactly as large as in Input 1.
+Keep the camera of Input 1 (the back battle view: the creature seen from behind at three-quarters, facing image-right). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+(drawn with tools/pose.py draw's prompt and snapping, the reference with 8,12,8,4 sprite pixels of magenta room left, top, right, bottom)
+
+Note: candidate 3 of 4 kept (drawn with --like sleep-front.png; the art's width, wings folded up, head at image-right).
+
+Then edited with tools/pose.py edit (edit 2 of 2 kept), to droop the antennae and bow the head a little (the first drawing looked awake):
+
+Input 1 is a pixel-art battle sprite of Butterfree in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: it is dozing off: its head, at image-right, is bowed forward and down, tipped low toward the ground, the same size and shape; its two thin black antennae hang limp, drooping forward and down until their tips nearly touch the ground. The folded wings, the body and the feet stay exactly as they are.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+Note: the edit changed only the head and the antennae; the wings, body and feet are as drawn.
