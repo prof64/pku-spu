@@ -1,0 +1,68 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "Gen 1, first ten",
+  "sprites": [
+    {
+      "id": "black2-white2/0002-ivysaur",
+      "name": "Ivysaur",
+      "file": "black2-white2/0002-ivysaur.spu",
+      "note": "Attack: Vine Whip. Special: its bud bursts open. Faint and Sleep new; Hit's face no longer smiles."
+    },
+    {
+      "id": "black2-white2/0003-venusaur",
+      "name": "Venusaur",
+      "file": "black2-white2/0003-venusaur.spu",
+      "note": "Attack: rears up and crashes down. Special: Solar Beam. Faint redone; Hit's face fixed; Sleep new."
+    },
+    {
+      "id": "black2-white2/0004-charmander",
+      "name": "Charmander",
+      "file": "black2-white2/0004-charmander.spu",
+      "note": "New: Special (Flamethrower) and Sleep. Attack, Hit, Faint as approved."
+    },
+    {
+      "id": "black2-white2/0005-charmeleon",
+      "name": "Charmeleon",
+      "file": "black2-white2/0005-charmeleon.spu",
+      "note": "Special: a deep breath, then jaws wide. Faint redone; Sleep new; Attack kept."
+    },
+    {
+      "id": "black2-white2/0006-charizard",
+      "name": "Charizard",
+      "file": "black2-white2/0006-charizard.spu",
+      "note": "New: Special (Flamethrower) and Sleep. Attack, Hit, Faint as approved."
+    },
+    {
+      "id": "black2-white2/0007-squirtle",
+      "name": "Squirtle",
+      "file": "black2-white2/0007-squirtle.spu",
+      "note": "Attack: Tackle. Special: Water Gun. Faint redone; Hit's face fixed; Sleep new."
+    },
+    {
+      "id": "black2-white2/0008-wartortle",
+      "name": "Wartortle",
+      "file": "black2-white2/0008-wartortle.spu",
+      "note": "Attack: Skull Bash. Special: Water Gun. Faint redone (no longer tips over rigid); Sleep new."
+    },
+    {
+      "id": "black2-white2/0009-blastoise",
+      "name": "Blastoise",
+      "file": "black2-white2/0009-blastoise.spu",
+      "note": "Attack: Skull Bash. Special: its cannon aims and fires. Faint redone; Sleep new."
+    },
+    {
+      "id": "black2-white2/0010-caterpie",
+      "name": "Caterpie",
+      "file": "black2-white2/0010-caterpie.spu",
+      "note": "Attack: a long lunge. Special: String Shot. Faint redone; Sleep: curled up."
+    },
+    {
+      "id": "black2-white2/0011-metapod",
+      "name": "Metapod",
+      "file": "black2-white2/0011-metapod.spu",
+      "note": "Special: Harden. Faint: tips over and rocks to a stop. Sleep new; Attack kept."
+    }
+  ],
+  "note": "All six animations for #002 to #011. Picker: Attack, Special, Hit, Faint, Sleep."
+}
