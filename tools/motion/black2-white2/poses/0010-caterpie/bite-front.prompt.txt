@@ -1,0 +1,34 @@
+=== lunge-front
+Asset: one complete pixel-art battle sprite of Caterpie, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Caterpie in a NEW POSE: ATTACKING: it lunges at the foe to tackle and bite. Its whole body stretches out long and low toward image-left, leaning far forward and down: its big round head is thrust out ahead at the front, low, at image-left, its eye open and fierce, its small mouth wide open to bite; the red forked antenna on its head is swept back by the speed. Behind the head its segmented body stretches out straight and long close to the ground, its cream underside along the ground, and its tail stretches out straight behind it at image-right, pushing off the ground.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+=== lungebite-front
+Input 1 is a pixel-art battle sprite of Caterpie in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: open its mouth wide to bite: the small mouth at the bottom front of its light green snout (image-left) becomes a wide-open mouth, dark inside with a red tongue, about 4 pixels wide and 3 tall, with a black outline.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+The open mouth this edit drew was carried onto the antenna-free lunge (transplant.py).
+
+=== lunge-noant-front
+Input 1 is a pixel-art battle sprite of Caterpie in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: remove the red forked antenna from its head completely, every red, orange and yellow pixel of it and its dark outline: where it was, draw the top of its head as plain smooth green skin with the dark outline, like the rest of its head. Change nothing else.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+Then the antenna this edit removed was put back as the art's own antenna, pixel for pixel, where it sits on the art's head at rest (antenna.py in the working folder: the drawn head is found by matching the art's head; in front the whole antenna is drawn over the head, from behind only what shows above the head at rest), so it keeps its size and shape in every frame.
+

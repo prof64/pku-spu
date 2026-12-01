@@ -1,0 +1,24 @@
+=== sleep4-front
+Asset: one complete pixel-art battle sprite of Caterpie, in the exact style of Pokémon Black 2 / White 2 battle sprites.
+
+Input 1 is the original sprite (the front battle view: the creature seen at three-quarters, facing image-left), enlarged 8 times: every 8x8 block is one sprite pixel. It defines the creature's design, colors, outline, shading and pixel density.
+
+Redraw the same Caterpie in a NEW POSE: ASLEEP, curled up on the ground. It lies on its belly with its body bent into a curled crescent, like a sleeping kitten: its big round head is lowered at image-left with its chin resting on the ground, exactly the head of Input 1 (the same size, the light green snout, the red forked antenna lying relaxed on top). Its big eye is peacefully shut: the pale cream ring with a calm dark curved line across it, no pupil; mouth closed. Behind the head its short segmented body curves back to image-right and bends around toward the viewer, and the tail curls forward along the ground beside the body so its pale cream tip rests on the ground near the head. The tail lies at the same ground level as the body, never under it: the body's whole underside touches the ground. The pose is wider than tall.
+Keep the camera of Input 1 (the front battle view: the creature seen at three-quarters, facing image-left). Keep the creature's size: the head and body are as many sprite pixels across as in Input 1.
+
+PRESERVE: every marking, color and shape of the design in Input 1, its dark outline, and its shading with the light coming from the upper left.
+
+DRAWING CRAFT: a uniform grid of sprite pixels, each shown as a crisp 8x8 block. A confident 1-pixel dark outline, deliberate stair steps, flat color clusters, only colors taken from Input 1. No blur, no antialiasing, no gradients, no dithering, no mixed pixel sizes, no smooth curves.
+
+OUTPUT: only the one sprite on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no ground line, no frame, no effects.
+
+=== sleep-noant-front
+Input 1 is a pixel-art battle sprite of Caterpie in the exact style of Pokémon Black 2 / White 2, enlarged 8 times: every 8x8 block is one sprite pixel.
+
+Change ONLY this: remove the red forked antenna from its head completely, every red, orange and yellow pixel of it and its dark outline: where it was, draw the top of its head as plain smooth green skin with the dark outline, like the rest of its head. Change nothing else.
+Keep every other sprite pixel of Input 1 exactly as it is: the same pose, the same size, the same colors, the same outline. Do not redraw, move, shade or clean up anything else.
+
+OUTPUT: only the one sprite, enlarged 8 times like Input 1, on a solid flat magenta (#FF00FF) background, with a margin. No text, no shadow, no frame.
+
+Then the antenna this edit removed was put back as the art's own antenna, pixel for pixel, where it sits on the art's head at rest (antenna.py in the working folder: the drawn head is found by matching the art's head; in front the whole antenna is drawn over the head, from behind only what shows above the head at rest), so it keeps its size and shape in every frame.
+

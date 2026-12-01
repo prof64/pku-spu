@@ -12,8 +12,7 @@
     {
       "id": "black2-white2/0010-caterpie",
       "name": "Caterpie",
-      "file": "black2-white2/0010-caterpie.spu",
-      "note": "The red antenna now keeps its shape in Attack and Faint. New: Fall Asleep and Wake Up."
+      "file": "black2-white2/0010-caterpie.spu"
     }
   ],
   "note": "Redone to your notes, with Fall Asleep and Wake Up (in the picker)."
