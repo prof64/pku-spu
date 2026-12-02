@@ -55,6 +55,8 @@ written down as a small Python file in tools/motion/<collection>/:
            A move in parts: dict(way_in=dict(length, poses, cues), loop=dict(...), way_out=dict(...)): joined
            into one timeline whose loop is the middle part (Sleep: falling asleep, breathing, waking up).
   RETIRE   [animation ids] the sprite had and this file replaces: taken out when it is built.
+  CUES     {animation id: [(tick, "strike"), ...]}: cues for animations this file keeps rather than builds
+           (an approved Attack that is already in the sprite); a built move takes its cues from MOVES.
            Each pose is held from its tick to the next one (Gen 5 moves in held poses). A pose is
            {group or "all": dict(f=, d=, turn=, sx=, sy=, x=, y=, rot=), swap name: state}:
              f     pixels toward the foe            d     pixels down (negative: up)
@@ -277,6 +279,9 @@ class Rig:
                     calls.append(dict(tool="set_cues", args=dict(animation=aid, view=view, cues=cues)))
             self.s.batch(intent=f"{name}: {move.get('what', 'a new animation')}", calls=calls)
             print(f"  {name}: {move['length']} ticks, {len(poses)} poses")
+        kept = [dict(tool="set_cues", args=dict(animation=aid, view=view, cues=[[int(t), str(c)] for t, c in sorted(cues)]))
+                for aid, cues in getattr(spec, "CUES", {}).items() for view in self.views]
+        if kept: self.s.batch(intent="cues on the animations this sprite keeps", calls=kept)
         return self
 
     def feet(self, view):
