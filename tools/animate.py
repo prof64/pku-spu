@@ -49,6 +49,12 @@ written down as a small Python file in tools/motion/<collection>/:
            the look changes something the pose shows (Pikachu's female tail, closed eyes). PNG paths are relative
            to the motion file; the PNGs hold the sprite's own palette colors.
   MOVES    {"Attack": dict(length=54, loop=False, poses=[(tick, pose), ...]), ...}
+           loop=(from, to): the ticks it repeats while held (docs/animations.md; the SPU spec's "Playing
+           animations"); True: all of it; none: a one-shot. A faint holds on its last pose unless told otherwise.
+           cues=[(tick, "strike")]: named moments a game times its logic by (strike, release, down).
+           A move in parts: dict(way_in=dict(length, poses, cues), loop=dict(...), way_out=dict(...)): joined
+           into one timeline whose loop is the middle part (Sleep: falling asleep, breathing, waking up).
+  RETIRE   [animation ids] the sprite had and this file replaces: taken out when it is built.
            Each pose is held from its tick to the next one (Gen 5 moves in held poses). A pose is
            {group or "all": dict(f=, d=, turn=, sx=, sy=, x=, y=, rot=), swap name: state}:
              f     pixels toward the foe            d     pixels down (negative: up)
@@ -79,7 +85,7 @@ FOE = dict(front=(-1.0, 0.4), back=(1.0, -0.4))
 BASE = dict(f=0, d=0, turn=0, sx=1.0, sy=1.0, x=0, y=0, rot=0)
 
 
-STANDARD = ("attack", "special", "hit", "faint", "sleep", "fall asleep", "wake up")
+STANDARD = ("attack", "special", "hit", "faint", "sleep")
 
 
 def slug(name):
@@ -87,6 +93,25 @@ def slug(name):
     PokeAPI names moves ("Roar of Time" -> roar-of-time, "King's Shield" -> kings-shield)."""
     s = "".join(c for c in name.lower().replace(" ", "-") if c.isalnum() or c == "-")
     return "-".join(w for w in s.split("-") if w)
+
+
+def joined(name, move):
+    """A move given in parts (way_in, loop, way_out: each with its length, poses and cues) as one timeline whose
+    loop section is the middle part; any other move as it is."""
+    if not any(k in move for k in ("way_in", "way_out")) or not isinstance(move.get("loop"), dict):
+        return move
+    out = {k: v for k, v in move.items() if k not in ("way_in", "loop", "way_out")}
+    poses, cues, at, loop = [], [], 0, None
+    for part in ("way_in", "loop", "way_out"):
+        p = move.get(part)
+        if not p: continue
+        if part == "loop": loop = [at, at + p["length"]]
+        poses += [(at + t, pose) for t, pose in p["poses"]]
+        cues += [(at + t, c) for t, c in p.get("cues", [])]
+        at += p["length"]
+    if loop is None: sys.exit(f"{name}: a move in parts needs its loop part")
+    out.update(length=at, poses=poses, loop=loop, cues=cues + list(move.get("cues", [])))
+    return out
 
 
 def load(path):
@@ -200,13 +225,24 @@ class Rig:
                     x, y = self.feet(view)
                     top = max([r["z"] for r in self.rest[view].values()] + [0.0])
                     self.rest[view]["pose"] = dict(drawing=None, z=float(top + 1), x=float(x), y=float(y), rot=0.0, sx=1.0, sy=1.0, new=True)
+        # animations the motion file has replaced (RETIRE = [ids]) are taken out
+        retire = [dict(tool="remove_animation", args=dict(animation=aid)) for aid in getattr(spec, "RETIRE", []) if aid in have]
+        if retire: self.s.batch(intent="take out animations this sprite no longer has", calls=retire)
         for name, move in spec.MOVES.items():
             aid = slug(name)
+            move = joined(name, move)
             poses = sorted(move["poses"], key=lambda p: p[0])
             if poses[0][0] != 0: sys.exit(f"{name}: the first pose must be at tick 0")
+            # the loop section: as given; a faint holds on its last pose; otherwise none
+            loop = move.get("loop")
+            if loop is True: loop = [0, move["length"]]
+            elif isinstance(loop, (tuple, list)): loop = [int(loop[0]), int(loop[1])]
+            elif aid == "faint": loop = [move["length"] - 1, move["length"]]
+            else: loop = False
             calls = []
             if aid in have: calls.append(dict(tool="remove_animation", args=dict(animation=aid)))
-            calls.append(dict(tool="add_animation", args=dict(id=aid, name=name, length=move["length"], looping=bool(move.get("loop")))))
+            calls.append(dict(tool="add_animation", args=dict(id=aid, name=name, length=move["length"], loop=loop)))
+            cues = [[int(t), str(c)] for t, c in sorted(move.get("cues", []))]
             for view in self.views:
                 solved = [(t, self.solve(spec, view, p)) for t, p in poses]
                 for part, r in self.rest[view].items():
@@ -236,6 +272,9 @@ class Rig:
                         for prop, track in (("x", "x"), ("y", "y"), ("rot", "rotation"), ("sx", "scaleX"), ("sy", "scaleY")):
                             args[track] = [[t, v, "step"] for t, v in keys(prop)]
                     calls.append(dict(tool="set_track", args=args))
+            if cues:
+                for view in self.views:
+                    calls.append(dict(tool="set_cues", args=dict(animation=aid, view=view, cues=cues)))
             self.s.batch(intent=f"{name}: {move.get('what', 'a new animation')}", calls=calls)
             print(f"  {name}: {move['length']} ticks, {len(poses)} poses")
         return self
@@ -319,24 +358,14 @@ class Rig:
                     if box[3] > floor + 12: wrong.append(f'{a["name"]} {view} t{t}: {box[3] - floor} px below the floor')
                     n = pieces(im)
                     if n > pieces0 + allowance(t): wrong.append(f'{a["name"]} {view} t{t}: {n} separate pieces (at rest {pieces0}): a part has come loose')
-                # Idle is the hub: every animation starts on its rest pose and the moves end on it, so a game can
-                # cut between any of them through Idle. Sleep is a state of its own: Fall Asleep ends on its first
-                # frame and Wake Up starts there (docs/animations.md).
-                name = a["name"].lower()
-                sleep = next((x for x in self.s.overview()["animations"] if x["name"].lower() == "sleep"), None)
-                like = lambda im, ref: im.size == ref.size and sum(1 for p, q in zip(im.tobytes()[3::4], ref.tobytes()[3::4]) if (p > 0) != (q > 0)) <= 0.1 * max(1, sum(1 for v in ref.getchannel("A").tobytes() if v))
-                asleep = self.frame(view, sleep["id"], 0) if sleep else None
+                # Every animation starts in the Idle's rest pose, and every one that ends finishes in it (a loop that
+                # runs to the end, as a faint's hold, never ends), so moving between them never jumps.
+                loop = m.get("loop")
                 first = self.frame(view, a["id"], 0)
-                if name == "wake up":
-                    if asleep is None: wrong.append(f'{a["name"]}: there is no Sleep to wake from')
-                    elif not like(first, asleep): wrong.append(f'{a["name"]} {view}: does not start on Sleep\'s first frame')
-                elif not m.get("looping") and not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
-                if not name.startswith("faint") and not m.get("looping") and last is not None:
+                if not same(first): wrong.append(f'{a["name"]} {view}: does not start on the Idle\'s rest pose')
+                if (not loop or loop[1] < m["length"]) and last is not None:
                     end = self.frame(view, a["id"], m["length"] - 1)
-                    if name == "fall asleep":
-                        if asleep is None: wrong.append(f'{a["name"]}: there is no Sleep to fall into')
-                        elif not like(end, asleep): wrong.append(f'{a["name"]} {view}: does not end on Sleep\'s first frame')
-                    elif not same(end): wrong.append(f'{a["name"]} {view}: does not end on the Idle\'s rest pose')
+                    if not same(end): wrong.append(f'{a["name"]} {view}: does not end on the Idle\'s rest pose')
         return wrong
 
     def sheet(self, name, out, lit=None, count=8, scale=3):

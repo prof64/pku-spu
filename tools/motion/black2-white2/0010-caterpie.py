@@ -355,3 +355,8 @@ MOVES = {
         (41, SHUT),
         (43, REST)]),
 }
+
+# Sleep is one animation in three parts: falling asleep, breathing (its loop, repeated while it sleeps), waking up
+MOVES["Sleep"] = dict(what="falls asleep, breathes while it sleeps, wakes up",
+                      way_in=MOVES.pop("Fall Asleep"), loop=MOVES.pop("Sleep"), way_out=MOVES.pop("Wake Up"))
+RETIRE = ["fall-asleep", "wake-up"]   # now the way in and the way out of Sleep
