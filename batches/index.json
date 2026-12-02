@@ -17,6 +17,86 @@
    "batch": "gen1-part1",
    "file": "gen1-part1/black2-white2/0006-charizard.spu",
    "thumb": "gen1-part1/thumbs/black2-white2/0006-charizard.png"
+  },
+  {
+   "id": "black2-white2/0016-pidgey",
+   "name": "Pidgey",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0016-pidgey.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0016-pidgey.png"
+  },
+  {
+   "id": "black2-white2/0017-pidgeotto",
+   "name": "Pidgeotto",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0017-pidgeotto.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0017-pidgeotto.png"
+  },
+  {
+   "id": "black2-white2/0019-rattata",
+   "name": "Rattata",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0019-rattata.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0019-rattata.png"
+  },
+  {
+   "id": "black2-white2/0020-raticate",
+   "name": "Raticate",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0020-raticate.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0020-raticate.png"
+  },
+  {
+   "id": "black2-white2/0021-spearow",
+   "name": "Spearow",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0021-spearow.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0021-spearow.png"
+  },
+  {
+   "id": "black2-white2/0022-fearow",
+   "name": "Fearow",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0022-fearow.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0022-fearow.png"
+  },
+  {
+   "id": "black2-white2/0023-ekans",
+   "name": "Ekans",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0023-ekans.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0023-ekans.png"
+  },
+  {
+   "id": "black2-white2/0024-arbok",
+   "name": "Arbok",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0024-arbok.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0024-arbok.png"
+  },
+  {
+   "id": "black2-white2/0026-raichu",
+   "name": "Raichu",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0026-raichu.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0026-raichu.png"
+  },
+  {
+   "id": "black2-white2/0027-sandshrew",
+   "name": "Sandshrew",
+   "game": "Pokémon Black 2 & White 2",
+   "batch": "gen1-part2",
+   "file": "gen1-part2/black2-white2/0027-sandshrew.spu",
+   "thumb": "gen1-part2/thumbs/black2-white2/0027-sandshrew.png"
   }
  ]
 }
