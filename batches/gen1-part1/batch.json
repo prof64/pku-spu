@@ -7,8 +7,8 @@
       "id": "black2-white2/0006-charizard",
       "name": "Charizard",
       "file": "black2-white2/0006-charizard.spu",
-      "note": "Sleep: its own bulk again (round belly, thick body, wings folded), drawn from its art."
+      "note": "Sleep: its own bulk again, and one animation that lies down, breathes and gets up."
     }
   ],
-  "note": "Redone to your notes."
+  "note": "Redone to your notes. Sleep is now one animation: it falls asleep, breathes, then wakes up."
 }
