@@ -7,8 +7,8 @@
       "id": "black2-white2/0001-bulbasaur",
       "name": "Bulbasaur",
       "file": "black2-white2/0001-bulbasaur.spu",
-      "note": "Faint: its own proportions, the same pose front and back. Attack/Special face: eyes only narrow, nothing added."
+      "note": "Faint: its own proportions, the same pose front and back. Attack/Special face: eyes only narrow. Sleep: falls asleep, breathes, wakes."
     }
   ],
-  "note": "Redone to your notes."
+  "note": "Redone to your notes. Sleep is now one animation: it falls asleep, breathes, then wakes up."
 }
