@@ -1,4 +1,4 @@
-# Moves: Attack, Special, Hit, Faint, Sleep, Fall Asleep, Wake Up
+# Moves: Attack, Special, Hit, Faint, Sleep
 
 Every library sprite has the game's Idle and the same five more animations (`docs/animations.md`: what
 each is for, how a game picks one, and animations of a sprite's own moves, named after the move). They
@@ -19,33 +19,31 @@ Their pose drawings, with the prompts that made them, are in `tools/motion/black
 - **Attack**: the species' own strike, in three beats. Anticipation with the art's parts (a crouch:
   squash the torso, ears back, cheeks crackling). The strike: where the art cannot reach the pose
   (down on all fours, a leap with jaws wide open, a fist drawn back), a drawn whole-body pose moved
-  toward the foe; where it can, the parts themselves. Recovery back to rest. A breath or burst that is
+  toward the foe; where it can, the parts themselves. Recovery back to rest. The cue `strike` marks the tick
+  the blow lands. A breath or burst that is
   the creature's own (Ember) may be an effect part; an impact star where it lands may not.
 - **Special**: power gathered and released from where the species' moves come from (the mouth for a
   beam or breath, Pikachu's cheeks, a horn, the hands, the wings, Bulbasaur's bulb). Gathering: the body
   draws back and braces, parts flare, its own glowing parts brighten (a flame flares, cheeks crackle).
   Release: the firing pose (often drawn: mouth wide open, head thrust forward, wings swept), a small
   recoil, held about as long as a beam would play (10 to 20 ticks). Then back to rest. No beam, no
-  projectile: the game draws those.
+  projectile: the game draws those. The cue `release` marks the tick the power leaves it.
 - **Hit**: a flinch that reads: eyes squeezed shut (a small hand edit of the eye drawing), mouth open,
   the body knocked back, limbs and ears thrown; then back to rest. No flash.
 - **Faint**: the eyes shut, a sway or two, the knees give (squash), then a drawn SLUMP (sagging, head
-  hanging, eyes shut), then a drawn DOWN pose, landing with a small squash and settling; it holds to the
-  end. DOWN must read knocked out, not asleep: on its side or its belly, the face showing, eyes shut
+  hanging, eyes shut), then a drawn DOWN pose, landing with a small squash and settling; it holds there (the
+  tool loops its last pose; a long faint may loop a slow breath instead), with the cue `down` on the landing. DOWN must read knocked out, not asleep: on its side or its belly, the face showing, eyes shut
   tight, mouth open (a dog's tongue lolling), limbs and tail lying limp on the ground. A curled pose
   with closed eyes and a smile read as sleep and was sent back.
-- **Fall Asleep** and **Wake Up**: the bridges between rest and Sleep (`docs/animations.md`: Idle is the
-  hub; Sleep is reached and left only through these). Fall Asleep: eyes drooping shut, a nod or a sway, the
-  body sinking (squash), then the sleeping pose, settling with a small squash; it ends on Sleep's first
-  frame exactly. Wake Up: a stir in the sleeping pose, the body pushing up into the rest pose with its eyes
-  still shut, a blink open, maybe a small stretch or shake; it ends on rest. One in-between drawing (an
-  `edit` of the sleep pose: "lifting its head, eyes still shut") smooths either. 30 to 50 ticks each.
-  The owner, seeing Sleep without them: "is there any animation to sleeping or does it just happen?"
-- **Sleep**: a loop, in a drawn pose of the species asleep the way its kind sleeps: curled up or lying
-  down, a bird with its head tucked into its wing, a floater sunk low and drifting, a serpent coiled.
-  Eyes shut, peaceful (this is where the calm, curled pose belongs). It breathes: the whole pose rises
-  and falls a little (`sy` 0.97 to 1.0, held steps over 60 to 120 ticks); an ear or tail may twitch once.
-  Its own glow burns low. No "Zzz": the game draws that.
+- **Sleep**: one animation in three parts (MOVES `way_in`, `loop`, `way_out`; the tool joins them and marks
+  the loop). The way in: eyes drooping shut, a nod or a sway, the body sinking (squash), then the sleeping pose,
+  settling with a small squash. The loop: the species asleep the way its kind sleeps, drawn: curled up or lying
+  down, a bird with its head tucked into its wing, a floater sunk low and drifting, a serpent coiled; eyes shut,
+  peaceful (this is where the calm, curled pose belongs); it breathes (`sy` 0.97 to 1.0, held steps over 60 to 120
+  ticks; an ear or tail may twitch once); its own glow burns low; no "Zzz". The way out: a stir, the body pushing
+  up into the rest pose with its eyes still shut, a blink open, maybe a stretch or a shake; it ends on rest. One
+  in-between drawing (an `edit` of the sleep pose: "lifting its head, eyes still shut") smooths either way. The
+  owner, seeing a Sleep that just started: "is there any animation to sleeping or does it just happen?"
 
 Gen 5 style: held poses, each held 2 to 10 ticks; the fast part of a strike 3 to 6 ticks; no smooth
 tweening. Both views do the same move on the same ticks. Between two very different drawn poses, do not
