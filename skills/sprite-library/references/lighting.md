@@ -20,7 +20,7 @@ docstring of `tools/light.py` (the file format), and two finished files:
     python3 $L check 0011-metapod.spu
 
 In the file, `SOURCE = "sources/black2-white2/0011-metapod.spu"` (relative to the repository). For
-exact pixels: `smeargle call <file> read_picture '{"drawing":"<id>","view":"front"}'`;
+exact pixels: `smeargle call <file> read_picture '{"drawing":"<id>","view":"battle-front"}'`;
 `smeargle call <file> overview` lists views, drawings, palettes (normal and shiny) and looks.
 
 ## Deciding a material (the owner's rule)

@@ -81,8 +81,11 @@ def _client():
         sys.exit("The `smeargle` command is needed (Smeargle's engine): " + out.stderr.strip())
     mod = types.ModuleType("smeargle"); exec(out.stdout, mod.__dict__); return mod
 
+import views
+from views import BATTLE
 _smeargle = _client()
-Sprite, SmeargleError = _smeargle.Sprite, _smeargle.SmeargleError
+# Motion and lighting files call the two battle views front and back (tools/views.py).
+Sprite, SmeargleError = views.short_names(_smeargle.Sprite), _smeargle.SmeargleError
 FOE = dict(front=(-1.0, 0.4), back=(1.0, -0.4))
 BASE = dict(f=0, d=0, turn=0, sx=1.0, sy=1.0, x=0, y=0, rot=0)
 
@@ -128,7 +131,7 @@ class Rig:
         self.file = file
         self.s = Sprite(file, agent=os.environ.get("SMEARGLE_AGENT", "Claude Code"))
         o = self.s.overview()
-        self.views = [v["id"] for v in o["views"]]
+        self.views = [v["id"] for v in o["views"] if v["id"] in BATTLE]
         self.canvas = {v["id"]: v["canvas"] for v in o["views"]}
         idle = o["animations"][0]["id"]
         self.idle = idle
@@ -407,7 +410,7 @@ def draw(spec, out):
     if not parts and not drawings and not poses and not getattr(spec, "LIGHTING", None): return
     s = Sprite(out, agent=os.environ.get("SMEARGLE_AGENT", "Claude Code"))
     o = s.overview()
-    views = [v["id"] for v in o["views"]]
+    views = [v["id"] for v in o["views"] if v["id"] in BATTLE]
     have_parts = {p["id"] for p in o["parts"]}
     pal = [c.lower() for c in next((p for p in o["palettes"] if p["id"] == "normal"), o["palettes"][0])["colors"]]
     here = os.path.dirname(os.path.abspath(spec.__file__))

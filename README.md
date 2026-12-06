@@ -9,14 +9,41 @@ page.
 | --- | --- |
 | `black2-white2/`, `uranium/`, `insurgence/` | The library: finished sprites, each looked over before it was filed here. `index.json` lists them, `thumbs/` has a picture of each. |
 | `batches/` | Sprites made and waiting to be looked over, by batch. Smeargle shows them too, marked "In review". |
-| `sources/` | Where new sprites start: every sprite of Pokémon Black 2 & White 2 (750, as the game stores them), Pokémon Uranium (334) and Pokémon Insurgence (50), as parts and animation without lighting. `sources/index.json` lists them. |
-| `tools/` | `batch.py` (below); `light.py`, which lights a sprite from a small file in `tools/lighting/` saying what every pixel is made of; `animate.py`, which gives a sprite more animations (Attack, Hit, Faint) from a motion file in `tools/motion/`, written once for both views; and `pose.py`, which has an image model draw a pose the art does not have from the sprite itself, snapped to its own pixels and colors (kept in `tools/motion/<game>/poses/`). |
+| `sources/` | Where new sprites start: every sprite of Pokémon Black 2 & White 2 (750, as the game stores them), Pokémon Uranium (334) and Pokémon Insurgence (50), as parts and animation without lighting. `sources/index.json` lists them, `sources/thumbs/` has a picture of each. Smeargle shows the ones the library does not have yet, so every sprite is there with what it still lacks. |
+| `tools/` | `batch.py` (below, and `batch.py gaps`: what every sprite lacks); `light.py`, which lights a sprite from a small file in `tools/lighting/` saying what every pixel is made of; `animate.py`, which gives a sprite more animations (Attack, Hit, Faint) from a motion file in `tools/motion/`, written once for both views; and `pose.py`, which has an image model draw a pose the art does not have from the sprite itself, snapped to its own pixels and colors (kept in `tools/motion/<game>/poses/`). |
 | `skills/` | `sprite-library`: how an agent brings sprites up to the library's bar (lighting, moves, review, filing), with approved and rejected examples. |
 | `docs/` | What each surface of a Pokémon is made of, and how to set its material: [materials.md](docs/materials.md), with [material-hints.md](docs/material-hints.md) listing the surfaces easy to get wrong for every Pokémon in the sources. The animations every sprite has, and how a game picks one: [animations.md](docs/animations.md). |
 
 The artwork belongs to its original creators and the teams behind each game;
 nothing here grants a license to it. The rigging and animation were made for
 this library.
+
+## One schema: PKU
+
+Every sprite here, finished or not, names the PKU schema,
+<https://smeargle.prof64.net/schemas/pku/1.json>, which says what a sprite
+must hold ([the SPU format](https://github.com/prof64/spu/blob/main/docs/schemas.md)
+says what a schema is):
+
+- **Views**: `battle-front` and `battle-back`; the map views `map-down`,
+  `map-down-right`, `map-right`, `map-up-right` and `map-up` (the three facing
+  left may be left out: a game mirrors the right-facing ones); and `portrait`,
+  40 × 40. All but the portrait are lit.
+- **Animations**: Idle, Attack, Special, Hit, Faint and Sleep in the battle
+  views, Walk on the map, and others a sprite may add (Frozen, Paralyzed,
+  Enter...), with what a game plays when one is missing. How each loops and
+  its cues: [docs/animations.md](docs/animations.md).
+- **Looks**: shiny and eyes closed; female and the emotions where a sprite
+  has them.
+
+No sprite has all of it yet: none has map views or a portrait. The three
+indexes say what each sprite still lacks, as short codes (`view:portrait`,
+`animation:sleep`, `cue:attack:strike`, and `layout:scale` and the like where
+it is not laid out as below), and Smeargle shows it: six marks on each tile, a
+count over each game, and the list on a sprite's page. `tools/batch.py gaps`
+checks every sprite again and rewrites them (`land` and `add` do it for the
+sprites they touch); `spu check <file>` or `smeargle call <file> gaps` lists
+one sprite's in sentences.
 
 ## One layout: Gen 5's
 

@@ -8,7 +8,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "all-moves",
    "file": "all-moves/black2-white2/0001-bulbasaur.spu",
-   "thumb": "all-moves/thumbs/black2-white2/0001-bulbasaur.png"
+   "thumb": "all-moves/thumbs/black2-white2/0001-bulbasaur.png",
+   "gaps": 0
   },
   {
    "id": "black2-white2/0006-charizard",
@@ -16,7 +17,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part1",
    "file": "gen1-part1/black2-white2/0006-charizard.spu",
-   "thumb": "gen1-part1/thumbs/black2-white2/0006-charizard.png"
+   "thumb": "gen1-part1/thumbs/black2-white2/0006-charizard.png",
+   "gaps": 0
   },
   {
    "id": "black2-white2/0016-pidgey",
@@ -24,7 +26,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0016-pidgey.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0016-pidgey.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0016-pidgey.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0017-pidgeotto",
@@ -32,7 +35,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0017-pidgeotto.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0017-pidgeotto.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0017-pidgeotto.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0019-rattata",
@@ -40,7 +44,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0019-rattata.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0019-rattata.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0019-rattata.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0020-raticate",
@@ -48,7 +53,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0020-raticate.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0020-raticate.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0020-raticate.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0021-spearow",
@@ -56,7 +62,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0021-spearow.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0021-spearow.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0021-spearow.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0022-fearow",
@@ -64,7 +71,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0022-fearow.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0022-fearow.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0022-fearow.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0023-ekans",
@@ -72,7 +80,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0023-ekans.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0023-ekans.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0023-ekans.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0024-arbok",
@@ -80,7 +89,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0024-arbok.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0024-arbok.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0024-arbok.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0026-raichu",
@@ -88,7 +98,8 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0026-raichu.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0026-raichu.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0026-raichu.png",
+   "gaps": 1
   },
   {
    "id": "black2-white2/0027-sandshrew",
@@ -96,7 +107,29 @@
    "game": "Pokémon Black 2 & White 2",
    "batch": "gen1-part2",
    "file": "gen1-part2/black2-white2/0027-sandshrew.spu",
-   "thumb": "gen1-part2/thumbs/black2-white2/0027-sandshrew.png"
+   "thumb": "gen1-part2/thumbs/black2-white2/0027-sandshrew.png",
+   "gaps": 1
   }
+ ],
+ "gaps": [
+  [
+   "view:map-down",
+   "view:map-down-right",
+   "view:map-right",
+   "view:map-up-right",
+   "view:map-up",
+   "view:portrait",
+   "cue:attack:strike",
+   "cue:special:release",
+   "cue:faint:down"
+  ],
+  [
+   "view:map-down",
+   "view:map-down-right",
+   "view:map-right",
+   "view:map-up-right",
+   "view:map-up",
+   "view:portrait"
+  ]
  ]
 }
