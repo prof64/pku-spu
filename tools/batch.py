@@ -318,7 +318,8 @@ def gaps(spu, files):
         checked = subprocess.run([spu, "check", "--json", *(["--schema", schema] if schema else []), *files[at:at + 200]],
                                  capture_output=True, text=True)
         if checked.returncode:
-            fail(f"`spu check` could not check the sprites:\n{checked.stderr}")
+            fail(f"`{spu} check` could not check the sprites. If that spu command is from before schemas "
+                 f"(it lists no `check`), bring the format's checkout up to date and build it again.\n{checked.stderr}")
         reports += json.loads(checked.stdout)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         laid = list(pool.map(lambda file: laid_out(spu, file), files))
