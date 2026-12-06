@@ -11,6 +11,12 @@ what was learned in `docs/`. smeargle.prof64.net shows it. A sprite is an `.spu`
 through Smeargle (its engine: the `smeargle` command, or these tools, which use it). The
 `smeargle-gen5` skill covers Smeargle itself.
 
+Every sprite names the PKU schema, which says what it must hold (the README's "One schema"): its two
+battle views are `battle-front` and `battle-back` (the motion and lighting files still say `front`
+and `back` for them), and map views and a portrait are still to be made for all of them.
+`smeargle call <file> gaps` lists what one sprite lacks; the site and the indexes show it for every
+sprite, and `tools/batch.py gaps` rewrites the indexes after work that did not go through a batch.
+
 ## The bar, in the owner's words
 
 - **Lighting**: materials thought through part by part, from the painted official art and the

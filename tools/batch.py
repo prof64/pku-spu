@@ -13,6 +13,7 @@ page) and marked good or redo, with a note.
     tools/batch.py remove first-six <id>    take one sprite back out
     tools/batch.py drop first-six       give the batch up: withdraw its question, delete it
     tools/batch.py shelve               regroup the library's games into their sections (land does it too)
+    tools/batch.py gaps                 check every sprite against the schema again, and say in the indexes what each lacks
 
 A batch is the folder batches/<name>/: batch.json, and each sprite at the path it will
 have in the library (<collection>/<file>.spu). Its page is
@@ -28,8 +29,17 @@ thumbnails, the `spu` command from https://github.com/prof64/spu (--spu, or $SPU
 
 Every sprite of the library is laid out as Gen 5's are (the README says how). `add` refuses one
 that is not, and `land` does not file one, unless it was added with --as-is.
+
+Every sprite names the library's schema, PKU (SCHEMA below), which says what it must hold: its
+views, animations, cues and looks. What a sprite still lacks is written into the three indexes
+(index.json, batches/index.json, sources/index.json), which Smeargle's front page shows: `gaps`
+lists every different list of gaps once, and each sprite names its list by position. A gap is a
+short code: the ones `spu check` gives (view:portrait, animation:attack, cue:attack:strike) and
+layout:<what> where the sprite is not laid out as Gen 5's are. To check against a copy of the
+schema on this computer, not the one at its address: $PKU_SCHEMA, or Smeargle's checkout beside
+this one.
 """
-import argparse, json, os, re, shutil, struct, subprocess, sys, tempfile, zlib
+import argparse, collections, concurrent.futures, json, os, re, shutil, struct, subprocess, sys, tempfile, zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -37,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BATCHES = ROOT / "batches"
 LIBRARY = ROOT
 PAGE = "https://smeargle.prof64.net/?review={name}&at={at}"
+SCHEMA = "https://smeargle.prof64.net/schemas/pku/1.json"
 MAGIC = bytes([0x89, 0x53, 0x50, 0x55, 0x0D, 0x0A, 0x1A, 0x0A])
 COLLECTIONS = {
     "black2-white2": "Pokémon Black 2 & White 2",
@@ -90,8 +101,12 @@ def number(sprite_id, forms=None):
 
 
 def catalog(index):
-    """Give the library's index its shelves: each sprite's number, and each game's sections and pictures."""
+    """Give the library's index its shelves: each sprite's number, and each game's sections and pictures.
+
+    The sources the library does not have yet are shelved too (Smeargle shows them beside the
+    library's own): a section is there when either has a sprite in it. `count` is the library's."""
     known = species()
+    sources = json.loads((ROOT / "sources" / "index.json").read_text())["sprites"]
     for entry in index["sprites"]:
         if number(entry["id"], known) is not None:
             entry["number"] = number(entry["id"], known)
@@ -100,10 +115,15 @@ def catalog(index):
     collections = []
     for cid, name in COLLECTIONS.items():
         inside = [s for s in index["sprites"] if s["id"].split("/")[0] == cid]
-        if not inside:
+        have = {s["id"] for s in inside}
+        rest = [dict(s, number=number(s["id"], known) or -1) for s in sources
+                if s["id"].split("/")[0] == cid and s["id"] not in have]
+        if not inside and not rest:
             continue
         shelf = SHELVES.get(cid, {"samples": [], "sections": []})
-        by_number = {s.get("number"): s["id"] for s in inside}
+        by_number = {}
+        for s in inside + rest:
+            by_number.setdefault(s.get("number"), s["id"])
 
         def pictured(numbers, among):
             ids = [by_number[n] for n in numbers if n in by_number]
@@ -112,11 +132,12 @@ def catalog(index):
         sections = []
         for title, first, last, samples in shelf["sections"]:
             there = [s for s in inside if first <= s.get("number", -1) <= last]
-            if there:
+            more = [s for s in rest if first <= s["number"] <= last]
+            if there or more:
                 sections.append({"name": title, "from": first, "to": last, "count": len(there),
-                                 "samples": pictured(samples, there)})
+                                 "samples": pictured(samples, there + more)})
         collections.append({"id": cid, "name": name, "count": len(inside),
-                            "samples": pictured(shelf["samples"], inside), "sections": sections})
+                            "samples": pictured(shelf["samples"], inside + rest), "sections": sections})
     index["collections"] = collections
     return index
 
@@ -243,36 +264,90 @@ def seen(spu, source, view):
     return {"width": w, "height": h, "pixels": sum(across), "doubled": doubled, "cut": cut}
 
 
-def layout(spu, source):
-    """Where a sprite is not laid out as Gen 5's are, which is what every sprite here is held to
-    (see the README): drawn at its real size, a whole back, front and back at the same scale.
-    A list of plain sentences; empty when it is."""
+def laid_out(spu, source):
+    """Where a sprite's battle views are not laid out as Gen 5's are, which is what every sprite here
+    is held to (see the README): drawn at its real size, a whole back, front and back at the same
+    scale. A list of (code, plain sentence); empty when it is."""
     listed = subprocess.run([spu, "info", str(source)], capture_output=True, text=True).stdout
-    views = re.findall(r"^view (\S+) \((.*?)\):", listed, re.M)
-    looked = [(name, seen(spu, source, view)) for view, name in views[:2]]
-    if not looked or any(v is None for _, v in looked):
-        return ["It could not be drawn to check its layout."]
+    names = dict(re.findall(r"^view (\S+) \((.*?)\):", listed, re.M))
+    if "battle-front" not in names:
+        return [("layout:unseen", "It has no battle-front view to check the layout of.")]
+    looked = [(names[view], seen(spu, source, view)) for view in ("battle-front", "battle-back") if view in names]
+    if any(v is None for _, v in looked):
+        return [("layout:unseen", "It could not be drawn to check its layout.")]
     said = []
     for name, v in looked:
         if v["doubled"]:
-            said.append(f'Every pixel of the {name.lower()} is doubled: it is drawn at twice its real size '
-                        f'({v["width"]}×{v["height"]}, really {v["width"] // 2}×{v["height"] // 2}).')
+            said.append(("layout:doubled", f'Every pixel of the {name.lower()} is doubled: it is drawn at twice its real size '
+                                           f'({v["width"]}×{v["height"]}, really {v["width"] // 2}×{v["height"] // 2}).'))
         elif max(v["width"], v["height"]) > LARGEST:
-            said.append(f'The {name.lower()} is {v["width"]}×{v["height"]}: larger than a Gen 5 sprite.')
+            said.append(("layout:large", f'The {name.lower()} is {v["width"]}×{v["height"]}: larger than a Gen 5 sprite.'))
     front = looked[0][1]
     if not front["pixels"]:
         return said
     back = looked[1][1] if len(looked) > 1 else None
     if not back or not back["pixels"]:
-        return said + ["It has no back."]
+        return said + [("layout:no-back", "It has no back.")]
     if back["cut"]:
-        said.append("The back is cut off at the bottom: only part of the body is drawn.")
+        said.append(("layout:cut", "The back is cut off at the bottom: only part of the body is drawn."))
     scale = (back["pixels"] / front["pixels"]) ** 0.5
     if scale > 1.3:
-        said.append(f"The back is drawn about {scale:.1f} times as large as the front. In Gen 5 they are the same scale.")
+        said.append(("layout:scale", f"The back is drawn about {scale:.1f} times as large as the front. In Gen 5 they are the same scale."))
     elif scale < 0.75:
-        said.append(f"The back is drawn smaller than the front (about {scale:.1f} times). In Gen 5 they are the same scale.")
+        said.append(("layout:scale", f"The back is drawn smaller than the front (about {scale:.1f} times). In Gen 5 they are the same scale."))
     return said
+
+
+def layout(spu, source):
+    """Where a sprite is not laid out as Gen 5's are, in plain sentences; empty when it is."""
+    return [sentence for _, sentence in laid_out(spu, source)]
+
+
+def schema_file():
+    """A copy of the library's schema on this computer, if there is one; without it the spu command
+    fetches the schema from the address the sprite names."""
+    beside = ROOT.parent / "smeargle" / "editor" / "public" / "schemas" / "pku" / "1.json"
+    return os.environ.get("PKU_SCHEMA") or (str(beside) if beside.exists() else None)
+
+
+def gaps(spu, files):
+    """What each of these sprite files lacks, as codes, in the files' order: what the library's
+    schema asks and the sprite does not have, then where it is not laid out as Gen 5's are."""
+    files, schema, reports = [str(f) for f in files], schema_file(), []
+    for at in range(0, len(files), 200):
+        checked = subprocess.run([spu, "check", "--json", *(["--schema", schema] if schema else []), *files[at:at + 200]],
+                                 capture_output=True, text=True)
+        if checked.returncode:
+            fail(f"`spu check` could not check the sprites:\n{checked.stderr}")
+        reports += json.loads(checked.stdout)
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        laid = list(pool.map(lambda file: laid_out(spu, file), files))
+    found = []
+    for report, wrong in zip(reports, laid):
+        codes = [gap["code"] for gap in report["missing"]]
+        found.append(codes + [code for code in dict(wrong) if code not in codes])
+    return found
+
+
+def told(index):
+    """What an index says each of its sprites lacks: {id: codes}."""
+    lists = index.get("gaps", [])
+    return {s["id"]: lists[s["gaps"]] for s in index["sprites"] if isinstance(s.get("gaps"), int) and s["gaps"] < len(lists)}
+
+
+def tell(index, found):
+    """Write what each sprite lacks into an index (`found`: codes per sprite, in the sprites' order;
+    None for one not checked). Every different list is written once, and a sprite names its list."""
+    lists = []
+    for sprite, codes in zip(index["sprites"], found):
+        if codes is None:
+            sprite.pop("gaps", None)
+            continue
+        if codes not in lists:
+            lists.append(codes)
+        sprite["gaps"] = lists.index(codes)
+    index["gaps"] = lists
+    return index
 
 
 def waiting(spu):
@@ -281,7 +356,7 @@ def waiting(spu):
     Smeargle's front page shows these beside the library's own, marked as in review, so what is
     being made can be seen before it is looked over. Nothing else reads it: the library is index.json.
     """
-    sprites = []
+    sprites, files = [], []
     for file in sorted(BATCHES.glob("*/batch.json")):
         there, listed = file.parent, set()
         for sprite in json.loads(file.read_text())["sprites"]:
@@ -298,6 +373,7 @@ def waiting(spu):
                 entry["thumb"] = str(thumb.relative_to(BATCHES))
                 listed.add(thumb)
             sprites.append(entry)
+            files.append(source)
         # A sprite that left the batch (filed, or taken out) leaves no thumbnail behind.
         for old in (there / "thumbs").rglob("*.png"):
             if old not in listed:
@@ -308,8 +384,10 @@ def waiting(spu):
         if (there / "thumbs").is_dir() and not any((there / "thumbs").iterdir()):
             (there / "thumbs").rmdir()
     BATCHES.mkdir(exist_ok=True)
-    (BATCHES / "index.json").write_text(json.dumps(
-        {"format": "spu-waiting", "version": 1, "sprites": sprites}, indent=1, ensure_ascii=False) + "\n")
+    index = {"format": "spu-waiting", "version": 1, "sprites": sprites}
+    if spu:
+        tell(index, gaps(spu, files))
+    (BATCHES / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
 
 
 def add(args):
@@ -487,7 +565,7 @@ def land(args):
 
     index_file = LIBRARY / "index.json"
     index = json.loads(index_file.read_text()) if index_file.exists() else {"format": "spu-library", "sprites": []}
-    kept, landed = [], []
+    kept, landed, lacks = [], [], told(index)
     for sprite in batch["sprites"]:
         if sprite["id"] not in good:
             # Kept in the batch, with what was said, for whoever redoes it. (One that was
@@ -513,9 +591,11 @@ def land(args):
         entry = {"id": sprite["id"], "name": sprite["name"], "game": COLLECTIONS[collection], "file": sprite["file"],
                  "thumb": f'thumbs/{sprite["id"]}.png'}
         index["sprites"] = [s for s in index["sprites"] if s["id"] != sprite["id"]] + [entry]
+        lacks[sprite["id"]] = gaps(spu, [target])[0]
         landed.append(sprite["name"])
     index["sprites"].sort(key=lambda s: s["id"])
     catalog(index)
+    tell(index, [lacks.get(s["id"]) for s in index["sprites"]])
     index_file.parent.mkdir(parents=True, exist_ok=True)
     index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
 
@@ -582,6 +662,36 @@ def shelve(args):
         print(c["name"], c["count"], "|", ", ".join(f'{s["name"]} {s["count"]}' for s in c["sections"]))
 
 
+def survey(args):
+    """Check every sprite again and write what each lacks into the three indexes; draw a thumbnail
+    for each source that has none."""
+    spu = spu_command(args.spu)
+    if not spu:
+        fail("checking sprites needs the spu command (--spu)")
+    forms, counted = species(), []
+    for index_file, sources in ((LIBRARY / "index.json", False), (ROOT / "sources" / "index.json", True)):
+        index = json.loads(index_file.read_text())
+        for sprite in index["sprites"] if sources else []:
+            # Shelved as the library shelves it: a form under its species' number.
+            if number(sprite["id"], forms) is not None:
+                sprite["number"] = number(sprite["id"], forms)
+            thumb = ROOT / "sources" / "thumbs" / f'{sprite["id"]}.png'
+            if not thumb.exists():
+                thumb.parent.mkdir(parents=True, exist_ok=True)
+                run(spu, "render", str(ROOT / sprite["file"]), str(thumb))
+            sprite["thumb"] = str(thumb.relative_to(ROOT))
+        found = gaps(spu, [ROOT / s["file"] for s in index["sprites"]])
+        tell(index, found)
+        index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
+        counted.append((index_file.relative_to(ROOT), found))
+    waiting(spu)
+    for name, found in counted:
+        lacking = collections.Counter(code for codes in found for code in codes)
+        print(f'{name}: {len(found)} sprites, {sum(not codes for codes in found)} with nothing missing')
+        for code, n in lacking.most_common():
+            print(f"  {n:5} {code}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--spu", help="path to the spu command")
@@ -620,6 +730,8 @@ def main():
     dropping.set_defaults(act=drop)
     shelving = commands.add_parser("shelve", help="rewrite how the library's index groups its games (land does it too)")
     shelving.set_defaults(act=shelve)
+    surveying = commands.add_parser("gaps", help="check every sprite against the schema again, and say in the indexes what each lacks")
+    surveying.set_defaults(act=survey)
     args = parser.parse_args()
     args.act(args)
 

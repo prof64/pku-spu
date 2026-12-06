@@ -1,7 +1,11 @@
 # Animations
 
 Every sprite in the library has the same animations, so a game, Smeargle or any renderer can play any
-sprite the same way. Each is in both views, on the same ticks. How a renderer plays an animation and moves
+sprite the same way. Each is in both battle views (`battle-front` and `battle-back`), on the same ticks.
+The library's schema (<https://smeargle.prof64.net/schemas/pku/1.json>) is where this is written for
+programs: it lists these animations, how each loops and its cues, the ones a sprite may add (Frozen,
+Paralyzed, Confused, Weak, Enter, Happy, Eat, Hop, Nod, and Walk in the map views) and what a game plays
+when a sprite does not have one. How a renderer plays an animation and moves
 from one to the next (loops, the base, settling, cues) is part of the SPU format: its specification's
 section "Playing animations". This page says what each animation is for.
 

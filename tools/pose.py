@@ -41,6 +41,7 @@ import argparse, base64, concurrent.futures, json, math, os, subprocess, sys, te
 from pathlib import Path
 
 import numpy as np
+import views
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,7 +87,9 @@ def enlarge(png, out, k=8):
 
 def smeargle():
     out = subprocess.run([os.environ.get("SMEARGLE", "smeargle"), "python"], capture_output=True, text=True, check=True)
-    mod = types.ModuleType("smeargle"); exec(out.stdout, mod.__dict__); return mod
+    mod = types.ModuleType("smeargle"); exec(out.stdout, mod.__dict__)
+    # The two battle views are called front and back here, as in the motion files (tools/views.py).
+    mod.Sprite = views.short_names(mod.Sprite); return mod
 
 
 def palette(spu):

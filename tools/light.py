@@ -46,8 +46,10 @@ def _client():
         sys.exit("The `smeargle` command is needed (Smeargle's engine): " + out.stderr.strip())
     mod = types.ModuleType("smeargle"); exec(out.stdout, mod.__dict__); return mod
 
+import views
 _smeargle = _client()
-Sprite, SmeargleError = _smeargle.Sprite, _smeargle.SmeargleError
+# Motion and lighting files call the two battle views front and back (tools/views.py).
+Sprite, SmeargleError = views.short_names(_smeargle.Sprite), _smeargle.SmeargleError
 
 def source(spec):
     names = spec.SOURCE if isinstance(spec.SOURCE, (list, tuple)) else [spec.SOURCE]
