@@ -4,63 +4,63 @@
   "name": "Kanto · Pidgey through Sandshrew",
   "sprites": [
     {
-      "id": "black2-white2/0016-pidgey",
+      "id": "gen1/0016-pidgey",
       "name": "Pidgey",
-      "file": "black2-white2/0016-pidgey.spu",
+      "file": "gen1/0016-pidgey.spu",
       "note": "Darts in beak-first and tucks its head into its feathers to sleep."
     },
     {
-      "id": "black2-white2/0017-pidgeotto",
+      "id": "gen1/0017-pidgeotto",
       "name": "Pidgeotto",
-      "file": "black2-white2/0017-pidgeotto.spu",
+      "file": "gen1/0017-pidgeotto.spu",
       "note": "Swoops talons-first, folds its wings to roost, and takes flight on waking."
     },
     {
-      "id": "black2-white2/0019-rattata",
+      "id": "gen1/0019-rattata",
       "name": "Rattata",
-      "file": "black2-white2/0019-rattata.spu",
+      "file": "gen1/0019-rattata.spu",
       "note": "Springs into a bite, screeches, then sleeps chin-down."
     },
     {
-      "id": "black2-white2/0020-raticate",
+      "id": "gen1/0020-raticate",
       "name": "Raticate",
-      "file": "black2-white2/0020-raticate.spu",
+      "file": "gen1/0020-raticate.spu",
       "note": "Snaps its incisors at the end of a lunge and curls inside its tail to sleep."
     },
     {
-      "id": "black2-white2/0021-spearow",
+      "id": "gen1/0021-spearow",
       "name": "Spearow",
-      "file": "black2-white2/0021-spearow.spu",
+      "file": "gen1/0021-spearow.spu",
       "note": "Pecks twice, spreads its wings to screech, and stretches on waking."
     },
     {
-      "id": "black2-white2/0022-fearow",
+      "id": "gen1/0022-fearow",
       "name": "Fearow",
-      "file": "black2-white2/0022-fearow.spu",
+      "file": "gen1/0022-fearow.spu",
       "note": "Dives beak-first, flares its wings to pull up, and lands to sleep."
     },
     {
-      "id": "black2-white2/0023-ekans",
+      "id": "gen1/0023-ekans",
       "name": "Ekans",
-      "file": "black2-white2/0023-ekans.spu",
+      "file": "gen1/0023-ekans.spu",
       "note": "Snaps its jaws shut on the bite, rears to spit, then coils up to sleep."
     },
     {
-      "id": "black2-white2/0024-arbok",
+      "id": "gen1/0024-arbok",
       "name": "Arbok",
-      "file": "black2-white2/0024-arbok.spu",
+      "file": "gen1/0024-arbok.spu",
       "note": "Spreads its hood to strike and folds it as its head settles onto its coils."
     },
     {
-      "id": "black2-white2/0026-raichu",
+      "id": "gen1/0026-raichu",
       "name": "Raichu",
-      "file": "black2-white2/0026-raichu.spu",
+      "file": "gen1/0026-raichu.spu",
       "note": "Whips its lightning-bolt tail overhead, braces to discharge, and curls inside its tail to sleep."
     },
     {
-      "id": "black2-white2/0027-sandshrew",
+      "id": "gen1/0027-sandshrew",
       "name": "Sandshrew",
-      "file": "black2-white2/0027-sandshrew.spu",
+      "file": "gen1/0027-sandshrew.spu",
       "note": "Rolls into a ball to attack, scoops and flings sand, and curls up to sleep."
     }
   ],

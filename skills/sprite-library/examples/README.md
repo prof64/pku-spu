@@ -15,8 +15,8 @@ The owner, on all six: "These are all fantastic. This is the level of quality I 
 | [approved-growlithe-attack.png](approved-growlithe-attack.png) | springs off in a puff of dust, leaps with its jaws wide open, bites, hops back |
 | [approved-growlithe-faint.png](approved-growlithe-faint.png) | legs buckle, slumps, collapses with its tongue out |
 
-Their motion files are `tools/motion/black2-white2/0025-pikachu.py`, `0004-charmander.py` and
-`0058-growlithe.py`; their pose drawings and prompts are in `tools/motion/black2-white2/poses/<id>/`.
+Their motion files are `tools/motion/gen1/0025-pikachu.py`, `0004-charmander.py` and
+`0058-growlithe.py`; their pose drawings and prompts are in `tools/motion/<group>/poses/<id>/`.
 One fix came with the approval: "Pikachu's ass crack is a little too pronounced" (a crease on its rump in
 the back view's dash, softened by hand before filing).
 
@@ -42,5 +42,5 @@ Before those, moves that only moved the art's own parts were "not ambitious enou
 Pikachu, though fine for others: the approved Charizard, Arbok and Magnemite collapse onto the ground
 with every part following, which needs no drawing.
 
-Lighting has its own approved examples: every file in `tools/lighting/black2-white2/` was approved
+Lighting has its own approved examples: every file in `tools/lighting/` was approved
 (start with `0008-wartortle.py` and `0003-venusaur.py`).

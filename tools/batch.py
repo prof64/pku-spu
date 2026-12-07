@@ -5,18 +5,18 @@ A sprite joins the library once a person has looked at it. A batch of them is pu
 the queue at console.prof64.net, where each is shown lit and moving (Smeargle's review
 page) and marked good or redo, with a note.
 
-    tools/batch.py add first-six black2-white2/0001-bulbasaur ~/work/bulbasaur.spu --note "..."
+    tools/batch.py add first-six gen1/0001-bulbasaur ~/work/bulbasaur.spu --note "..."
     tools/batch.py send first-six       commit, push, and ask in the queue
     tools/batch.py answer first-six     what was answered, once it has been (--wait: held until it is)
     tools/batch.py land first-six       file the good ones in the library; keep the rest to redo
     tools/batch.py land first-six --said-good <id>    file one the owner called good somewhere else
     tools/batch.py remove first-six <id>    take one sprite back out
     tools/batch.py drop first-six       give the batch up: withdraw its question, delete it
-    tools/batch.py shelve               regroup the library's games into their sections (land does it too)
+    tools/batch.py shelve               rewrite the library's groups in its index (land does it too)
     tools/batch.py gaps                 check every sprite against the schema again, and say in the indexes what each lacks
 
 A batch is the folder batches/<name>/: batch.json, and each sprite at the path it will
-have in the library (<collection>/<file>.spu). Its page is
+have in the library (<group>/<file>.spu: gen1/0025-pikachu.spu, tandor/001-orchynx.spu). Its page is
 https://smeargle.prof64.net/?review=<name>&at=<commit>, which anyone can open to look.
 
 Asking again about a batch (redone after what was said about it) is the next round of the
@@ -49,29 +49,38 @@ LIBRARY = ROOT
 PAGE = "https://smeargle.prof64.net/?review={name}&at={at}"
 SCHEMA = "https://smeargle.prof64.net/schemas/pku/1.json"
 MAGIC = bytes([0x89, 0x53, 0x50, 0x55, 0x0D, 0x0A, 0x1A, 0x0A])
-COLLECTIONS = {
-    "black2-white2": "Pokémon Black 2 & White 2",
-    "uranium": "Pokémon Uranium",
-    "insurgence": "Pokémon Insurgence",
+# The library's groups, in the order Smeargle shelves them: a generation for official Pokémon (by the
+# species' national dex number; a form, mega or regional variant sits with its species), and for a
+# fan game its region, with the game that introduced it. `samples`: three numbers to picture it.
+GROUPS = {
+    "gen1": {"name": "Generation 1", "region": "Kanto", "numbers": (1, 151), "samples": [1, 4, 7]},
+    "gen2": {"name": "Generation 2", "region": "Johto", "numbers": (152, 251), "samples": [152, 155, 158]},
+    "gen3": {"name": "Generation 3", "region": "Hoenn", "numbers": (252, 386), "samples": [252, 255, 258]},
+    "gen4": {"name": "Generation 4", "region": "Sinnoh", "numbers": (387, 493), "samples": [387, 390, 393]},
+    "gen5": {"name": "Generation 5", "region": "Unova", "numbers": (494, 649), "samples": [495, 498, 501]},
+    "gen6": {"name": "Generation 6", "region": "Kalos", "numbers": (650, 721), "samples": [650, 653, 656]},
+    "gen7": {"name": "Generation 7", "region": "Alola", "numbers": (722, 809), "samples": [722, 725, 728]},
+    "gen8": {"name": "Generation 8", "region": "Galar", "numbers": (810, 905), "samples": [810, 813, 816]},
+    "gen9": {"name": "Generation 9", "region": "Paldea", "numbers": (906, 1025), "samples": [906, 909, 912]},
+    "tandor": {"name": "Tandor", "introduced": "Pokémon Uranium", "samples": [1, 4, 7]},
+    "torren": {"name": "Torren", "introduced": "Pokémon Insurgence", "samples": []},
 }
-# How each game is shelved on Smeargle's front page: three sprites to picture it, and its sections
-# (by number: from, to), each pictured by three of its own. A picture missing from the library is
-# skipped and the section's first sprites stand in.
-SHELVES = {
-    "black2-white2": {
-        "samples": [1, 4, 7],
-        "sections": [
-            ("Generation 1 · Kanto", 1, 151, [1, 4, 7]),
-            ("Generation 2 · Johto", 152, 251, [152, 155, 158]),
-            ("Generation 3 · Hoenn", 252, 386, [252, 255, 258]),
-            ("Generation 4 · Sinnoh", 387, 493, [387, 390, 393]),
-            ("Generation 5 · Unova", 494, 649, [495, 498, 501]),
-            ("Other forms", 650, 9999, []),
-        ],
-    },
-    "uranium": {"samples": [1, 4, 7], "sections": []},
-    "insurgence": {"samples": [], "sections": []},
-}
+
+
+def generation(dex):
+    """The group an official Pokémon is filed in, by its species' national dex number: 25 is gen1."""
+    for group, about in GROUPS.items():
+        if "numbers" in about and about["numbers"][0] <= dex <= about["numbers"][1]:
+            return group
+    return None
+
+
+def stem(sprite_id):
+    """A sprite's file name without its group: an id from before the groups (black2-white2/0025-pikachu,
+    in an answer to a batch asked about then) names the same sprite as gen1/0025-pikachu."""
+    return sprite_id.split("/")[-1]
+
+
 PLAIN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 
 
@@ -89,7 +98,7 @@ def species():
 
 
 def number(sprite_id, forms=None):
-    """The number a sprite is filed under: `black2-white2/0025-pikachu` is 25.
+    """The number a sprite is filed under: `gen1/0025-pikachu` is 25.
 
     A form the game keeps in a file of its own (`0685-unown-b`, `0712-castform-sunny`) is filed under
     its species' number, so it sits beside it on the shelf.
@@ -101,43 +110,36 @@ def number(sprite_id, forms=None):
 
 
 def catalog(index):
-    """Give the library's index its shelves: each sprite's number, and each game's sections and pictures.
+    """Give the library's index its shelves: each sprite's number, and each group with its pictures.
 
     The sources the library does not have yet are shelved too (Smeargle shows them beside the
-    library's own): a section is there when either has a sprite in it. `count` is the library's."""
+    library's own): a group is there when either has a sprite in it. `count` is the library's."""
     known = species()
     sources = json.loads((ROOT / "sources" / "index.json").read_text())["sprites"]
     for entry in index["sprites"]:
+        entry.pop("game", None)
         if number(entry["id"], known) is not None:
             entry["number"] = number(entry["id"], known)
-    # in each game by number, a species before its forms
-    index["sprites"].sort(key=lambda s: (s["id"].split("/")[0], s.get("number", 10 ** 6), s["id"]))
+    order = list(GROUPS)
+    place = lambda s: order.index(s["id"].split("/")[0]) if s["id"].split("/")[0] in order else len(order)
+    # group by group, in each by number, a species before its forms
+    index["sprites"].sort(key=lambda s: (place(s), s.get("number", 10 ** 6), s["id"]))
     collections = []
-    for cid, name in COLLECTIONS.items():
+    for cid, about in GROUPS.items():
         inside = [s for s in index["sprites"] if s["id"].split("/")[0] == cid]
         have = {s["id"] for s in inside}
         rest = [dict(s, number=number(s["id"], known) or -1) for s in sources
                 if s["id"].split("/")[0] == cid and s["id"] not in have]
         if not inside and not rest:
             continue
-        shelf = SHELVES.get(cid, {"samples": [], "sections": []})
         by_number = {}
         for s in inside + rest:
             by_number.setdefault(s.get("number"), s["id"])
-
-        def pictured(numbers, among):
-            ids = [by_number[n] for n in numbers if n in by_number]
-            return (ids + [s["id"] for s in among if s["id"] not in ids])[:3]
-
-        sections = []
-        for title, first, last, samples in shelf["sections"]:
-            there = [s for s in inside if first <= s.get("number", -1) <= last]
-            more = [s for s in rest if first <= s["number"] <= last]
-            if there or more:
-                sections.append({"name": title, "from": first, "to": last, "count": len(there),
-                                 "samples": pictured(samples, there + more)})
-        collections.append({"id": cid, "name": name, "count": len(inside),
-                            "samples": pictured(shelf["samples"], inside + rest), "sections": sections})
+        ids = [by_number[n] for n in about["samples"] if n in by_number]
+        samples = (ids + [s["id"] for s in inside + rest if s["id"] not in ids])[:3]
+        collections.append({"id": cid, "name": about["name"],
+                            **{k: about[k] for k in ("region", "introduced") if k in about},
+                            "count": len(inside), "samples": samples, "sections": []})
     index["collections"] = collections
     return index
 
@@ -368,7 +370,7 @@ def waiting(spu):
             if spu and not thumb.exists():
                 thumb.parent.mkdir(parents=True, exist_ok=True)
                 run(spu, "render", str(source), str(thumb))
-            entry = {"id": sprite["id"], "name": sprite["name"], "game": COLLECTIONS[sprite["id"].split("/")[0]],
+            entry = {"id": sprite["id"], "name": sprite["name"],
                      "batch": there.name, "file": f'{there.name}/{sprite["file"]}'}
             if thumb.exists():
                 entry["thumb"] = str(thumb.relative_to(BATCHES))
@@ -392,9 +394,9 @@ def waiting(spu):
 
 
 def add(args):
-    collection, _, stem = args.id.partition("/")
-    if collection not in COLLECTIONS or not PLAIN.match(stem):
-        fail(f'"{args.id}" is not a library id: <collection>/<file name>, collection one of {", ".join(COLLECTIONS)}')
+    group, _, name = args.id.partition("/")
+    if group not in GROUPS or not PLAIN.match(name):
+        fail(f'"{args.id}" is not a library id: <group>/<file name>, group one of {", ".join(GROUPS)}')
     source = Path(args.file).expanduser()
     if not source.is_file():
         fail(f"{source} is not a file")
@@ -423,7 +425,7 @@ def add(args):
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
 
-    entry = {"id": args.id, "name": args.name or known_names().get(args.id) or stem.replace("-", " ").title(), "file": f"{args.id}.spu"}
+    entry = {"id": args.id, "name": args.name or known_names().get(args.id) or name.replace("-", " ").title(), "file": f"{args.id}.spu"}
     if args.note:
         entry["note"] = args.note
     if args.as_is:
@@ -523,7 +525,8 @@ def send(args):
     git("add", "--", str(there))
     git("commit", "-q", "-m", f"Batch {args.batch}: asked in the queue", "--", str(there))
     git("push", "-q", "origin", "HEAD")
-    print(f'Asked{f" (round {answer['round']})" if (answer.get("round") or 1) > 1 else ""}: https://console.prof64.net/queue?card={answer["id"]}')
+    again = f' (round {answer["round"]})' if (answer.get("round") or 1) > 1 else ""
+    print(f'Asked{again}: https://console.prof64.net/queue?card={answer["id"]}')
     print(f'The page: {page}')
 
 
@@ -550,7 +553,7 @@ def land(args):
     if args.said_good:
         # The owner called these good somewhere other than the queue's page (in conversation). Only
         # they are filed; the rest of the batch stays as it is, still waiting to be looked at.
-        unknown = [i for i in args.said_good if i not in {s["id"] for s in batch["sprites"]}]
+        unknown = [i for i in args.said_good if stem(i) not in {stem(s["id"]) for s in batch["sprites"]}]
         if unknown:
             fail(f'not in batch {args.batch}: {", ".join(unknown)}')
         said = {"good": args.said_good}
@@ -559,7 +562,11 @@ def land(args):
         if item["state"] != "answered":
             fail(f'the batch is not answered yet ({item["state"]})')
         said = item["answer"]
-    good, redo, notes = set(said.get("good", [])), set(said.get("redo", [])), said.get("notes", {})
+    # An answer may name sprites by the ids they had when the batch was asked about (before the groups).
+    here = {stem(s["id"]): s["id"] for s in batch["sprites"]}
+    now = lambda sprite_id: here.get(stem(sprite_id), sprite_id)
+    good, redo = {now(i) for i in said.get("good", [])}, {now(i) for i in said.get("redo", [])}
+    notes = {now(i): note for i, note in said.get("notes", {}).items()}
     spu = spu_command(args.spu)
     if not spu:
         fail("landing draws thumbnails, which needs the spu command (--spu)")
@@ -588,13 +595,11 @@ def land(args):
         thumb.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(source, target)
         run(spu, "render", str(target), str(thumb))
-        collection = sprite["id"].split("/")[0]
-        entry = {"id": sprite["id"], "name": sprite["name"], "game": COLLECTIONS[collection], "file": sprite["file"],
+        entry = {"id": sprite["id"], "name": sprite["name"], "file": sprite["file"],
                  "thumb": f'thumbs/{sprite["id"]}.png'}
         index["sprites"] = [s for s in index["sprites"] if s["id"] != sprite["id"]] + [entry]
         lacks[sprite["id"]] = gaps(spu, [target])[0]
         landed.append(sprite["name"])
-    index["sprites"].sort(key=lambda s: s["id"])
     catalog(index)
     tell(index, [lacks.get(s["id"]) for s in index["sprites"]])
     index_file.parent.mkdir(parents=True, exist_ok=True)
@@ -613,7 +618,7 @@ def land(args):
     else:
         shutil.rmtree(folder(args.batch))
         waiting(spu)
-    git("add", "--", "index.json", "thumbs", *COLLECTIONS, "batches")
+    git("add", "-A", "--", "index.json", "thumbs", *(g for g in GROUPS if (LIBRARY / g).is_dir()), "batches")
     how = " (called good outside the queue)" if args.said_good else ""
     git("commit", "-q", "-m", f'Batch {args.batch}: {len(landed)} in the library{how}, {len(kept)} still in the batch')
     git("push", "-q", "origin", "HEAD")
@@ -660,7 +665,7 @@ def shelve(args):
     index = catalog(json.loads(index_file.read_text()))
     index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
     for c in index["collections"]:
-        print(c["name"], c["count"], "|", ", ".join(f'{s["name"]} {s["count"]}' for s in c["sections"]))
+        print(c["name"], c.get("region") or c.get("introduced"), c["count"])
 
 
 def survey(args):
@@ -699,7 +704,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     adding = commands.add_parser("add", help="put a rebuilt sprite in a batch")
     adding.add_argument("batch")
-    adding.add_argument("id", help="its library id, e.g. black2-white2/0001-bulbasaur")
+    adding.add_argument("id", help="its library id, e.g. gen1/0001-bulbasaur")
     adding.add_argument("file", help="the .spu file")
     adding.add_argument("--name", help="what it is called, when the library does not have it yet")
     adding.add_argument("--note", help="what to look at: shown beside the sprite")
@@ -729,7 +734,7 @@ def main():
     dropping = commands.add_parser("drop", help="withdraw the batch's question and delete the batch")
     dropping.add_argument("batch")
     dropping.set_defaults(act=drop)
-    shelving = commands.add_parser("shelve", help="rewrite how the library's index groups its games (land does it too)")
+    shelving = commands.add_parser("shelve", help="rewrite the library's groups in its index (land does it too)")
     shelving.set_defaults(act=shelve)
     surveying = commands.add_parser("gaps", help="check every sprite against the schema again, and say in the indexes what each lacks")
     surveying.set_defaults(act=survey)

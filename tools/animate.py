@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Give a library sprite more animations: write poses once, get both views, and check every tick.
 
-    tools/animate.py rest   black2-white2/0025-pikachu.spu           every part at rest, per view (to plan from)
-    tools/animate.py build  tools/motion/black2-white2/0025-pikachu.py out.spu
+    tools/animate.py rest   gen1/0025-pikachu.spu           every part at rest, per view (to plan from)
+    tools/animate.py build  tools/motion/gen1/0025-pikachu.py out.spu
     tools/animate.py check  out.spu          every tick of every new animation: loose pieces, the frame's
                                              edge, the ground, and that a move ends where the Idle rests
     tools/animate.py sheet  out.spu Attack attack.png [--lit field]   front row and back row, 8 ticks
@@ -12,7 +12,7 @@ docs/animations.md (Idle, Attack, Special, Hit, Faint, Sleep with Fall Asleep an
 sprite's own moves, named after the move).
 
 Every change goes through Smeargle's tools (the `smeargle` command must be on PATH). A sprite's motion is
-written down as a small Python file in tools/motion/<collection>/:
+written down as a small Python file in tools/motion/<group>/:
 
   SPRITE   the library sprite to start from, relative to this repository
   GROUPS   {name: dict(front=[parts], back=[parts], pivot=dict(front=(x, y), back=(x, y)), parent=name)}
