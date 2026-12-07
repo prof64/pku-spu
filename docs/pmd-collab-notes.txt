@@ -1,0 +1,316 @@
+What the PMD Sprite Collab import (tools/consolidate.py pmd-collab, commit 4492902 of PMDCollab/SpriteCollab) could not bring as asked.
+Each line is also in the sprite's own import/pmd-collab.json extra.
+
+gen1/0003-venusaur-gigantamax: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen1/0003-venusaur-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen1/0009-blastoise: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Inspired (shiny), Joyous (shiny).
+gen1/0012-butterfree-gigantamax: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen1/0012-butterfree: The backdrop of these portraits is not one the collab's portraits share, and was kept: Crying (shiny), Dizzy (shiny), Happy (shiny), Inspired (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen1/0018-pidgeot: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Dizzy (shiny), Joyous (shiny), Shouting (shiny).
+gen1/0019-rattata: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0024-arbok: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad (shiny), Surprised (shiny).
+gen1/0025-pikachu-gigantamax: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen1/0031-nidoqueen: The backdrop of these portraits is not one the collab's portraits share, and was kept: Crying (shiny).
+gen1/0036-clefable-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal.
+gen1/0038-ninetales: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous (shiny), Sigh (shiny), Surprised (shiny).
+gen1/0041-zubat: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen1/0041-zubat: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0042-golbat: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0044-gloom: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0065-alakazam: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0067-machoke: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised (shiny).
+gen1/0084-doduo: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0085-dodrio: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0094-gengar-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal.
+gen1/0094-gengar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Joyous, Special0, Special1, Happy (shiny), Joyous (shiny), Special1 (shiny).
+gen1/0097-hypno: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0106-hitmonlee: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen1/0112-rhydon: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0115-kangaskhan: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Surprised, Joyous (shiny), Surprised (shiny).
+gen1/0121-starmie-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen1/0123-scyther: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Determined (shiny).
+gen1/0129-magikarp: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0130-gyarados: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen1/0135-jolteon: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen1/0138-omanyte: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen1/0144-articuno-galar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1.
+gen1/0145-zapdos: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen1/0146-moltres-galar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Joyous, Special0, Surprised, Joyous (shiny), Special0 (shiny), Surprised (shiny).
+gen1/0150-mewtwo: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen2/0154-meganium: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0162-furret: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special1 (shiny).
+gen2/0164-noctowl: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised, Surprised (shiny).
+gen2/0165-ledyba: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0166-ledian: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0174-igglybuff: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Shouting (shiny).
+gen2/0177-natu: The backdrop of these portraits is not one the collab's portraits share, and was kept: Stunned, Stunned (shiny).
+gen2/0179-mareep: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting (shiny).
+gen2/0182-bellossom: The backdrop of these portraits is not one the collab's portraits share, and was kept: Teary-Eyed (shiny).
+gen2/0187-hoppip: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen2/0189-jumpluff: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad (shiny).
+gen2/0190-aipom: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0194-wooper: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0198-murkrow: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry (shiny), Shouting (shiny), Surprised (shiny), Angry (shiny), Shouting (shiny).
+gen2/0198-murkrow: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0199-slowking: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Dizzy, Determined (shiny), Dizzy (shiny).
+gen2/0202-wobbuffet: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0214-heracross: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0215-sneasel-hisui: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0215-sneasel: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0216-teddiursa: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen2/0219-magcargo: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen2/0221-piloswine: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0224-octillery: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0232-donphan: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen2/0244-entei: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad, Sigh, Teary-Eyed, Sad (shiny), Sigh (shiny), Teary-Eyed (shiny).
+gen3/0256-combusken: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen3/0257-blaziken: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen3/0260-swampert-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen3/0270-lotad: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Joyous (shiny).
+gen3/0286-breloom: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special2, Special2 (shiny).
+gen3/0296-makuhita: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Surprised, Surprised (shiny).
+gen3/0315-roselia: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen3/0316-gulpin: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen3/0317-swalot: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen3/0327-spinda: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Shouting (shiny).
+gen3/0332-cacturne: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen3/0348-armaldo: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Shouting (shiny).
+gen3/0358-chimecho: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special3, Special3 (shiny).
+gen3/0359-absol-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry (shiny), Crying (shiny), Joyous (shiny), Special0 (shiny).
+gen3/0366-clamperl: The backdrop of these portraits is not one the collab's portraits share, and was kept: Crying, Determined, Crying (shiny), Determined (shiny), Surprised (shiny).
+gen3/0369-relicanth: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen3/0384-rayquaza: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen3/0386-deoxys: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special1 (shiny).
+gen3/0715-deoxys-attack: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad, Special1, Sad (shiny), Special1 (shiny).
+gen3/0716-deoxys-defense: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special1 (shiny).
+gen3/0717-deoxys-speed: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special1 (shiny).
+gen4/0392-infernape: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous.
+gen4/0396-starly: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0397-staravia: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0398-staraptor: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0402-kricketune: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0403-shinx: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0405-luxray: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0406-budew: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen4/0407-roserade: The female's sheets of these animations are timed differently, and were not brought: Pose.
+gen4/0407-roserade: The shiny sheets of these animations are cut differently from the plain ones, so they show the plain colors: Pose.
+gen4/0412-burmy: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Happy (shiny).
+gen4/0415-combee: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0416-vespiquen: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special0 (shiny), Special1 (shiny).
+gen4/0417-pachirisu: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen4/0417-pachirisu: The shiny sheets of these animations are cut differently from the plain ones, so they show the plain colors: Wake, Laying.
+gen4/0424-ambipom: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0428-lopunny: The backdrop of these portraits is not one the collab's portraits share, and was kept: Crying, Shouting, Stunned, Crying (shiny), Joyous (shiny), Stunned (shiny).
+gen4/0429-mismagius: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Joyous (shiny).
+gen4/0432-purugly: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen4/0434-stunky: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sigh.
+gen4/0436-bronzor: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen4/0443-gible: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0444-gabite: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0448-lucario-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Inspired, Happy (shiny), Inspired (shiny).
+gen4/0449-hippopotas: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0450-hippowdon: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen4/0450-hippowdon: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0453-croagunk: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0454-toxicroak: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0456-finneon: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0457-lumineon: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0459-snover: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0461-weavile: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen4/0464-rhyperior: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen4/0472-gliscor: The backdrop of these portraits is not one the collab's portraits share, and was kept: Teary-Eyed.
+gen4/0480-uxie: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Sad.
+gen4/0483-dialga: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised (shiny).
+gen4/0486-regigigas: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Angry (shiny).
+gen4/0487-giratina: The backdrop of these portraits is not one the collab's portraits share, and was kept: Dizzy (shiny).
+gen4/0488-cresselia: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen4/0491-darkrai: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Special0, Special1, Shouting (shiny), Special0 (shiny), Special1 (shiny).
+gen4/0719-wormadam-trash-cloak: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special1 (shiny).
+gen5/0500-emboar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Crying (shiny).
+gen5/0502-dewott: The shiny sheets of these animations are cut differently from the plain ones, so they show the plain colors: Strike, Shoot.
+gen5/0508-stoutland: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Special0, Shouting (shiny), Special0 (shiny).
+gen5/0518-musharna: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad, Special0, Sad (shiny), Special0 (shiny).
+gen5/0531-audino: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting (shiny), Surprised (shiny).
+gen5/0540-sewaddle: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal.
+gen5/0545-scolipede-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen5/0547-whimsicott: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny), Surprised (shiny).
+gen5/0549-lilligant: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised (shiny).
+gen5/0555-darmanitan-galar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Teary-Eyed, Teary-Eyed (shiny).
+gen5/0556-maractus: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry (shiny), Shouting (shiny).
+gen5/0557-dwebble: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Sad, Shouting, Special0, Determined (shiny), Sad (shiny), Shouting (shiny), Special0 (shiny).
+gen5/0558-crustle: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen5/0563-cofagrigus: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special2, Special2 (shiny).
+gen5/0566-archen: The shiny sheets of these animations are cut differently from the plain ones, so they show the plain colors: Walk, Attack, Strike, Shoot, Idle.
+gen5/0571-zoroark-hisui: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Inspired, Joyous, Shouting, Angry (shiny), Inspired (shiny), Joyous (shiny), Shouting (shiny).
+gen5/0572-minccino: The backdrop of these portraits is not one the collab's portraits share, and was kept: Inspired.
+gen5/0573-cinccino: The backdrop of these portraits is not one the collab's portraits share, and was kept: Teary-Eyed, Teary-Eyed (shiny).
+gen5/0578-duosion: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen5/0582-vanillite: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special3, Special3 (shiny).
+gen5/0589-escavalier: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Dizzy, Shouting, Surprised, Shouting (shiny), Sigh (shiny).
+gen5/0591-amoonguss: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Crying, Determined, Inspired, Pain, Shouting, Surprised, Teary-Eyed, Worried, Angry (shiny), Crying (shiny), Determined (shiny), Inspired (shiny), Pain (shiny), Shouting (shiny), Surprised (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen5/0592-frillish: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen5/0607-litwick: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen5/0609-chandelure: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special3, Special1 (shiny), Special3 (shiny).
+gen5/0628-braviary: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Crying (shiny), Joyous (shiny).
+gen5/0630-mandibuzz: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry (shiny).
+gen5/0635-hydreigon: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen5/0637-volcarona: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Normal (shiny), Shouting (shiny).
+gen5/0638-cobalion: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen5/0644-zekrom: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen5/0647-keldeo: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad, Worried, Pain (shiny), Sad (shiny).
+gen5/0744-kyurem-black: The backdrop of these portraits is not one the collab's portraits share, and was kept: Dizzy, Shouting, Sigh, Dizzy (shiny), Shouting (shiny), Sigh (shiny).
+gen6/0652-chesnaught-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen6/0652-chesnaught: The backdrop of these portraits is not one the collab's portraits share, and was kept: Inspired, Joyous, Sad, Sigh, Surprised, Sad (shiny).
+gen6/0655-delphox-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen6/0658-greninja: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen6/0666-vivillon-archipelago: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Normal, Pain, Sad, Shouting, Sigh, Stunned, Surprised, Teary-Eyed, Worried, Angry (shiny), Determined (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Worried (shiny).
+gen6/0666-vivillon-continental: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Normal, Pain, Sad, Shouting, Sigh, Stunned, Surprised, Teary-Eyed, Worried, Determined (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen6/0666-vivillon-elegant: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Normal, Pain, Sad, Shouting, Sigh, Stunned, Surprised, Teary-Eyed, Worried, Angry (shiny), Determined (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Worried (shiny).
+gen6/0666-vivillon-fancy: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined (shiny), Shouting (shiny), Sigh (shiny), Surprised (shiny), Worried (shiny).
+gen6/0666-vivillon-garden: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Inspired, Sigh, Stunned, Worried, Determined (shiny), Happy (shiny), Inspired (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Worried (shiny).
+gen6/0666-vivillon-high-plains: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Stunned, Teary-Eyed, Worried, Determined (shiny), Happy (shiny), Inspired (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen6/0666-vivillon-jungle: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Inspired, Normal, Pain, Teary-Eyed, Worried, Angry (shiny), Happy (shiny), Inspired (shiny), Normal (shiny), Pain (shiny), Surprised (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen6/0666-vivillon-modern: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Normal, Pain, Sad, Shouting, Sigh, Stunned, Surprised, Teary-Eyed, Worried, Angry (shiny), Determined (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Worried (shiny).
+gen6/0666-vivillon-ocean: The backdrop of these portraits is not one the collab's portraits share, and was kept: Worried, Determined (shiny), Happy (shiny), Inspired (shiny).
+gen6/0666-vivillon-polar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Happy, Inspired, Normal, Shouting, Sigh, Stunned, Surprised, Teary-Eyed, Worried, Determined (shiny), Happy (shiny), Inspired (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen6/0666-vivillon-river: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry (shiny), Shouting (shiny).
+gen6/0666-vivillon-sandstorm: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sigh, Stunned, Teary-Eyed, Worried, Angry (shiny), Determined (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen6/0666-vivillon-savannah: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Pain, Sad, Determined (shiny), Pain (shiny), Sad (shiny), Sigh (shiny).
+gen6/0666-vivillon-sun: The backdrop of these portraits is not one the collab's portraits share, and was kept: Worried, Determined (shiny), Happy (shiny), Inspired (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny), Surprised (shiny), Worried (shiny).
+gen6/0666-vivillon: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Happy, Inspired, Normal, Pain, Sad, Shouting, Sigh, Stunned, Teary-Eyed, Determined (shiny), Happy (shiny), Inspired (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Stunned (shiny).
+gen6/0668-pyroar-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen6/0668-pyroar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen6/0671-florges-blue: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad, Teary-Eyed, Determined (shiny), Sad (shiny), Shouting (shiny), Teary-Eyed (shiny).
+gen6/0671-florges-orange: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined (shiny).
+gen6/0671-florges-yellow: The backdrop of these portraits is not one the collab's portraits share, and was kept: Sad, Shouting.
+gen6/0671-florges: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Shouting, Angry (shiny), Determined (shiny).
+gen6/0675-pangoro: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen6/0678-meowstic: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen6/0683-aromatisse: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous (shiny), Special0 (shiny).
+gen6/0684-swirlix: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous (shiny).
+gen6/0686-inkay: The backdrop of these portraits is not one the collab's portraits share, and was kept: Pain (shiny).
+gen6/0696-tyrunt: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised.
+gen6/0702-dedenne: The backdrop of these portraits is not one the collab's portraits share, and was kept: Dizzy, Dizzy (shiny).
+gen6/0714-noibat: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen6/0715-noivern: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Happy, Normal, Pain, Sad, Special0, Teary-Eyed, Determined (shiny), Happy (shiny), Pain (shiny), Sad (shiny), Special0 (shiny), Teary-Eyed (shiny).
+gen6/0717-yveltal: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special3, Special0 (shiny).
+gen6/0718-zygarde: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Happy, Inspired, Pain, Sad, Shouting, Sigh, Teary-Eyed.
+gen6/0721-volcanion: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised, Surprised (shiny).
+gen7/0724-decidueye: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special1, Special0 (shiny), Special1 (shiny).
+gen7/0735-gumshoos: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen7/0738-vikavolt: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal.
+gen7/0741-oricorio-pa-u: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous (shiny).
+gen7/0741-oricorio-sensu: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen7/0756-shiinotic: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen7/0763-tsareena: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Angry (shiny).
+gen7/0764-comfey: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen7/0765-oranguru: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting (shiny).
+gen7/0772-type-null: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special2, Special0 (shiny), Special2 (shiny).
+gen7/0776-turtonator: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Special0, Angry (shiny).
+gen7/0779-bruxish: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special1, Special0 (shiny).
+gen7/0785-tapu-koko: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Normal, Pain, Special0, Teary-Eyed, Angry (shiny), Determined (shiny), Normal (shiny), Pain (shiny).
+gen7/0786-tapu-lele: The backdrop of these portraits is not one the collab's portraits share, and was kept: Crying, Inspired, Joyous, Pain, Sad, Sigh, Teary-Eyed, Worried.
+gen7/0788-tapu-fini: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen7/0789-cosmog: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Inspired, Joyous, Shouting, Sigh, Surprised, Angry (shiny), Determined (shiny), Inspired (shiny), Joyous (shiny), Shouting (shiny), Sigh (shiny), Surprised (shiny).
+gen7/0791-solgaleo: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Shouting, Shouting (shiny).
+gen7/0792-lunala: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Determined (shiny), Sigh (shiny), Special0 (shiny).
+gen7/0800-necrozma-dawn-wings: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry (shiny).
+gen7/0800-necrozma-dusk-mane: The backdrop of these portraits is not one the collab's portraits share, and was kept: Pain (shiny).
+gen7/0800-necrozma: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Angry (shiny), Normal (shiny).
+gen7/0801-magearna-original: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special1, Special0 (shiny), Special1 (shiny).
+gen7/0801-magearna: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1.
+gen7/0802-marshadow: The shiny sheets of these animations are cut differently from the plain ones, so they show the plain colors: Attack, Strike, Shoot, Idle.
+gen7/0809-melmetal: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Angry (shiny), Shouting (shiny), Special2 (shiny).
+gen8/0818-inteleon: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Joyous (shiny).
+gen8/0826-orbeetle: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special1 (shiny).
+gen8/0828-thievul: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen8/0829-gossifleur: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous.
+gen8/0830-eldegoss: The backdrop of these portraits is not one the collab's portraits share, and was kept: Crying, Shouting, Special0, Worried, Crying (shiny), Shouting (shiny), Special0 (shiny), Worried (shiny).
+gen8/0831-wooloo: The backdrop of these portraits is not one the collab's portraits share, and was kept: Happy, Inspired, Sigh (shiny).
+gen8/0842-appletun: The backdrop of these portraits is not one the collab's portraits share, and was kept: Worried, Worried (shiny).
+gen8/0844-sandaconda: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Shouting.
+gen8/0849-toxtricity-lowkey: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1, Special1 (shiny).
+gen8/0849-toxtricity: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined (shiny).
+gen8/0858-hatterene: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry (shiny), Inspired (shiny).
+gen8/0861-grimmsnarl-gigantamax: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal.
+gen8/0865-sirfetchd: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Joyous (shiny), Normal (shiny), Surprised (shiny).
+gen8/0867-runerigus: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen8/0869-alcremie-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Shouting, Determined (shiny), Shouting (shiny), Surprised (shiny).
+gen8/0869-alcremie-caramel-swirl-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-caramel-swirl-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Joyous, Shouting.
+gen8/0869-alcremie-caramel-swirl-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Shouting.
+gen8/0869-alcremie-caramel-swirl-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Shouting.
+gen8/0869-alcremie-caramel-swirl-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Joyous, Shouting.
+gen8/0869-alcremie-caramel-swirl-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-caramel-swirl-strawberry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Joyous, Normal, Shouting, Joyous (shiny), Shouting (shiny), Surprised (shiny).
+gen8/0869-alcremie-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Shouting, Determined (shiny), Joyous (shiny), Shouting (shiny), Surprised (shiny).
+gen8/0869-alcremie-lemon-cream-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-lemon-cream-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Shouting, Surprised.
+gen8/0869-alcremie-lemon-cream-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-lemon-cream-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-lemon-cream-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-lemon-cream-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-lemon-cream-strawberry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Dizzy, Joyous, Normal, Shouting, Joyous (shiny), Normal (shiny), Shouting (shiny), Surprised (shiny).
+gen8/0869-alcremie-matcha-cream-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-matcha-cream-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-matcha-cream-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-matcha-cream-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-matcha-cream-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-matcha-cream-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-matcha-cream-strawberry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-mint-cream-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Surprised.
+gen8/0869-alcremie-mint-cream-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Normal, Surprised.
+gen8/0869-alcremie-mint-cream-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Surprised.
+gen8/0869-alcremie-mint-cream-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Normal, Surprised.
+gen8/0869-alcremie-mint-cream-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Surprised.
+gen8/0869-alcremie-mint-cream-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised.
+gen8/0869-alcremie-mint-cream-strawberry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised.
+gen8/0869-alcremie-rainbow-swirl-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-rainbow-swirl-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-rainbow-swirl-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-rainbow-swirl-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-rainbow-swirl-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-rainbow-swirl-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-rainbow-swirl-strawberry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting.
+gen8/0869-alcremie-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Normal, Shouting, Determined (shiny), Joyous (shiny), Shouting (shiny), Surprised (shiny).
+gen8/0869-alcremie-ruby-cream-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-ruby-cream-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-cream-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-cream-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Dizzy, Joyous, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-cream-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Shouting, Surprised.
+gen8/0869-alcremie-ruby-cream-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-ruby-cream-strawberry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Surprised.
+gen8/0869-alcremie-ruby-swirl-berry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-swirl-clover-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Joyous, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-swirl-flower-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Joyous, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-swirl-love-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Joyous, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-swirl-ribbon-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Joyous, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-swirl-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Normal, Shouting, Surprised.
+gen8/0869-alcremie-ruby-swirl-strawberry-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Shouting, Surprised.
+gen8/0869-alcremie-star-sweet: The backdrop of these portraits is not one the collab's portraits share, and was kept: Determined, Normal, Shouting, Determined (shiny), Shouting (shiny), Surprised (shiny).
+gen8/0869-alcremie: The backdrop of these portraits is not one the collab's portraits share, and was kept: Shouting, Shouting (shiny).
+gen8/0876-indeedee: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special2 (shiny).
+gen8/0876-indeedee: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen8/0901-ursaluna-bloodmoon: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Determined, Dizzy, Happy, Inspired, Normal, Pain, Sad, Shouting, Sigh, Teary-Eyed, Worried, Angry (shiny), Determined (shiny), Dizzy (shiny), Happy (shiny), Inspired (shiny), Normal (shiny), Pain (shiny), Sad (shiny), Shouting (shiny), Sigh (shiny), Teary-Eyed (shiny), Worried (shiny).
+gen8/0901-ursaluna: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen8/0903-sneasler: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0 (shiny).
+gen9/0912-quaxly: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1.
+gen9/0916-oinkologne: The female has emotions of her own, which were not brought: a look's replacements do not chain.
+gen9/0920-lokix: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen9/0936-armarouge: The backdrop of these portraits is not one the collab's portraits share, and was kept: Surprised.
+gen9/0937-ceruledge: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen9/0964-palafin-hero: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special3.
+gen9/0968-orthworm: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen9/0970-glimmora: The backdrop of these portraits is not one the collab's portraits share, and was kept: Angry, Shouting, Special0, Angry (shiny), Shouting (shiny), Special0 (shiny).
+gen9/0978-tatsugiri-droopy: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0.
+gen9/0978-tatsugiri-stretchy-mega: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal, Normal (shiny).
+gen9/0978-tatsugiri-stretchy: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen9/0978-tatsugiri: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special0 (shiny).
+gen9/0981-farigiraf: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special2.
+gen9/0984-great-tusk: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal (shiny).
+gen9/0987-flutter-mane: The backdrop of these portraits is not one the collab's portraits share, and was kept: Pain, Shouting, Shouting (shiny).
+gen9/1006-iron-valiant: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special0, Special1, Special1 (shiny).
+gen9/1023-iron-crown: The backdrop of these portraits is not one the collab's portraits share, and was kept: Special1 (shiny).
+gen9/1024-terapagos-stellar: The backdrop of these portraits is not one the collab's portraits share, and was kept: Normal.
