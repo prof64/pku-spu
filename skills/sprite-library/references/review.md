@@ -5,11 +5,11 @@ page, where each sprite plays lit, in every move and look, and gets Good or Redo
 `tools/batch.py` does all of it (its docstring has the details); it needs the `spu` command (`--spu`
 or `$SPU`; built in the spu repository at `target/release/spu`).
 
-    python3 tools/batch.py add <batch> black2-white2/<id> <file.spu> --note "..." [--about "..."]
+    python3 tools/batch.py add <batch> <group>/<id> <file.spu> --note "..." [--about "..."]
     python3 tools/batch.py send <batch>       # commits and pushes the batch, asks in the queue
     python3 tools/batch.py answer <batch>     # what the owner said
     python3 tools/batch.py land <batch>       # files the good ones; the rest stay in the batch to redo
-    python3 tools/batch.py land <batch> --said-good black2-white2/<id>    # approved somewhere else
+    python3 tools/batch.py land <batch> --said-good <group>/<id>    # approved somewhere else
 
 - **What goes in**: only sprites that passed the checks and your own look at the lit sheets. When the
   bar is new, a sample of two or three first; the rest after the owner's verdict.

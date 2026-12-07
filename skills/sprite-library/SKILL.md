@@ -6,7 +6,7 @@ description: Bring Pokémon battle sprites in the pku-spu sprite library up to t
 # The sprite library
 
 The library is the repository `~/source/pk-mono/pku-spu`: finished sprites by game
-(`black2-white2/0025-pikachu.spu`, ...), unlit starting points in `sources/`, the tools in `tools/`,
+(`gen1/0025-pikachu.spu`, ...), unlit starting points in `sources/`, the tools in `tools/`,
 what was learned in `docs/`. smeargle.prof64.net shows it. A sprite is an `.spu`: change one only
 through Smeargle (its engine: the `smeargle` command, or these tools, which use it). The
 `smeargle-gen5` skill covers Smeargle itself.

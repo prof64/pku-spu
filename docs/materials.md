@@ -100,7 +100,7 @@ The two dials matter less than which pixels are given to which row, and what the
 - **Pokédex text**: every quote below is game text, taken from PokeAPI's species data (which mirrors each game's entries) and cross-checked for Black/White against Serebii's Black/White Pokédex pages (Bulbasaur, Charmander, Charizard, Blastoise and Caterpie matched word for word). The Black 2/White 2 entry is given first wherever it says something about material, since these are Black 2/White 2 sprites. Older entries keep the games' own capitals ("POKéMON").
 - **Bulbapedia** (Biology, Origin and Trivia sections): Bulbapedia blocks automated reading, so the pages were read from Internet Archive snapshots taken December 30, 2025 to January 2, 2026 (links at the end).
 - **Official art**: the Ken Sugimori-style artwork on the official Pokédex, and the **3D models** as rendered for Pokémon HOME (both from the PokeAPI sprite repository), were looked at directly.
-- **The sprites themselves**: the Black 2/White 2 sources in `sources/black2-white2/` were rendered front and back to list the surfaces that are actually drawn, check which have an "eyes closed" look, and time the tail flames.
+- **The sprites themselves**: the Black 2/White 2 sources in `sources/` were rendered front and back to list the surfaces that are actually drawn, check which have an "eyes closed" look, and time the tail flames.
 
 Nothing in any official source says how shiny or how see-through a surface is, so every number is a judgment from what the thing is. The confidence column says how directly the evidence supports it: **high** = a Pokédex entry or Bulbapedia names the material and the art agrees; **medium** = the material is named or clearly drawn, but the dial value is inferred from what that material is like in life; **low** = not stated anywhere official, an inference from design or origin.
 
@@ -716,6 +716,6 @@ Art and models:
 - Gigantamax Blastoise, official Sword/Shield site (no material named for the cannons): https://swordshield.pokemon.com/en-ca/expansionpass/pokemon/gigantamax-blastoise
 - Wikipedia, Blastoise (no material named for the cannons): https://en.wikipedia.org/wiki/Blastoise
 
-Sprites: `sources/black2-white2/0001-bulbasaur.spu` through `0010-caterpie.spu`.
+Sprites: `sources/gen1/0001-bulbasaur.spu` through `0010-caterpie.spu`.
 
 Searched and found nothing official for: moist or slimy skin on the Bulbasaur line; light passing through Charizard's wings; the Blastoise cannons being metal.

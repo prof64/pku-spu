@@ -6,13 +6,13 @@ come from a motion file, `tools/motion/<game>/<id>.py`, which `tools/animate.py`
 the library sprite (the tool's docstring is the file format). Read the approved examples before
 writing one:
 
-- `tools/motion/black2-white2/0025-pikachu.py`: drawn whole-body poses (on all fours, slumping, lying
+- `tools/motion/gen1/0025-pikachu.py`: drawn whole-body poses (on all fours, slumping, lying
   down), their female and eyes-closed versions, small hand edits (squeezed eyes), its own sparks.
-- `tools/motion/black2-white2/0004-charmander.py`: a tail flame that keeps flickering on its own part
+- `tools/motion/gen1/0004-charmander.py`: a tail flame that keeps flickering on its own part
   through the drawn poses; Ember, a burst of flame from the mouth.
-- `tools/motion/black2-white2/0058-growlithe.py`: a four-legged leap and bite; a knocked-out sprawl.
+- `tools/motion/gen1/0058-growlithe.py`: a four-legged leap and bite; a knocked-out sprawl.
 
-Their pose drawings, with the prompts that made them, are in `tools/motion/black2-white2/poses/<id>/`.
+Their pose drawings, with the prompts that made them, are in `tools/motion/<group>/poses/<id>/`.
 
 ## What each animation should be
 
@@ -74,7 +74,7 @@ for a lot of them are weird. For some, they are actually fine." So look at each 
 
     export GEMINI_API_KEY=...          # the owner's Gemini key (Google asked directly); the credentials skill finds it
                                        # (OPENROUTER_API_KEY works too, through OpenRouter)
-    P=tools/pose.py; S=black2-white2/<id>.spu
+    P=tools/pose.py; S=<group>/<id>.spu
     uv run -q $P draw $S front g/down-front --n 4 --pose "..."
     uv run -q $P draw $S back  g/down-back  --n 4 --like g/down-front-2.png --pose "..."
     uv run -q $P edit $S front poses/<id>/down-front.png e/down-front-female --look female --n 2 --change "..."

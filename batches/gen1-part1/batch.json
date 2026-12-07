@@ -4,9 +4,9 @@
   "name": "Gen 1, first ten",
   "sprites": [
     {
-      "id": "black2-white2/0006-charizard",
+      "id": "gen1/0006-charizard",
       "name": "Charizard",
-      "file": "black2-white2/0006-charizard.spu",
+      "file": "gen1/0006-charizard.spu",
       "note": "Sleep: its own bulk again, and one animation that lies down, breathes and gets up."
     }
   ],

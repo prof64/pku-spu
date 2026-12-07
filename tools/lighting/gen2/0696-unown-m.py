@@ -1,0 +1,16 @@
+SOURCE = "sources/gen2/0696-unown-m.spu"
+# Unown M: the same matte solid body and eye as Unown A (tools/lighting/gen2/0201-unown.py);
+# no Pokédex entry names what it is made of.
+BODY = [9, 8, 7, 4]
+MATERIALS = [
+    dict(name="outline", shades=[6], finish=0.1, body=0),
+    dict(name="solid body", shades=BODY, base=0, finish=0.1, body=0.05),
+    dict(name="eye (line art)", shades=[6, 9, 8, 7, 4, 5], finish=0.9, body=0),
+]
+def to(name, colors): return {c: name for c in colors}
+COLORS = {6: "outline", **to("solid body", BODY), 5: "eye (line art)"}
+RULES = [
+    dict(drawings=["eye01"], colors=to("eye (line art)", [4, 5])),
+    dict(drawings=["eye01-eyes-*"], colors=to("eye (line art)", [4, 5, 6, 7, 8, 9])),
+]
+KEEP_TOP = ["solid body"]

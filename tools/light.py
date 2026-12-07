@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Light a library sprite: say what every pixel is made of, then let Smeargle work out the rest.
 
-    tools/light.py plan  sources/black2-white2/0007-squirtle.spu plan.png   every drawing, each pixel's color number written on it
-    tools/light.py apply tools/lighting/black2-white2/0007-squirtle.py out.spu
+    tools/light.py plan  sources/gen1/0007-squirtle.spu plan.png   every drawing, each pixel's color number written on it
+    tools/light.py apply tools/lighting/gen1/0007-squirtle.py out.spu
     tools/light.py check out.spu          pixels light alone gets wrong (must be 0, in every look), rows nothing uses
     tools/light.py sheet out.spu sheet.png    front and back in every place, the material map and its legend
 
 Every change goes through Smeargle's tools (the `smeargle` command must be on PATH), so it is in the
 sprite's history and can be watched live. docs/materials.md says how the materials are chosen.
 
-A sprite's lighting is written down as a small Python file in tools/lighting/<collection>/:
+A sprite's lighting is written down as a small Python file in tools/lighting/<group>/:
 
   SOURCE      the sprite to start from, relative to this repository (or a list: the first that exists).
               One that already has lighting is stripped of it first.

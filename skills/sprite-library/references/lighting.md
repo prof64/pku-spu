@@ -8,18 +8,18 @@ materials were not thought through part by part, and because sprites looked shin
 Read first, fully: `docs/materials.md` (the sections "The standard materials" and "What every pixel is:
 shades, lines and marks", then the "Part 1, continued" sections: each holds a generation's lessons), the
 docstring of `tools/light.py` (the file format), and two finished files:
-`tools/lighting/black2-white2/0008-wartortle.py` (fur, shell, one white shared by four surfaces) and
+`tools/lighting/gen1/0008-wartortle.py` (fur, shell, one white shared by four surfaces) and
 `0003-venusaur.py` (plants, markings, a female look, the unused palette color as a white's shade).
 
 ## The tool
 
     L=tools/light.py
-    python3 $L plan  sources/black2-white2/0011-metapod.spu plan.png     # every drawing, each pixel's color number on it
+    python3 $L plan  sources/gen1/0011-metapod.spu plan.png     # every drawing, each pixel's color number on it
     python3 $L apply 0011-metapod.py 0011-metapod.spu                  # builds and checks it: must print ok
     python3 $L sheet 0011-metapod.spu 0011-metapod.png                 # both views in every place, the material map, a legend
     python3 $L check 0011-metapod.spu
 
-In the file, `SOURCE = "sources/black2-white2/0011-metapod.spu"` (relative to the repository). For
+In the file, `SOURCE = "sources/gen1/0011-metapod.spu"` (relative to the repository). For
 exact pixels: `smeargle call <file> read_picture '{"drawing":"<id>","view":"battle-front"}'`;
 `smeargle call <file> overview` lists views, drawings, palettes (normal and shiny) and looks.
 

@@ -7,9 +7,9 @@ page.
 
 | Folder | What is in it |
 | --- | --- |
-| `black2-white2/`, `uranium/`, `insurgence/` | The library: finished sprites, each looked over before it was filed here. `index.json` lists them, `thumbs/` has a picture of each. |
+| `gen1/` … `gen9/`, `tandor/`, `torren/` | The library: finished sprites, each looked over before it was filed here, grouped as below. `index.json` lists them, `thumbs/` has a picture of each. |
 | `batches/` | Sprites made and waiting to be looked over, by batch. Smeargle shows them too, marked "In review". |
-| `sources/` | Where new sprites start: every sprite of Pokémon Black 2 & White 2 (750, as the game stores them), Pokémon Uranium (334) and Pokémon Insurgence (50), as parts and animation without lighting. `sources/index.json` lists them, `sources/thumbs/` has a picture of each. Smeargle shows the ones the library does not have yet, so every sprite is there with what it still lacks. |
+| `sources/` | Where new sprites start, in the same groups: every sprite of Pokémon Black 2 & White 2 (750, as the game stores them), Pokémon Uranium (334) and Pokémon Insurgence (50), as parts and animation without lighting. `sources/index.json` lists them, `sources/thumbs/` has a picture of each. Smeargle shows the ones the library does not have yet, so every sprite is there with what it still lacks. |
 | `tools/` | `batch.py` (below, and `batch.py gaps`: what every sprite lacks); `light.py`, which lights a sprite from a small file in `tools/lighting/` saying what every pixel is made of; `animate.py`, which gives a sprite more animations (Attack, Hit, Faint) from a motion file in `tools/motion/`, written once for both views; and `pose.py`, which has an image model draw a pose the art does not have from the sprite itself, snapped to its own pixels and colors (kept in `tools/motion/<game>/poses/`). |
 | `skills/` | `sprite-library`: how an agent brings sprites up to the library's bar (lighting, moves, review, filing), with approved and rejected examples. |
 | `docs/` | What each surface of a Pokémon is made of, and how to set its material: [materials.md](docs/materials.md), with [material-hints.md](docs/material-hints.md) listing the surfaces easy to get wrong for every Pokémon in the sources. The animations every sprite has, and how a game picks one: [animations.md](docs/animations.md). |
@@ -17,6 +17,21 @@ page.
 The artwork belongs to its original creators and the teams behind each game;
 nothing here grants a license to it. The rigging and animation were made for
 this library.
+
+## Groups
+
+A sprite's id is `<group>/<file name>` (`gen1/0025-pikachu`, `tandor/001-orchynx`), and its
+file is at that path in the library, in `sources/` and in a batch.
+
+- **Official Pokémon** are grouped by generation, `gen1` to `gen9`, by the species' national
+  dex number. A form, mega or regional variant sits with its species; the Pokéstar Studios
+  props and the eggs are in `gen5`.
+- **A fan game's** are grouped by its region, with the game that introduced it: `tandor`
+  (Pokémon Uranium), `torren` (Pokémon Insurgence).
+
+A game is where a part of a sprite came from, not where the Pokémon is filed. `tools/batch.py`
+lists the groups (`GROUPS`), and `index.json` describes each that has sprites under
+`collections`.
 
 ## One schema: PKU
 
@@ -76,7 +91,7 @@ A sprite is looked at by a person before it goes in the library. Batches wait
 in `batches/<name>/`, and `tools/batch.py` moves them along:
 
 ```sh
-tools/batch.py add first-six black2-white2/0001-bulbasaur ~/work/bulbasaur.spu --note "what to look at"
+tools/batch.py add first-six gen1/0001-bulbasaur ~/work/bulbasaur.spu --note "what to look at"
 tools/batch.py send first-six     # commit, push, and ask in the queue at console.prof64.net
 tools/batch.py answer first-six   # what was answered
 tools/batch.py land first-six     # file the good ones in the library, keep the rest to redo
