@@ -44,7 +44,8 @@ is what the library's schema asks of `portrait` and the `map-` views. As they ar
 - **Portrait**: the Pokémon alone, on nothing: the backdrop the collab draws behind it is taken
   out (`pmd_backdrop` says how it is told from the Pokémon), so a game puts its own behind. Where
   the backdrop is one of a kind (some one portrait in twenty-five: a burst of rays, a pattern) it
-  is kept, and the import extra says so. `Normal` is the portrait; every other emotion is a look of the schema's emotion
+  is kept, and the import extra says so. Where it is only partly one the portraits share, a corner
+  or a zigzag of it may stay: nothing of the Pokémon is taken out to be rid of it. `Normal` is the portrait; every other emotion is a look of the schema's emotion
   dial (`happy`, `teary-eyed`; `special-0` and the like are the sprite's own). The collab's
   flipped drawings (`Normal^`) are left out.
 - **Map views**: each animation sheet has a row per direction, in the schema's order from
@@ -522,7 +523,7 @@ PMD = "PMD Sprite Collab"
 PMD_SITE = "https://sprites.pmdcollab.org/"
 PMD_LICENCE = "CC BY-NC 4.0"
 PMD_GAME = "Pokémon Mystery Dungeon"
-PMD_TOOL = 1       # raised when what this tool brings from the same commit changes, so that a rerun redoes it
+PMD_TOOL = 2       # raised when what this tool brings from the same commit changes, so that a rerun redoes it
 # The collab's animations the schema knows by another name; the rest keep their own, in the schema's spelling.
 PMD_ANIMATIONS = {"Idle": "idle", "Walk": "walk", "Attack": "attack", "SpAttack": "special", "Hurt": "hit", "Faint": "faint",
                   "Sleep": "sleep", "Eat": "eat", "Hop": "hop", "Nod": "nod"}
@@ -543,11 +544,19 @@ def rgba(path):
 def pmd_portraits(folder, backdrops, kept):
     """{emotion: picture} of a collab portrait folder (its own files, not its forms'), the Pokémon
     alone: the backdrop it is drawn on is taken out. `kept` gets the emotions whose backdrop could not be."""
-    out = {}
+    out, arts = {}, {}
     for file in sorted(folder.glob("*.png")) if folder.is_dir() else []:
         if "^" not in file.stem:
-            art = rgba(file)
-            behind = pmd_backdrop(art, backdrops) if art.shape[0] == art.shape[1] else None
+            arts[file] = rgba(file)
+    # the Pokémon's own colors: in more than half of its emotions, when it has enough of them to tell
+    seen = {}
+    for art in arts.values():
+        for c in np.unique(art[..., 0].astype(np.int64) << 16 | art[..., 1].astype(np.int64) << 8 | art[..., 2]).tolist():
+            seen[c] = seen.get(c, 0) + 1
+    worn = [c for c, n in seen.items() if n * 2 > len(arts)] if len(arts) >= 4 else []
+    for file, art in arts.items():
+        if True:
+            behind = pmd_backdrop(art, backdrops, worn) if art.shape[0] == art.shape[1] else None
             if behind is None or not behind.any():
                 kept.append(f"{file.parent.name if file.parent != folder else ''}{file.stem}")
             else:
@@ -593,7 +602,7 @@ def joined(mask):
     return groups, count
 
 
-def pmd_backdrop(art, backdrops, near=12):
+def pmd_backdrop(art, backdrops, worn=(), near=12):
     """Which pixels of a collab portrait are its backdrop, not the Pokémon: a mask. All False when
     the backdrop is not one the collab's portraits share (a burst of rays, a pattern of its own).
 
@@ -601,7 +610,8 @@ def pmd_backdrop(art, backdrops, near=12):
     carry the same backdrop a few levels off). From what it marks around the frame's edge, each
     row's own backdrop color is read, and only pixels of exactly that color are taken out: the
     frame's edge inward, and enclosed patches (between an ear and the head). A pale face a shade
-    off the backdrop stays."""
+    off the backdrop stays. `worn`: colors the Pokémon itself has (it wears them in most of its
+    emotions, whose backdrops differ), which are never taken for backdrop."""
     size = art.shape[0]
     rgb, mask = art[..., :3].astype(np.int16), np.zeros(art.shape[:2], bool)
     edge = np.zeros_like(mask)
@@ -639,7 +649,59 @@ def pmd_backdrop(art, backdrops, near=12):
         group = groups == g
         if not (group & edge).any() and group.sum() < 3:
             exact[group] = False
-    return exact
+    guard = np.isin(code, list(worn))
+    exact &= ~guard
+    return pmd_backdrop_spread(art, code, exact, guard) if exact.any() else exact
+
+
+def pmd_backdrop_spread(art, code, mask, guard, step=40):
+    """Carry a portrait's backdrop, found in part, to the rest of it. Two ways, turn about, until neither adds:
+
+    - a pixel beside the backdrop, of a color the backdrop has within two rows of it, is backdrop
+      (the dither where two bands meet, which no one row's color covers);
+    - a run of pixels from the frame's side inward, of one color (or two, alternating), lying along
+      backdrop above or below it for most of its length and a band's step from that backdrop's
+      color, is backdrop (bands whose shade the known backdrops did not have). An outline is no
+      band's step from a backdrop, so the Pokémon is not entered where it leaves the frame."""
+    size = mask.shape[0]
+    rgb = art[..., :3].astype(np.int16)
+    mask = mask.copy()
+    while True:
+        before = mask.sum()
+        # 1: colors the backdrop has nearby, spread from it
+        near = np.zeros_like(mask)
+        for y in range(size):
+            rows = slice(max(0, y - 2), y + 3)
+            near[y] = np.isin(code[y], np.unique(code[rows][mask[rows]])) & ~guard[y]
+        todo = list(zip(*np.nonzero(mask)))
+        while todo:
+            a, b = todo.pop()
+            for c, d in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if 0 <= c < size and 0 <= d < size and near[c, d] and not mask[c, d]:
+                    mask[c, d] = True
+                    todo.append((c, d))
+        # 2: bands from the frame's sides
+        for y in range(size):
+            for xs in (range(size), range(size - 1, -1, -1)):
+                xs = list(xs)
+                if mask[y, xs[0]]:
+                    continue
+                pair = (code[y, xs[0]], code[y, xs[1]])
+                run = []
+                for n, x in enumerate(xs):
+                    if mask[y, x] or guard[y, x] or code[y, x] != pair[n % 2]:
+                        break
+                    run.append(x)
+                if len(run) < 2:
+                    continue
+                beside = [(y + dy, x) for x in run for dy in (-1, 1) if 0 <= y + dy < size and mask[y + dy, x]]
+                if len({x for _, x in beside}) < 0.6 * len(run):
+                    continue
+                ours, theirs = rgb[y, run].reshape(-1, 3).mean(0), np.array([rgb[r, x] for r, x in beside]).mean(0)
+                if np.abs(ours - theirs).max() <= step:
+                    mask[y, run] = True
+        if mask.sum() == before:
+            return mask
 
 
 def pmd_sheets(folder):
@@ -750,6 +812,18 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
                  pmd_portraits(folder("portrait", "0001", g), backdrops, kept.setdefault((g, "shiny"), [])))
              for g in ({"0000", male, female} - {None} if "portrait" in parts else ())}
     faces.setdefault("0000", ({}, {}))
+    # the shiny is the same drawing in other colors, so what is backdrop in one is backdrop in the other
+    for g, (own, shiny) in faces.items():
+        for which in ("plain", "shiny"):
+            kept[(g, which)] = []
+        for emotion in own:
+            other = shiny.get(emotion)
+            if other is not None and other.shape == own[emotion].shape:
+                behind = (own[emotion][..., 3] == 0) | (other[..., 3] == 0)
+                own[emotion][behind] = 0
+                other[behind] = 0
+        for which, arts in (("plain", own), ("shiny", shiny)):
+            kept[(g, which)] = [emotion for emotion, art in arts.items() if art[..., 3].min() == 255]
     first = "0000" if "Normal" in faces["0000"][0] else male if male and "Normal" in faces[male][0] else female if female and "Normal" in faces[female][0] else None
     if first and "portrait" in parts:
         own, shiny = faces[first]
