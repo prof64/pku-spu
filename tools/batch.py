@@ -272,6 +272,8 @@ def laid_out(spu, source):
     scale. A list of (code, plain sentence); empty when it is."""
     listed = subprocess.run([spu, "info", str(source)], capture_output=True, text=True).stdout
     names = dict(re.findall(r"^view (\S+) \((.*?)\):", listed, re.M))
+    if not any(view.startswith("battle-") for view in names):
+        return []      # a stub with no battle views yet: the layout is the battle views', and there is nothing to lay out
     if "battle-front" not in names:
         return [("layout:unseen", "It has no battle-front view to check the layout of.")]
     looked = [(names[view], seen(spu, source, view)) for view in ("battle-front", "battle-back") if view in names]

@@ -10,12 +10,13 @@ page.
 | `gen1/` … `gen9/`, `tandor/`, `torren/` | The library: finished sprites, each looked over before it was filed here, grouped as below. `index.json` lists them, `thumbs/` has a picture of each. |
 | `batches/` | Sprites made and waiting to be looked over, by batch. Smeargle shows them too, marked "In review". |
 | `sources/` | Where new sprites start, in the same groups: every sprite of Pokémon Black 2 & White 2 (750, as the game stores them), Pokémon Uranium (334) and Pokémon Insurgence (50), as parts and animation without lighting. `sources/index.json` lists them, `sources/thumbs/` has a picture of each. Smeargle shows the ones the library does not have yet, so every sprite is there with what it still lacks. |
-| `tools/` | `batch.py` (below, and `batch.py gaps`: what every sprite lacks); `light.py`, which lights a sprite from a small file in `tools/lighting/` saying what every pixel is made of; `animate.py`, which gives a sprite more animations (Attack, Hit, Faint) from a motion file in `tools/motion/`, written once for both views; and `pose.py`, which has an image model draw a pose the art does not have from the sprite itself, snapped to its own pixels and colors (kept in `tools/motion/<game>/poses/`). |
+| `tools/` | `consolidate.py`, which brings another source of sprites into the library (below); `batch.py` (below, and `batch.py gaps`: what every sprite lacks); `light.py`, which lights a sprite from a small file in `tools/lighting/` saying what every pixel is made of; `animate.py`, which gives a sprite more animations (Attack, Hit, Faint) from a motion file in `tools/motion/`, written once for both views; and `pose.py`, which has an image model draw a pose the art does not have from the sprite itself, snapped to its own pixels and colors (kept in `tools/motion/<game>/poses/`). |
 | `skills/` | `sprite-library`: how an agent brings sprites up to the library's bar (lighting, moves, review, filing), with approved and rejected examples. |
 | `docs/` | What each surface of a Pokémon is made of, and how to set its material: [materials.md](docs/materials.md), with [material-hints.md](docs/material-hints.md) listing the surfaces easy to get wrong for every Pokémon in the sources. The animations every sprite has, and how a game picks one: [animations.md](docs/animations.md). |
 
 The artwork belongs to its original creators and the teams behind each game;
-nothing here grants a license to it. The rigging and animation were made for
+nothing here grants a license to it. The portraits and map sprites are from the PMD Sprite
+Collab, under CC BY-NC 4.0, credited artist by artist in each sprite. The rigging and animation were made for
 this library.
 
 ## Groups
@@ -32,6 +33,26 @@ file is at that path in the library, in `sources/` and in a batch.
 A game is where a part of a sprite came from, not where the Pokémon is filed. `tools/batch.py`
 lists the groups (`GROUPS`), and `index.json` describes each that has sprites under
 `collections`.
+
+## Sources, consolidated
+
+A Pokémon is one sprite, and its parts may come from different places: battle views from a
+game, the portrait and map views from the [PMD Sprite Collab](https://sprites.pmdcollab.org/).
+`tools/consolidate.py` brings a source in (its head says how each is read, and how to add one):
+
+```sh
+tools/consolidate.py pmd-collab ~/SpriteCollab      # a checkout of PMDCollab/SpriteCollab
+tools/batch.py gaps                                 # check every sprite again, rewrite the indexes
+```
+
+- A Pokémon the library has gets the parts in every file of it (finished, in `sources/`, waiting
+  in a batch). **One it does not have gets a stub**: `sources/<group>/<number>-<name>.spu`,
+  holding only what the source gives. No source skips a Pokémon.
+- **Every sprite carries credits**, in its `credits.json` extra: for each part (battle, map,
+  portrait, lighting, animation, looks), who made it, the game or collection it is taken from,
+  and what it was redrawn from. Smeargle shows them. The collab's art is CC BY-NC 4.0 and asks
+  for that credit; each artist is named in the sprite.
+- Run again, it replaces its own parts and leaves the rest alone.
 
 ## One schema: PKU
 
@@ -51,7 +72,8 @@ says what a schema is):
 - **Looks**: shiny and eyes closed; female and the emotions where a sprite
   has them.
 
-No sprite has all of it yet: none has map views or a portrait. The three
+No sprite has all of it yet: the map views and portraits come from the PMD Sprite Collab, unlit
+and without an eyes-closed look, and most battle views still lack moves. The three
 indexes say what each sprite still lacks, as short codes (`view:portrait`,
 `animation:sleep`, `cue:attack:strike`, and `layout:scale` and the like where
 it is not laid out as below), and Smeargle shows it: six marks on each tile, a
