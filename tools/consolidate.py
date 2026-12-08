@@ -56,8 +56,8 @@ is what the library's schema asks of `portrait` and the `map-` views. As they ar
   collab marks under every frame, so a hop leaves the ground. A left-facing view that is its
   right-facing one mirrored is left out, as the schema lets it be.
 - **Recolored**: where the collab's sprite is not in the colors of the library's battle sprite, it
-  is recolored as it is brought (`PMD_RECOLORED`: Bulbasaur's map views, teal with a green bulb as
-  in Black 2 & White 2), and the owner is credited as an author of that part beside the collab's.
+  is recolored as it is brought (`PMD_RECOLORED`: Bulbasaur's map views and portrait, teal with a green bulb
+  as in Black 2 & White 2), and the owner is credited as an author of that part beside the collab's.
   A rerun brings it the same.
 - **Animations**: a frame's duration is in sixtieths of a second, which is a tick here.
   Idle, Walk, Attack, SpAttack (the schema's Special), Hurt (Hit), Faint, Sleep, Eat, Hop and Nod
@@ -874,9 +874,59 @@ def pmd_bulbasaur(plain, shiny):
     return out, other
 
 
+def pmd_bulbasaur_portrait(plain, shiny, guide):
+    """Bulbasaur's portrait in the colors of its battle sprite (Black 2 & White 2: a teal body, a
+    lime bulb), plain and shiny. The collab's portraits are one green all over, plain and shiny; its
+    Altcolor form is the same drawing with a teal body and a green bulb (`guide`), so the guide's
+    pixel says which a pixel is. Each
+    green keeps its place from light to dark, set on the battle sprite's shades for its region;
+    the outline, eyes, mouth and highlights stay as they are."""
+    if guide is None or guide.shape != plain.shape:
+        return plain, shiny
+    rgb, twin = plain[..., :3].astype(float) / 255, guide[..., :3].astype(float) / 255
+    solid = plain[..., 3] > 0
+
+    def hue_sat(c):
+        mx, mn = c.max(-1), c.min(-1)
+        d = np.where(mx > mn, mx - mn, 1)
+        r, g, b = c[..., 0], c[..., 1], c[..., 2]
+        h = np.where(mx == r, (g - b) / d % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60
+        return np.where(mx > mn, h, -1), np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-9), 0)
+
+    h, s = hue_sat(rgb)
+    th, _ = hue_sat(twin)
+    green = solid & (h >= 75) & (h <= 135) & (s > 0.12)
+    bulb = green & (th >= 75) & (th <= 140)
+    body = green & ~bulb
+    light = rgb @ np.array([0.299, 0.587, 0.114])
+    ramps = {  # dark to light: (plain, shiny), the battle sprite's shades
+        "body": (["194a4a", "317373", "3a9494", "63d6b5", "84efc5"], ["316321", "528429", "73a531", "9cd64a", "bde77b"]),
+        "bulb": (["526329", "73ad31", "a5d642", "bdff73", "deffad"], ["005a10", "008421", "29ad10", "63de3a", "9cef7b"]),
+    }
+    out, other = plain.copy(), shiny.copy() if shiny is not None else None
+    for name, where in (("body", body), ("bulb", bulb)):
+        if not where.any():
+            continue
+        # the same range for every emotion, so that no face comes out lighter or darker than the rest
+        lo, hi = shade("4f674f") @ np.array([0.299, 0.587, 0.114]) / 255, shade("d7ffbf") @ np.array([0.299, 0.587, 0.114]) / 255
+        for stops, target in zip(ramps[name], (out, other)):
+            if target is None:
+                continue
+            stops = np.array([shade(c) for c in stops], float)
+            at = np.clip(light[where] - lo, 0, None) / (hi - lo) * (len(stops) - 1)
+            at = np.clip(at, 0, len(stops) - 1)
+            i = np.clip(np.floor(at).astype(int), 0, len(stops) - 2)
+            f = (at - i)[:, None]
+            # whole steps only, so the shades stay a few clean colors as pixel art has
+            f = np.round(f * 2) / 2
+            target[where, :3] = np.round(stops[i] * (1 - f) + stops[i + 1] * f).astype(np.uint8)
+    return out, other
+
+
 # The collab's sprites that are recolored as they are brought, so that a rerun brings them the same:
-# "species/form": (the part, how a frame (plain, shiny) is recolored, the note of the credit)
-PMD_RECOLORED = {"0001/0000": ("map", pmd_bulbasaur, "recolored to match the battle sprite")}
+# "species/form": {part: how a picture (plain, shiny) is recolored}, and the note of the credit
+# (a portrait's is also given the same emotion of the form named here, as its guide)
+PMD_RECOLORED = {"0001/0000": ({"map": pmd_bulbasaur, "portrait": pmd_bulbasaur_portrait, "guide": "0001"}, "recolored to match the battle sprite")}
 
 
 def pmd_sheets(folder):
@@ -989,6 +1039,14 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
     first = "0000" if "Normal" in faces["0000"][0] else male if male and "Normal" in faces[male][0] else female if female and "Normal" in faces[female][0] else None
     if first and "portrait" in parts:
         own, shiny = faces[first]
+        recolors, recolored = PMD_RECOLORED.get(f"{dex}/{form_key}", ({}, None))
+        if recolors.get("portrait"):
+            for emotion in own:
+                guide = checkout / "portrait" / dex / recolors["guide"] / f"{emotion}.png"
+                guide = rgba(guide) if guide.is_file() else None
+                own[emotion], twin = recolors["portrait"](own[emotion], shiny.get(emotion), guide)
+                if twin is not None:
+                    shiny[emotion] = twin
         size = own["Normal"].shape
         picture = lambda emotion, a, b: (a[emotion], b[emotion] if emotion in b and b[emotion].shape == size else None, size[1] // 2, size[0])
         looks = {}
@@ -1002,6 +1060,8 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
         found.credits.append({"part": "portrait", "role": "source", "name": PMD, "url": f"{PMD_SITE}#/{dex}", "licence": PMD_LICENCE})
         credit("portrait", "portrait", "0000", first, "")
         credit("portrait", "portrait", "0001", first, "The shiny colors.")
+        if recolors.get("portrait"):
+            found.credits.append({"part": "portrait", "role": "author", "name": PROF, "note": recolored})
         if other:
             credit("portrait", "portrait", "0000", other, "The female.")
             credit("portrait", "portrait", "0001", other, "The female's shiny colors.")
@@ -1021,7 +1081,8 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
         own, shiny = sheets[first]
         other = female if female and female != first and sheets[female][0] else None
         animations, unpaired, unmatched = [], [], []
-        _, recolor, recolored = PMD_RECOLORED.get(f"{dex}/{form_key}", (None, None, None))
+        recolors, recolored = PMD_RECOLORED.get(f"{dex}/{form_key}", ({}, None))
+        recolor = recolors.get("map")
         repaint = lambda rows: [[(*recolor(cell, twin), x, y) for cell, twin, x, y in row] for row in rows] if recolor else rows
         for name, sheet in own.items():
             # the schema's id, or the collab's name in the schema's spelling: MultiScratch is multi-scratch, Special0 special-0
