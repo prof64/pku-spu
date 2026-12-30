@@ -1,0 +1,187 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "portrait-neutral-01",
+  "sprites": [
+    {
+      "id": "gen8/0812-rillaboom",
+      "name": "Rillaboom",
+      "file": "gen8/0812-rillaboom.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0313-volbeat",
+      "name": "Volbeat",
+      "file": "gen3/0313-volbeat.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0387-turtwig",
+      "name": "Turtwig",
+      "file": "gen4/0387-turtwig.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0431-glameow",
+      "name": "Glameow",
+      "file": "gen4/0431-glameow.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/0985-scream-tail",
+      "name": "Scream Tail",
+      "file": "gen9/0985-scream-tail.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen6/0717-yveltal",
+      "name": "Yveltal",
+      "file": "gen6/0717-yveltal.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/1015-munkidori",
+      "name": "Munkidori",
+      "file": "gen9/1015-munkidori.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0404-luxio",
+      "name": "Luxio",
+      "file": "gen4/0404-luxio.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen6/0667-litleo",
+      "name": "Litleo",
+      "file": "gen6/0667-litleo.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen1/0015-beedrill",
+      "name": "Beedrill",
+      "file": "gen1/0015-beedrill.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0375-metang",
+      "name": "Metang",
+      "file": "gen3/0375-metang.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0310-manectric",
+      "name": "Manectric",
+      "file": "gen3/0310-manectric.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen1/0119-seaking",
+      "name": "Seaking",
+      "file": "gen1/0119-seaking.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen7/0774-minior",
+      "name": "Minior",
+      "file": "gen7/0774-minior.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen6/0701-hawlucha",
+      "name": "Hawlucha",
+      "file": "gen6/0701-hawlucha.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/0988-slither-wing",
+      "name": "Slither Wing",
+      "file": "gen9/0988-slither-wing.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0575-gothorita",
+      "name": "Gothorita",
+      "file": "gen5/0575-gothorita.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/1023-iron-crown",
+      "name": "Iron Crown",
+      "file": "gen9/1023-iron-crown.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0335-zangoose",
+      "name": "Zangoose",
+      "file": "gen3/0335-zangoose.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0315-roselia",
+      "name": "Roselia",
+      "file": "gen3/0315-roselia.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen8/0836-boltund",
+      "name": "Boltund",
+      "file": "gen8/0836-boltund.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0452-drapion",
+      "name": "Drapion",
+      "file": "gen4/0452-drapion.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0368-gorebyss",
+      "name": "Gorebyss",
+      "file": "gen3/0368-gorebyss.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0267-beautifly",
+      "name": "Beautifly",
+      "file": "gen3/0267-beautifly.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0415-combee",
+      "name": "Combee",
+      "file": "gen4/0415-combee.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0569-garbodor",
+      "name": "Garbodor",
+      "file": "gen5/0569-garbodor.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0597-ferroseed",
+      "name": "Ferroseed",
+      "file": "gen5/0597-ferroseed.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/1016-fezandipiti",
+      "name": "Fezandipiti",
+      "file": "gen9/1016-fezandipiti.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen6/0685-slurpuff",
+      "name": "Slurpuff",
+      "file": "gen6/0685-slurpuff.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen1/0067-machoke",
+      "name": "Machoke",
+      "file": "gen1/0067-machoke.spu",
+      "note": "Reviewed neutral portrait on black and white. Other expressions and shiny colors stay as before."
+    }
+  ]
+}
