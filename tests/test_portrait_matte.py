@@ -34,6 +34,138 @@ def example():
 
 
 class MattingTests(unittest.TestCase):
+    def test_shared_sky_in_highlight_and_loop(self):
+        f = example()
+        # Both regions share the palette and an accent border. The small
+        # highlight is a detail. The large hole is open sky inside a loop.
+        for source in (f["raw"], f["normal"]):
+            source[12:16, 12:17] = (40, 130, 170, 255)
+            source[13:15, 13:16] = BACKGROUND
+            source[18:28, 12:22] = (40, 130, 170, 255)
+            source[19:27, 13:21] = BACKGROUND
+            source[20:24, 13:21] = (180, 211, 156, 255)
+        f["raw_shiny"] = f["raw"].copy()
+        bg = f["normal"][..., 3] == 0
+        bg[13:15, 13:16] = bg[19:27, 13:21] = True
+        flags = []
+        model = {"Normal": [BACKGROUND[:3], (180, 211, 156)]}
+        after, _ = matte.check_regions(f, bg, model, flags)
+        self.assertFalse(after[13:15, 13:16].any())
+        self.assertTrue(after[19:27, 13:21].all())
+        self.assertTrue(bg[13:15, 13:16].all())
+        self.assertIn("check recovered detail", flags)
+
+    def test_split_palette_separates_a_gap_from_paint(self):
+        f = example()
+        for source in (f["raw"], f["normal"]):
+            source[15:21, 15:21] = INK
+            source[16:20, 16:20] = SKIN
+            source[16, 16:18] = BACKGROUND
+        bg = f["normal"][..., 3] == 0
+        twin = f["raw"].copy()
+        twin[16:20, 16:20] = BACKGROUND
+        # The same regular colors are used on either side of the line.
+        for source in (f["raw"], f["normal"]):
+            source[17, 17] = source[23, 23] = (141, 79, 37, 255)
+        original, _ = matte.check_regions(f, bg, MODEL, [])
+        self.assertTrue(np.array_equal(original, bg))
+        flags = []
+        after, _ = matte.check_regions(dict(f, raw_shiny=twin), bg, MODEL, flags)
+        self.assertTrue(after[16:20, 16:20].all())
+        self.assertEqual(after.sum() - bg.sum(), 16)
+        self.assertIn("check enclosed gaps", flags)
+
+    def test_single_bright_dot_is_not_a_large_highlight(self):
+        f = example()
+        for source in (f["raw"], f["normal"]):
+            source[16:19, 17:20] = (255, 243, 197, 255)
+            source[17, 18] = BACKGROUND
+        bg = f["normal"][..., 3] == 0
+        bg[17, 18] = True
+        f["raw_shiny"] = f["raw"].copy()
+        after, _ = matte.check_regions(f, bg, MODEL, [])
+        self.assertTrue(after[17, 18])
+
+    def test_two_pixel_tint_only_when_supported_on_other_edges(self):
+        f = example()
+        # A narrow opening has a thick tint between it and the line.
+        # Only one of the tints also occurs along the exposed contour.
+        tint = (101, 158, 210, 255)
+        for source in (f["raw"], f["normal"]):
+            source[12:17, 12:19] = INK
+            source[14, 14:16] = BACKGROUND
+            source[14, 16] = tint
+            source[14, 12] = (97, 151, 199, 255)
+            source[10, 20:25] = tint
+        f["raw_shiny"] = f["raw"].copy()
+        f["raw_shiny"][(f["raw"] == tint).all(-1)] = (182, 161, 87, 255)
+        f["raw_shiny"][14, [12, 15]] = SKIN
+        bg, extra = matte.check_regions(f, f["normal"][..., 3] == 0, MODEL, [])
+        self.assertTrue(bg[14, 14])
+        self.assertTrue(extra[14, 16])
+        self.assertFalse(extra[14, 12])
+        # Two-step sampling must not bleed into any other interior pixel.
+        _, a = matte.unmix(f, bg, extra)
+        self.assertTrue(0 < a[14, 16] < 255)
+        self.assertEqual(a[14, 12], 255)
+
+    def test_band_must_not_seed_from_a_solid_two_tone_marking(self):
+        other = (180, 211, 156, 255)
+        model = {"Normal": [BACKGROUND[:3], other[:3]]}
+        faces = [example() for _ in range(4)]
+        for f in faces:
+            f["drawing"] = "portrait"
+            f["raw"][:, :5] = other
+            for source in (f["normal"], f["raw"]):
+                source[10:17, 13:18] = BACKGROUND
+                source[19:26, 19:27] = INK
+                source[20:25, 20:23] = BACKGROUND
+                source[20:25, 23:26] = other
+            f["raw_shiny"] = f["raw"].copy()
+        _, _, alpha, _ = next(matte.process(faces, model))
+        self.assertTrue((alpha[10:17, 13:18] == 0).all())
+        self.assertTrue((alpha[20:25, 20:26] == 255).all())
+
+    def test_paired_pinholes_near_outline_and_isolated_dot(self):
+        f = example()
+        for source in (f["raw"], f["normal"]):
+            source[11:15, 12:20] = INK
+            source[11, [13, 15, 18]] = BACKGROUND
+        f["raw_shiny"] = f["raw"].copy()
+        after, _ = matte.check_regions(f, f["normal"][..., 3] == 0, MODEL, [])
+        self.assertTrue(after[11, 13] and after[11, 15])
+        self.assertFalse(after[11, 18])
+
+    def test_pale_rim_must_agree_in_both_looks(self):
+        f = example()
+        raw = f["raw"]
+        raw[9, [12, 18]] = (127, 204, 217, 255)
+        twin = raw.copy()
+        twin[9, 18] = SKIN
+        bg = f["normal"][..., 3] == 0
+        bg[9, [12, 18]] = False
+        after = matte.trim_rim(raw, twin, bg)
+        self.assertTrue(after[9, 12])
+        self.assertFalse(after[9, 18])
+        self.assertFalse(after[10:30, 10:30].any())
+
+    def test_diagonal_touch_does_not_merge_areas_or_wrap_at_edge(self):
+        mask = np.zeros((40, 40), bool)
+        mask[0, [0, 1, 39]] = mask[1, 2] = True
+        self.assertEqual(sorted(a.sum() for a in matte.regions(mask)), [1, 1, 2])
+        self.assertEqual(mask.sum(), 4)
+
+    def test_connected_band_inside_stable_pose_stops_at_dark_boundary(self):
+        faces = [example() for _ in range(4)]
+        for f in faces:
+            f["drawing"] = "portrait"
+            f["raw"][10:17, 13:18] = f["normal"][10:17, 13:18] = BACKGROUND
+            f["raw"][20, 20] = f["normal"][20, 20] = BACKGROUND
+        for _, _, a, flags in matte.process(faces, MODEL):
+            self.assertIn("check remaining sky bands", flags)
+            self.assertEqual(a[16, 14], 0)
+            self.assertGreater(a[20, 20], 0)
+
     def test_fit_counts_species_not_costumes(self):
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(6):
