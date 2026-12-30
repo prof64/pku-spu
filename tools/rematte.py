@@ -38,7 +38,8 @@ def build(row, faces, checkout, output, revision, model, method):
     imported = json.loads(sprite.extra("import/pmd-collab.json") or "{}")
     if imported.get("commit") != revision:
         raise ValueError(f"{row['id']}: source revision mismatch")
-    if sprite.extra(portrait_edit.RECEIPT):
+    previous = json.loads(sprite.extra(portrait_edit.RECEIPT) or "{}")
+    if previous and (not previous.get("selection") or any(f["drawing"] == "portrait" for f in faces)):
         raise ValueError(f"{row['id']}: this portrait has already been processed")
     palettes = [np.asarray(p["colors"], np.uint8) for p in sprite.palettes]
     edits, extra, records = {}, [], []
@@ -78,6 +79,8 @@ def build(row, faces, checkout, output, revision, model, method):
                    "contributor": "tools/portrait_matte.py",
                    "note": "Restore verified ink from original art, remove background remnants and recover edge color and opacity."}
     receipt = dict(method, attribution=attribution, **result)
+    if previous:
+        receipt["previous_matte"] = previous
     target = output / "candidates" / (row["id"] + ".spu")
     target.parent.mkdir(parents=True, exist_ok=True)
     # Preserve the exact input. Only Smeargle edits the working copy.

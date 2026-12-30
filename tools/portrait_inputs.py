@@ -4,6 +4,7 @@ The PMD files are returned untouched, including their backdrops. Only current
 visible pixels are compared, since a previous import removed some backgrounds.
 """
 from collections import defaultdict
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -131,6 +132,15 @@ def _match(checkout, placed, dex, key, form):
 def _faces(checkout, path, candidates):
     sprite = Sprite.read(path)
     placed = _placed(sprite)
+    # An approved regular portrait and its untouched shiny share a drawing.
+    # Protect both on subsequent runs while still processing other emotions.
+    selection = json.loads(sprite.extra("portrait-matte.json") or "{}").get("selection")
+    if selection:
+        if (selection.get("drawing"), selection.get("palette")) != ("portrait", "normal"):
+            raise ValueError(f"{path}: unsupported portrait selection")
+        actual = placed.pop("portrait")["normal"]
+        if sha256(actual.tobytes()).hexdigest() != selection.get("rgba_sha256"):
+            raise ValueError(f"{path}: previously approved portrait has changed")
     if not placed:
         return []
     key = json.loads(sprite.extra("import/pmd-collab.json") or "{}").get("key")
