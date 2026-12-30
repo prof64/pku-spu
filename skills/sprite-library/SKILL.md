@@ -55,8 +55,8 @@ sprite, and `tools/batch.py gaps` rewrites the indexes after work that did not g
 5. Before anything goes to the owner: `tools/light.py check` prints ok with 0 misses,
    `tools/animate.py check` prints ok, and you have looked at the lit sheets and every new drawing
    enlarged, yourself.
-6. The owner reviews in batches in the queue, never in chat: a few words per sprite, pictures to look
-   at. Approved sprites are filed with their lighting file, motion file and pose drawings, so each can
-   be rebuilt.
+6. Show the owner batches in chat unless session cards are on. Keep the previous credits,
+   saved edit history, lighting and motion files, and each selected pose with its matching
+   prompt and provenance record. Follow the [filing instructions](references/review.md).
 7. After a verdict, write down what it taught: `docs/materials.md` for lighting, this skill for the
    method.

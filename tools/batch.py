@@ -5,7 +5,7 @@ A sprite joins the library once a person has looked at it. A batch of them is pu
 the queue at console.prof64.net, where each is shown lit and moving (Smeargle's review
 page) and marked good or redo, with a note.
 
-    tools/batch.py add first-six gen1/0001-bulbasaur ~/work/bulbasaur.spu --note "..."
+    tools/batch.py add first-six gen1/0001-bulbasaur ~/work/bulbasaur.spu --by "..." --origin "..." --note "..."
     tools/batch.py send first-six       commit, push, and ask in the queue
     tools/batch.py answer first-six     what was answered, once it has been (--wait: held until it is)
     tools/batch.py land first-six       file the good ones in the library; keep the rest to redo
@@ -42,6 +42,11 @@ this one.
 import argparse, collections, concurrent.futures, json, os, re, shutil, struct, subprocess, sys, tempfile, zlib
 from datetime import datetime, timezone
 from pathlib import Path
+
+if __package__:
+    from . import provenance
+else:
+    import provenance
 
 ROOT = Path(__file__).resolve().parent.parent
 BATCHES = ROOT / "batches"
@@ -425,7 +430,32 @@ def add(args):
         batch["note"] = args.about
     target = there / f"{args.id}.spu"
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, target)
+    data = source.read_bytes()
+    _, _, events = provenance.read_data(data)
+    # Record the public contributor, not the account committing the batch.
+    attribution = events[-1].get("attribution", {}) if events else {}
+    by = args.by or attribution.get("contributor")
+    if not by:
+        fail("name the contributor with --by or include attribution.contributor in the last Smeargle edit")
+    origin = args.origin or attribution.get("source")
+    if not origin and events:
+        revision = next((e["input_sha256"] for e in reversed(events) if e.get("input_sha256")), None)
+        if revision:
+            origin = "Smeargle input " + revision
+        elif events[0]["tool"] == "new_sprite":
+            origin = "Created in Smeargle"
+    if not origin:
+        fail("name the source or prior revision with --origin")
+    change = provenance.prepare(target, data, operation="submit", by=by, origin=origin, review=args.review)
+    if change:
+        # Copy exactly the reviewed version, even if a live editor saves again.
+        with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+            staged = Path(tmp) / target.name
+            shutil.copyfile(source, staged)
+            if staged.read_bytes() != data:
+                fail("the sprite changed during submission. Try again with the saved version")
+            staged.replace(target)
+        provenance.append(*change)
 
     entry = {"id": args.id, "name": args.name or known_names().get(args.id) or name.replace("-", " ").title(), "file": f"{args.id}.spu"}
     if args.note:
@@ -470,6 +500,7 @@ def earlier_question(name):
 
 def send(args):
     batch = read(args.batch)
+    provenance.check()
     there = folder(args.batch).relative_to(ROOT)
     # A batch asked about before is asked about again as the next round of that question. The
     # queue closes a round still waiting when the next is asked, so nothing is withdrawn here.
@@ -486,9 +517,10 @@ def send(args):
     count = len(batch["sprites"])
     waiting(spu_command(args.spu))
     listing = str((BATCHES / "index.json").relative_to(ROOT))
-    git("add", "--", str(there), listing)
-    if git("status", "--porcelain", "--", str(there), listing):
-        git("commit", "-q", "-m", f'Batch {args.batch}: {count} sprite{"" if count == 1 else "s"} to look at', "--", str(there), listing)
+    paths = [str(there), listing, *provenance.batch_logs(args.batch)]
+    git("add", "-A", "--", *paths)
+    if git("status", "--porcelain", "--", *paths):
+        git("commit", "-q", "-m", f'Batch {args.batch}: {count} sprite{"" if count == 1 else "s"} to look at', "--", *paths)
     git("push", "-q", "origin", "HEAD")
     at = git("rev-parse", "HEAD")
 
@@ -552,6 +584,7 @@ def answer(args):
 
 def land(args):
     batch = read(args.batch)
+    provenance.check()
     if args.said_good:
         # The owner called these good somewhere other than the queue's page (in conversation). Only
         # they are filed; the rest of the batch stays as it is, still waiting to be looked at.
@@ -576,6 +609,7 @@ def land(args):
     index_file = LIBRARY / "index.json"
     index = json.loads(index_file.read_text()) if index_file.exists() else {"format": "spu-library", "sprites": []}
     kept, landed, lacks = [], [], told(index)
+    ready = []
     for sprite in batch["sprites"]:
         if sprite["id"] not in good:
             # Kept in the batch, with what was said, for whoever redoes it. (One that was
@@ -592,9 +626,17 @@ def land(args):
             kept.append(sprite)
             continue
         target = LIBRARY / sprite["file"]
+        change = provenance.prepare(target, source.read_bytes(), operation="approve",
+                                    origin=source.relative_to(ROOT).as_posix(), by="tools/batch.py",
+                                    basis=source, review=args.review)
+        ready.append((sprite, source, target, change))
+    # Complete credit and lineage checks for the whole selection before moving any file.
+    for sprite, source, target, change in ready:
         thumb = LIBRARY / "thumbs" / f'{sprite["id"]}.png'
         target.parent.mkdir(parents=True, exist_ok=True)
         thumb.parent.mkdir(parents=True, exist_ok=True)
+        provenance.append(*change)
+        provenance.retire(source, "filed", "tools/batch.py")
         shutil.move(source, target)
         run(spu, "render", str(target), str(thumb))
         entry = {"id": sprite["id"], "name": sprite["name"], "file": sprite["file"],
@@ -620,7 +662,9 @@ def land(args):
     else:
         shutil.rmtree(folder(args.batch))
         waiting(spu)
-    git("add", "-A", "--", "index.json", "thumbs", *(g for g in GROUPS if (LIBRARY / g).is_dir()), "batches")
+    provenance.check()
+    git("add", "-A", "--", "index.json", "thumbs", *(g for g in GROUPS if (LIBRARY / g).is_dir()), "batches",
+        *provenance.batch_logs(args.batch))
     how = " (called good outside the queue)" if args.said_good else ""
     git("commit", "-q", "-m", f'Batch {args.batch}: {len(landed)} in the library{how}, {len(kept)} still in the batch')
     git("push", "-q", "origin", "HEAD")
@@ -637,7 +681,9 @@ def remove(args):
     kept = [s for s in batch["sprites"] if s["id"] != args.id]
     if len(kept) == len(batch["sprites"]):
         fail(f'{args.id} is not in batch {args.batch}')
-    (folder(args.batch) / f"{args.id}.spu").unlink(missing_ok=True)
+    source = folder(args.batch) / f"{args.id}.spu"
+    provenance.retire(source, "remove", "tools/batch.py")
+    source.unlink()
     batch["sprites"] = kept
     write(args.batch, batch)
     waiting(spu_command(args.spu))
@@ -645,19 +691,23 @@ def remove(args):
 
 
 def drop(args):
-    read(args.batch)
+    batch = read(args.batch)
+    provenance.check()
     earlier = earlier_question(args.batch)
     # Only a question still waiting is withdrawn: the same call on a closed one removes its record.
     if earlier and earlier["state"] == "open":
         subprocess.run(["switchboard", "DELETE", earlier["address"]], capture_output=True)
         print("Its question was withdrawn.")
     there = str(folder(args.batch).relative_to(ROOT))
+    for sprite in batch["sprites"]:
+        provenance.retire(ROOT / there / sprite["file"], "drop", "tools/batch.py")
     shutil.rmtree(folder(args.batch))
     waiting(spu_command(args.spu))
     listing = str((BATCHES / "index.json").relative_to(ROOT))
     if git("ls-files", "--", there):
-        git("add", "-A", "--", there, listing)
-        git("commit", "-q", "-m", f"Batch {args.batch}: given up", "--", there, listing)
+        paths = [there, listing, *provenance.batch_logs(args.batch)]
+        git("add", "-A", "--", *paths)
+        git("commit", "-q", "-m", f"Batch {args.batch}: given up", "--", *paths)
         git("push", "-q", "origin", "HEAD")
     print(f"Batch {args.batch} is gone")
 
@@ -708,6 +758,9 @@ def main():
     adding.add_argument("batch")
     adding.add_argument("id", help="its library id, e.g. gen1/0001-bulbasaur")
     adding.add_argument("file", help="the .spu file")
+    adding.add_argument("--by", help="public name of the contributor, if not signed in Smeargle")
+    adding.add_argument("--origin", help="source and revision if not recorded in Smeargle")
+    adding.add_argument("--review", help="public reason for changing existing credits or replacing a prior version")
     adding.add_argument("--name", help="what it is called, when the library does not have it yet")
     adding.add_argument("--note", help="what to look at: shown beside the sprite")
     adding.add_argument("--title", help="what the batch is called")
@@ -726,6 +779,7 @@ def main():
     answering.set_defaults(act=answer)
     landing = commands.add_parser("land", help="file the good ones in the library, keep the rest to redo")
     landing.add_argument("batch")
+    landing.add_argument("--review", help="public reason to approve a change to released credits")
     landing.add_argument("--said-good", nargs="+", metavar="ID",
                          help="file only these, which the owner called good somewhere other than the queue; the rest keep waiting")
     landing.set_defaults(act=land)
@@ -741,7 +795,10 @@ def main():
     surveying = commands.add_parser("gaps", help="check every sprite against the schema again, and say in the indexes what each lacks")
     surveying.set_defaults(act=survey)
     args = parser.parse_args()
-    args.act(args)
+    try:
+        args.act(args)
+    except ValueError as error:
+        fail(str(error))
 
 
 if __name__ == "__main__":
