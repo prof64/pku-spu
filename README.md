@@ -67,6 +67,16 @@ uses the portrait's own dark outline colors with partial opacity. Check narrow
 gaps, antennae and any recovered pixels against the original artwork. The
 review journal lists uncertain backgrounds and independently drawn shinies.
 
+For neutral portraits the tool also compares matching regular and shiny
+artwork. It checks whether a narrow gap follows the background in both
+palettes, or whether the surrounding colors suggest that a cut removed an
+eye or highlight. It uses native pixels and the existing paired palette.
+Independent shiny drawings bypass this comparison. Look for
+`check enclosed gaps`, `check recovered detail`, `check pale rim` and
+`check remaining sky bands` under `review` in `results.jsonl`. These
+changes are proposals. Pay particular attention to highlights surrounded
+by dark ink and openings that show the sky through a loop.
+
 Approval of a regular neutral portrait covers only that image. Use
 `tools.portrait_pick.prepare(candidate, preview_png, output)` to match the
 reviewed PNG and keep the other expressions and shiny artwork intact.

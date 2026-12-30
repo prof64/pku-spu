@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-VERSION = 3
+VERSION = 5
 FRAME = np.zeros((40, 40), bool)
 FRAME[[0, -1]] = FRAME[:, [0, -1]] = True
 OFFSETS = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]
@@ -174,6 +174,68 @@ def backdrop(face, model, support, frequency, stable=None):
         flags.append("check shiny silhouette")
     if not prior.any():
         flags.append("previously opaque")
+    if face.get("drawing") == "portrait" and face["expression"] == "Normal" and not independent:
+        # Some earlier cuts left an entire horizontal band behind a wing.
+        # Extend a confirmed sky shade through the connected normal backdrop
+        # if its color is consistent across palettes. Unlike interior paint,
+        # these exposed patches can recur in every drawing of the same pose.
+        samples = np.bincount(inv[dropped], minlength=len(values))
+        shades = colorful & (distance <= 10) & ((samples >= 8) | (run >= 2))
+        same = np.ones_like(dropped) if twin is None else np.abs(
+            twin[..., :3].astype(int) - raw[..., :3]).max(-1) <= 18
+        sky = shades[inv] & same
+        # A white band sometimes contains checkerboard sky dots. Only accept
+        # near-white confined to a repeated alternating run beside the sky.
+        white = (rgb[inv].min(-1) >= 238) & same
+        checker = sky & alternating
+        bridged = np.zeros_like(sky)
+        bridged[:, 1:-1] = checker[:, :-2] & checker[:, 2:]
+        bridged[1:-1] |= checker[:-2] & checker[2:]
+        if ((white & FRAME).sum() >= 8 and white.sum() <= 100 and
+                (white & around(sky, True)).sum() >= white.sum() * .6):
+            bridged |= flood(white, (FRAME | around(sky, True)) & white)
+            bridged |= sky & FRAME
+        possible = (sky | (white & bridged)) & ~dropped
+        # Count only intact pixels near the existing cut. A whole face
+        # can share its color with a common sky band in both palettes.
+        substantial = possible.sum() >= 25
+        if substantial:
+            exposed = around(dropped, True)
+            idx, alpha = unmix(face, dropped)
+            remaining = (samples[inv] >= 8) & sky & (alpha == 255) & (idx == face["indices"])
+            substantial = remaining.sum() >= 25 and (remaining & (exposed | around(exposed, True))).sum() >= 3
+        if substantial:
+            # A second exposed patch may lie across the head on the same
+            # horizontal band. Require row evidence before using the frame.
+            sample = np.zeros((40, len(values)), bool)
+            rr, cc = np.where(dropped)
+            sample[rr, inv[rr, cc]] = True
+            for _ in range(2):
+                sample[1:] |= sample[:-1].copy()
+                sample[:-1] |= sample[1:].copy()
+            traced = dropped | (possible & FRAME & (sample[np.arange(40)[:, None], inv] | bridged))
+            # Demand an A-B-A dither run or a one-pixel color change
+            # directly against ink. A broad A|B boundary alone can be
+            # two solid shades of paint inside the same outline.
+            ink = ~sky & ~dropped & (raw[..., :3].mean(-1) < 155)
+            matches = np.zeros((40, 39), bool)
+            matches[:, 1:] = ink[:, :-2]
+            matches[:, :-1] |= ink[:, 2:] | (sky[:, 2:] & (inv[:, :-2] == inv[:, 2:]))
+            dy, dx = np.where(sky[:, :-1] & sky[:, 1:] & (inv[:, :-1] != inv[:, 1:]) & matches)
+            if len(dy):
+                agree = sample[dy, inv[dy, dx]] & sample[dy, inv[dy, dx + 1]]
+                traced[dy[agree], dx[agree]] = True
+            while True:
+                extended = traced | (possible & around(traced))
+                if np.array_equal(traced, extended):
+                    break
+                traced = extended
+            extension = traced & possible
+            bridge = possible & around(traced, True) & alternating & around(sky)
+            extension |= bridge
+            if extension.sum() >= 12:
+                flags.append("check remaining sky bands")
+                dropped |= extension
     if (~dropped).sum() < 65 or (prior.any() and (dropped & ~prior).sum() > (~prior).sum() * .38):
         flags.append("large cut")
         dropped = prior
@@ -229,7 +291,7 @@ def conservative_unmix(face, bg):
     return idx, opacity
 
 
-def unmix(face, bg):
+def unmix(face, bg, fringe=None):
     """Recover the ink in the exposed contour of a quantized portrait.
 
     Glow pixels often reuse the artist's shading colors, which do not lie
@@ -241,6 +303,8 @@ def unmix(face, bg):
     """
     fg = ~bg
     ring = fg & around(bg)
+    if fringe is not None:
+        ring |= fringe & fg
     idx = face["indices"].copy()
     opacity = fg.astype(np.uint8) * 255
     if not ring.any():
@@ -276,6 +340,10 @@ def unmix(face, bg):
     ink, painted = lum[iy, ix], lum[y, x]
     near = valid & (d <= 2)
     outer = near & bg[yy, xx]
+    # An unusually thick fringe may have its first sky sample two pixels
+    # away. Use the wider window only on these independently verified pixels.
+    if fringe is not None:
+        outer |= ~outer.any(1)[:, None] & valid & bg[yy, xx]
     plate = face["raw"][..., :3].astype(np.float32) @ tone
     background = (plate[yy, xx] * outer).sum(1) / outer.sum(1)
     threshold = np.minimum(ink + 32, painted - 14)
@@ -341,6 +409,180 @@ def restore_ink(face, model):
     return result
 
 
+def regions(mask):
+    """Yield side-connected regions. Never join across a diagonal ink stroke."""
+    pending = mask.copy()
+    while pending.any():
+        y, x = divmod(int(pending.argmax()), pending.shape[1])
+        area = np.zeros_like(mask)
+        area[y, x] = True
+        while True:
+            larger = area | (pending & around(area))
+            if np.array_equal(area, larger):
+                break
+            area = larger
+        pending &= ~area
+        yield area
+
+
+def trim_rim(raw, twin, bg):
+    """Trace short pale projections *from outside* against a darker line."""
+    plain = raw[..., :3].astype(int)
+    shiny = twin[..., :3].astype(int)
+    same = np.abs(plain - shiny).max(-1) <= 6
+    dark = (plain.mean(-1) < 123) & ~bg
+    target = (plain.mean(-1) > 175) & same & ~bg & around(dark)
+    outside = flood(bg, FRAME)
+    dy, dx = np.asarray(OFFSETS).T
+    for _ in range(3):
+        y, x = np.where(target & ~outside & around(outside))
+        if not len(y):
+            break
+        yy, xx = y[:, None] + dy, x[:, None] + dx
+        valid = (yy >= 0) & (yy < 40) & (xx >= 0) & (xx < 40)
+        yy, xx = yy.clip(0, 39), xx.clip(0, 39)
+        outer = outside[yy, xx] & valid
+        ink = (dark[yy, xx] & valid)[:, :4].sum(1)
+        delta = plain[yy, xx] - plain[y, x][:, None]
+        similar = (np.ptp(delta, axis=-1) <= 30) & (np.abs(delta).max(-1) <= 25)
+        near = outer & similar & (np.abs(shiny[yy, xx] - shiny[y, x][:, None]).max(-1) <= 25)
+        remove = (near.sum(1) >= 3) & (near[:, :4].sum(1) + ink >= 3)
+        # A taper can end one pixel inside the outline. Require three ink
+        # sides and a preceding step on this same projection.
+        remove |= (ink >= 3) & (outer & ~bg[yy, xx] & (np.abs(delta).max(-1) <= 52)).any(1)
+        if not remove.any():
+            break
+        outside[y[remove], x[remove]] = True
+    return bg | outside if (outside & ~bg).sum() <= 12 else bg
+
+
+def check_regions(face, bg, model, flags):
+    """Cross-check gaps and accidental holes using corresponding palette pairs.
+
+    A color in the backdrop can also occur in an eye or highlight. Look at
+    whole regions and the paint around them. Never recover a color absent
+    from the original library palette, or transfer a different silhouette.
+    """
+    twin, raw = face.get("raw_shiny"), face["raw"]
+    known = np.asarray(model.get(face["expression"], []), dtype=int)
+    if twin is None or not bg.any() or not known.size:
+        return bg, None
+
+    def sampled(plane):
+        values, inv = np.unique(plane, return_inverse=True)
+        inv = inv.reshape(bg.shape)
+        count = np.bincount(inv[bg], minlength=len(values))
+        rgb = (values[:, None] >> [16, 8, 0]) & 255
+        distance = np.abs(rgb[:, None] - known).max(-1).min(-1)
+        return ((count >= 6) & (distance <= 18))[inv]
+
+    plain, alt = coded(raw), coded(twin)
+    base, other = sampled(plain), sampled(alt)
+    outside = flood(bg, FRAME)
+    same = np.abs(raw[..., :3].astype(int) - twin[..., :3]).max(-1) <= 20
+    both = base & other & (same | around(outside, True))
+    # A foreground color may be shared by a gap in the regular palette
+    # but split into paint and background in the shiny one.
+    split = np.isin(plain, np.unique(plain[~bg & ~other]))
+    hidden = other & split & ~base
+    cover = both | hidden
+    if not cover.any():
+        return bg, None
+    original = face["normal"][..., 3] == 0
+    pair = (plain.astype(np.int64) << 24) + alt
+    values, inv = np.unique(pair, return_inverse=True)
+    inv = inv.reshape(bg.shape)
+    counts = np.bincount(inv.ravel())
+
+    # Repeated bright or saturated colors alongside the same interior
+    # shades are evidence of painted detail. A dark outline alone is not.
+    support = around(both & ~original & ~around(original)) & ~cover
+    votes = np.bincount(inv[support], minlength=len(values))
+    repeated = ((votes >= 3) & (votes >= counts * .22))[inv]
+    tone = raw[..., :3] @ np.array([.24, .60, .16])
+    colorful = (tone > 150) | ((tone > 82) & (np.ptp(raw[..., :3], axis=2) > 52))
+    accents = ~base & ~other & ((repeated & colorful) | (tone > 171))
+    slit = both & ~original & ~bg & ~around(accents)
+    close = slit & around(around(outside, True), True)
+    for _ in range(2):
+        close |= around(close, True)
+    result = bg.copy()
+    companions = np.zeros_like(bg)
+    for area in regions(cover):
+        if (area & original).any():
+            continue
+        n = area.sum()
+        edge = around(area) & ~area
+        frame = (area & FRAME).any()
+        cut = (area & bg).sum()
+        shared = (area & both).any()
+        # Avoid filling a large loop of genuine sky. For a broad painted
+        # highlight require solid color and a majority of bright neighbors.
+        strong = (edge & accents & repeated).sum()
+        if cut and strong >= 2 and shared and not frame and not (edge & bg).any():
+            # A sky stripe continuing through an ink loop should stay open.
+            y, x = np.where(area)
+            stripe = (outside[y] & (plain[y] == plain[y, x, None])).any(1).all()
+            dark_fraction = (edge & (tone < 100)).sum() / max(edge.sum(), 1)
+            if stripe and (dark_fraction >= .6 or (dark_fraction >= .5 and (tone[edge] < 170).all())):
+                continue
+            solid = (n <= 64 and np.unique(plain[area]).size == 1
+                     and (edge & accents).sum() > edge.sum() / 2)
+            if n >= 4 and (n <= 20 or solid):
+                result[area] = False
+            elif n < 4:
+                companions |= area
+            continue
+        if cut == n:
+            continue
+        # Only follow a split across multiple paint shades with direct
+        # backing evidence in both palettes somewhere in the same opening.
+        hidden_count = (area & hidden).sum()
+        if (shared and not frame and n <= 60 and hidden_count >= max(3, n * .6)
+                and np.unique(plain[area]).size >= 3):
+            result[area] = True
+            continue
+        if frame and cut >= n / 2:
+            result[area & both] = True
+            continue
+        if hidden_count or (edge & accents).any() or n > 25:
+            continue
+        # With no contact to another sky shade, require a second matching
+        # pinhole along the same narrow edge, close to the outside.
+        touches = (edge & base).sum()
+        if not frame and not touches:
+            if n > 3 or not (area & close).any() or (edge & repeated).any():
+                continue
+            nearby = around(around(area, True), True) & ~area & slit
+            if not np.isin(plain[nearby], np.unique(plain[area])).any():
+                continue
+        ink = np.count_nonzero(edge & (tone < 117))
+        if (ink >= 2 and ink >= .45 * edge.sum()) or (ink and touches >= 2):
+            result[area] = True
+
+    fringe = None
+    if (bg & ~result).any():
+        # Small diagonal highlights need a larger recovered neighbor.
+        recovered = bg & ~result
+        matching = np.isin(pair, np.unique(pair[recovered]))
+        result[companions & matching & around(recovered, True)] = False
+        flags.append("check recovered detail")
+    gaps = result & ~bg
+    if gaps.any():
+        flags.append("check enclosed gaps")
+        # A second layer of tinted pixels can survive on narrow openings.
+        # Require the *pair* to occur mostly on exposed edges elsewhere.
+        ring = around(result) & ~result
+        hits = np.bincount(inv[ring], minlength=len(values))
+        common = ((hits >= 2) & (hits * 2 >= counts))[inv]
+        fringe = common & ~same & ~result & ~ring & around(around(gaps, True), True)
+        fringe &= around(tone < 120, True) & (tone > 120)
+    trimmed = trim_rim(raw, twin, result)
+    if (trimmed & ~result).any():
+        flags.append("check pale rim")
+    return trimmed, fringe
+
+
 def process(faces, model):
     if not faces:
         return
@@ -356,10 +598,20 @@ def process(faces, model):
     for face in faces:
         prepared = restore_ink(face, model)
         bg, flags = backdrop(prepared, model, support, frequency, stable)
+        fringe = None
+        if (face.get("drawing") == "portrait" and face["expression"] == "Normal"
+                and not {"large cut", "check shiny silhouette", "no reliable background"} & set(flags)):
+            checked, fringe = check_regions(prepared, bg, model, flags)
+            prior = prepared["normal"][..., 3] == 0
+            if (~checked).sum() < 65 or (prior.any() and (checked & ~prior).sum() > (~prior).sum() * .38):
+                flags.append("held large region change")
+                fringe = None
+            else:
+                bg = checked
         if "restored" in prepared:
             bg &= ~prepared["restored"]
             flags.append("recovered prior cuts")
-        index, opacity = unmix(prepared, bg)
+        index, opacity = unmix(prepared, bg, fringe)
         yield face, index, opacity, flags
 
 
