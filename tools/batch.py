@@ -10,6 +10,7 @@ page) and marked good or redo, with a note.
     tools/batch.py answer first-six     what was answered, once it has been (--wait: held until it is)
     tools/batch.py land first-six       file the good ones in the library; keep the rest to redo
     tools/batch.py land first-six --said-good <id>    file one the owner called good somewhere else
+    tools/batch.py land portraits --in-place --said-good <id>    file a reviewed edit where it started
     tools/batch.py remove first-six <id>    take one sprite back out
     tools/batch.py drop first-six       give the batch up: withdraw its question, delete it
     tools/batch.py shelve               rewrite the library's groups in its index (land does it too)
@@ -18,6 +19,10 @@ page) and marked good or redo, with a note.
 A batch is the folder batches/<name>/: batch.json, and each sprite at the path it will
 have in the library (<group>/<file>.spu: gen1/0025-pikachu.spu, tandor/001-orchynx.spu). Its page is
 https://smeargle.prof64.net/?review=<name>&at=<commit>, which anyone can open to look.
+
+For edits to one part, land --in-place checks Smeargle's latest input digest
+against the current library version, or the source if still unfiled. It updates
+that version only, keeping an unfinished source in sources/. Use exact IDs.
 
 Asking again about a batch (redone after what was said about it) is the next round of the
 same question, not a new one: `send` follows the batch's earlier question by itself, and
@@ -330,7 +335,8 @@ def gaps(spu, files):
             fail(f"`{spu} check` could not check the sprites. If that spu command is from before schemas "
                  f"(it lists no `check`), bring the format's checkout up to date and build it again.\n{checked.stderr}")
         reports += json.loads(checked.stdout)
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+    workers = min(8, max(1, int(os.environ.get("SPU_JOBS", "8"))))
+    with concurrent.futures.ThreadPoolExecutor(workers) as pool:
         laid = list(pool.map(lambda file: laid_out(spu, file), files))
     found = []
     for report, wrong in zip(reports, laid):
@@ -400,7 +406,7 @@ def waiting(spu):
     (BATCHES / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
 
 
-def add(args):
+def add(args, *, refresh=True):
     group, _, name = args.id.partition("/")
     if group not in GROUPS or not PLAIN.match(name):
         fail(f'"{args.id}" is not a library id: <group>/<file name>, group one of {", ".join(GROUPS)}')
@@ -470,7 +476,8 @@ def add(args):
     write(args.batch, batch)
     # Its thumbnail is drawn again from the file just put there.
     (there / "thumbs" / f"{args.id}.png").unlink(missing_ok=True)
-    waiting(spu)
+    if refresh:
+        waiting(spu)
     print(f'{entry["name"]} is in batch {args.batch} ({len(batch["sprites"])} so far)')
 
 
@@ -582,6 +589,34 @@ def answer(args):
     print(json.dumps(item["answer"], indent=2, ensure_ascii=False))
 
 
+def existing_entry(sprite, data, indexes):
+    """An approved edit must start from the unique current, indexed version."""
+    sid = sprite["id"]
+    matched = provenance.ID.fullmatch(sprite["file"])
+    if not matched or matched[1] != sid:
+        fail(f"{sid}: invalid batch filename")
+    _, _, events = provenance.read_data(data)
+    revision = next((e["input_sha256"] for e in reversed(events) if "input_sha256" in e), None)
+    if not revision:
+        fail(f"{sid}: missing Smeargle input hash")
+    found = []
+    for base, index in indexes.items():
+        target = base / sprite["file"]
+        thumb = base / "thumbs" / f"{sid}.png"
+        rows = [r for r in index["sprites"] if r["id"] == sid]
+        if not rows and not target.exists():
+            continue
+        if (len(rows) != 1 or not target.is_file() or target.resolve() != target or thumb.resolve() != thumb
+                or ROOT / rows[0]["file"] != target or ROOT / rows[0].get("thumb", "") != thumb):
+            fail(f"{sid}: ambiguous or missing entry in {base}")
+        found.append((base, rows[0], provenance.digest(target.read_bytes())))
+    # A published sprite supersedes its starting point, even if the source
+    # still matches an edit made before publication.
+    if not found or found[0][2] != revision or sum(d == revision for _, _, d in found) != 1:
+        fail(f"{sid}: unknown, stale or ambiguous Smeargle input")
+    return found[0][:2]
+
+
 def land(args):
     batch = read(args.batch)
     provenance.check()
@@ -599,8 +634,12 @@ def land(args):
         said = item["answer"]
     # An answer may name sprites by the ids they had when the batch was asked about (before the groups).
     here = {stem(s["id"]): s["id"] for s in batch["sprites"]}
-    now = lambda sprite_id: here.get(stem(sprite_id), sprite_id)
+    now = lambda sprite_id: sprite_id if args.in_place else here.get(stem(sprite_id), sprite_id)
     good, redo = {now(i) for i in said.get("good", [])}, {now(i) for i in said.get("redo", [])}
+    if args.in_place:
+        ids = collections.Counter(s["id"] for s in batch["sprites"])
+        if good & redo or any(ids[i] != 1 for i in good | redo):
+            fail("in-place approvals must name unique, unambiguous batch IDs")
     notes = {now(i): note for i, note in said.get("notes", {}).items()}
     spu = spu_command(args.spu)
     if not spu:
@@ -608,6 +647,9 @@ def land(args):
 
     index_file = LIBRARY / "index.json"
     index = json.loads(index_file.read_text()) if index_file.exists() else {"format": "spu-library", "sprites": []}
+    indexes, changed = {LIBRARY: index}, set()
+    if args.in_place:
+        indexes[ROOT / "sources"] = json.loads((ROOT / "sources/index.json").read_text())
     kept, landed, lacks = [], [], told(index)
     ready = []
     for sprite in batch["sprites"]:
@@ -619,35 +661,56 @@ def land(args):
             kept.append(sprite)
             continue
         source = folder(args.batch) / sprite["file"]
+        data = source.read_bytes()
+        base, existing = existing_entry(sprite, data, indexes) if args.in_place else (LIBRARY, None)
         # Good to look at is not enough to join the library: it has to be laid out like the rest.
         wrong = [] if sprite.get("as_is") else layout(spu, source)
         if wrong:
             sprite["redo"] = "Not laid out like a Gen 5 sprite. " + " ".join(wrong)
             kept.append(sprite)
             continue
-        target = LIBRARY / sprite["file"]
-        change = provenance.prepare(target, source.read_bytes(), operation="approve",
+        target = base / sprite["file"]
+        change = provenance.prepare(target, data, operation="approve",
                                     origin=source.relative_to(ROOT).as_posix(), by="tools/batch.py",
                                     basis=source, review=args.review)
-        ready.append((sprite, source, target, change))
+        codes = gaps(spu, [source])[0]
+        if existing is not None:
+            # Retain the catalogue order, metadata and existing gap references.
+            table = indexes[base].setdefault("gaps", [])
+            old = existing.get("gaps")
+            if not isinstance(old, int) or not 0 <= old < len(table) or set(table[old]) != set(codes):
+                if codes not in table:
+                    table.append(codes)
+                existing["gaps"] = table.index(codes)
+                changed.add(base)
+        else:
+            lacks[sprite["id"]] = codes
+        ready.append((sprite, source, base, change))
     # Complete credit and lineage checks for the whole selection before moving any file.
-    for sprite, source, target, change in ready:
-        thumb = LIBRARY / "thumbs" / f'{sprite["id"]}.png'
+    paths = {BATCHES / "index.json"}
+    for sprite, source, base, change in ready:
+        target = base / sprite["file"]
+        thumb = base / "thumbs" / f'{sprite["id"]}.png'
+        paths.update((target, thumb))
         target.parent.mkdir(parents=True, exist_ok=True)
         thumb.parent.mkdir(parents=True, exist_ok=True)
         provenance.append(*change)
         provenance.retire(source, "filed", "tools/batch.py")
         shutil.move(source, target)
         run(spu, "render", str(target), str(thumb))
-        entry = {"id": sprite["id"], "name": sprite["name"], "file": sprite["file"],
-                 "thumb": f'thumbs/{sprite["id"]}.png'}
-        index["sprites"] = [s for s in index["sprites"] if s["id"] != sprite["id"]] + [entry]
-        lacks[sprite["id"]] = gaps(spu, [target])[0]
+        if not args.in_place:
+            entry = {"id": sprite["id"], "name": sprite["name"], "file": sprite["file"],
+                     "thumb": f'thumbs/{sprite["id"]}.png'}
+            index["sprites"] = [s for s in index["sprites"] if s["id"] != sprite["id"]] + [entry]
         landed.append(sprite["name"])
-    catalog(index)
-    tell(index, [lacks.get(s["id"]) for s in index["sprites"]])
-    index_file.parent.mkdir(parents=True, exist_ok=True)
-    index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
+    if not args.in_place:
+        catalog(index)
+        tell(index, [lacks.get(s["id"]) for s in index["sprites"]])
+        changed.add(LIBRARY)
+    for base in changed:
+        index_file = base / "index.json"
+        index_file.write_text(json.dumps(indexes[base], indent=1, ensure_ascii=False) + "\n")
+        paths.add(index_file)
 
     if kept:
         batch["sprites"] = kept
@@ -663,12 +726,19 @@ def land(args):
         shutil.rmtree(folder(args.batch))
         waiting(spu)
     provenance.check()
-    git("add", "-A", "--", "index.json", "thumbs", *(g for g in GROUPS if (LIBRARY / g).is_dir()), "batches",
-        *provenance.batch_logs(args.batch))
+    there = folder(args.batch)
+    if kept or git("ls-files", "--", str(there.relative_to(ROOT))):
+        paths.add(there)
+    # Include the receipts of withdrawn candidates as well as those just filed.
+    paths.update(ROOT / log for log in provenance.batch_logs(args.batch))
+    files = sorted(str(p.relative_to(ROOT)) for p in paths)
+    git("add", "-A", "--", *files)
     how = " (called good outside the queue)" if args.said_good else ""
-    git("commit", "-q", "-m", f'Batch {args.batch}: {len(landed)} in the library{how}, {len(kept)} still in the batch')
+    action = "updated in place" if args.in_place else "in the library"
+    git("commit", "-q", "-m", f'Batch {args.batch}: {len(landed)} {action}{how}, {len(kept)} still in the batch',
+        "--", *files)
     git("push", "-q", "origin", "HEAD")
-    print(f'In the library: {", ".join(landed) or "none"}')
+    print(f'{action.capitalize()}: {", ".join(landed) or "none"}')
     for sprite in kept:
         if "redo" in sprite:
             print(f'To redo: {sprite["name"]}' + (f': {sprite["redo"]}' if sprite["redo"] else ""))
@@ -779,6 +849,7 @@ def main():
     answering.set_defaults(act=answer)
     landing = commands.add_parser("land", help="file the good ones in the library, keep the rest to redo")
     landing.add_argument("batch")
+    landing.add_argument("--in-place", action="store_true", help="update each exact Smeargle input in the library or sources, without promoting a source")
     landing.add_argument("--review", help="public reason to approve a change to released credits")
     landing.add_argument("--said-good", nargs="+", metavar="ID",
                          help="file only these, which the owner called good somewhere other than the queue; the rest keep waiting")

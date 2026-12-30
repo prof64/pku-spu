@@ -55,6 +55,27 @@ tools/batch.py gaps                                 # check every sprite again, 
 - Reimporting replaces only the collection's parts. Inspect earlier art and use
   `--review` to explain a replacement if the imported pieces have changed or predate the checks.
 
+### Portrait review
+
+Run `python3 tools/rematte.py /path/to/SpriteCollab /path/to/new-review`
+with NumPy, Pillow and Smeargle available. The checkout must match the PMD
+revision recorded in each sprite. Use `--only gen1/0025-pikachu` to limit a
+run. The command builds separate review copies outside this repository.
+
+Inspect the native pixels on black and white. The approved edge treatment
+uses the portrait's own dark outline colors with partial opacity. Check narrow
+gaps, antennae and any recovered pixels against the original artwork. The
+review journal lists uncertain backgrounds and independently drawn shinies.
+
+Approval of a regular neutral portrait covers only that image. Use
+`tools.portrait_pick.prepare(candidate, preview_png, output)` to match the
+reviewed PNG and keep the other expressions and shiny artwork intact.
+Stage the selected copies with `tools/portrait_batch.py`, then use
+`tools/batch.py land BATCH --in-place --said-good ID ...` for approved IDs.
+This keeps unfinished sources in their original location. The saved receipt
+binds the approved pixels to the preview, and subsequent runs skip that
+drawing after checking it still matches.
+
 ## Coverage and history
 
 `python3 tools/coverage.py` counts official species by generation and feature.
