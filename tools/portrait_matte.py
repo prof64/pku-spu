@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-VERSION = 2
+VERSION = 3
 FRAME = np.zeros((40, 40), bool)
 FRAME[[0, -1]] = FRAME[:, [0, -1]] = True
 OFFSETS = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]
@@ -293,6 +293,54 @@ def unmix(face, bg):
     return idx, opacity
 
 
+def restore_ink(face, model):
+    """Undo accidental cuts into the character before finding its outline.
+
+    A bright expression backdrop cannot account for missing dark strokes.
+    Restore only colors demonstrably painted elsewhere in this exact drawing
+    (both palettes), without synthesizing replacements for missing colors.
+    Special portraits can have intentionally dark backgrounds.
+    """
+    old = face["normal"][..., 3] == 0
+    raw = face["raw"]
+    dark = raw[..., :3].max(-1) < 113
+    if not (old & dark).any() or face["expression"].startswith("Special"):
+        return face
+    known = np.asarray(model.get(face["expression"], []), dtype=int)
+    if not known.size:
+        return face
+    twin = face.get("raw_shiny")
+    rgb = coded(raw)
+    key = (rgb.astype(np.int64) << 24) + (coded(twin) if twin is not None else rgb)
+    # Always read a witness in the unchanged original color planes.
+    paint = face["normal"]
+    result = dict(face, normal=paint.copy(), indices=face["indices"].copy())
+    restored = np.zeros_like(old)
+    for k in np.intersect1d(key[old], key[~old]):
+        erased, kept = (key == k) & old, (key == k) & ~old
+        y, x = np.argwhere(kept)[0]
+        color = raw[y, x, :3].astype(int)
+        if not np.array_equal(paint[y, x], raw[y, x]):
+            continue
+        distance = np.abs(known - color).max(1).min()
+        shift = twin is not None and np.abs(twin[y, x, :3] - color).max() > 28
+        if not (dark[y, x] or (distance > 18 and shift) or
+                (distance >= 38 and color.min() < 185 and erased.sum() <= 2 * kept.sum()) or
+                (distance >= 45 and erased.sum() * 5 <= kept.sum())):
+            continue
+        result["normal"][erased] = paint[y, x]
+        result["indices"][erased] = face["indices"][y, x]
+        restored |= erased
+    # Do not introduce detached fragments of an expression's patterned sky.
+    restored &= flood(~old | restored, ~old)
+    if not (restored & dark).any() or restored.sum() > 380:
+        return face
+    result["normal"][old & ~restored] = paint[old & ~restored]
+    result["indices"][old & ~restored] = face["indices"][old & ~restored]
+    result["restored"] = restored
+    return result
+
+
 def process(faces, model):
     if not faces:
         return
@@ -306,8 +354,12 @@ def process(faces, model):
         stable += ((frame >= 0) & ~np.isin(frame, coded(known))) if known.size else (frame >= 0)
     stable /= len(faces)
     for face in faces:
-        bg, flags = backdrop(face, model, support, frequency, stable)
-        index, opacity = unmix(face, bg)
+        prepared = restore_ink(face, model)
+        bg, flags = backdrop(prepared, model, support, frequency, stable)
+        if "restored" in prepared:
+            bg &= ~prepared["restored"]
+            flags.append("recovered prior cuts")
+        index, opacity = unmix(prepared, bg)
         yield face, index, opacity, flags
 
 

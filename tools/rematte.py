@@ -50,6 +50,7 @@ def build(row, faces, checkout, output, revision, model, method):
         partial = int(((alpha > 0) & (alpha < 255)).sum())
         removed = int(((alpha == 0) & (old > 0)).sum())
         repainted = int(((indices != face["indices"]) & (alpha > 0)).sum())
+        restored = int(((alpha > 0) & (old == 0)).sum())
         if removed >= 120 and old.min() == 0:
             flags.append("extensive removal")
         if "check shiny silhouette" in flags:
@@ -61,13 +62,13 @@ def build(row, faces, checkout, output, revision, model, method):
                 # Never use a new silhouette on an incompatible shiny variant.
                 flags.append("held for shiny review")
                 indices, alpha = face["indices"], old
-                partial = removed = repainted = 0
+                partial = removed = repainted = restored = 0
         changed = not (np.array_equal(indices, face["indices"]) and np.array_equal(alpha, old))
         if changed:
             edits[key] = (indices, alpha)
         files = {face[k]: checksum(checkout / face[k]) for k in ("path", "shiny_path") if face[k]}
         records.append(dict(drawing=key, inputs=files, removed=removed, partial=partial,
-                            recolored=repainted, changed=changed, review=flags))
+                            recolored=repainted, restored=restored, changed=changed, review=flags))
     binding = sha256(data).hexdigest()
     result = {"id": row["id"], "name": row["name"], "input": row["file"], "input_sha256": binding,
               "drawings": records}
@@ -75,7 +76,7 @@ def build(row, faces, checkout, output, revision, model, method):
         return result
     attribution = {"source": f"{imported['repository']}@{revision} and SPU sha256:{binding}",
                    "contributor": "tools/portrait_matte.py",
-                   "note": "Remove background remnants, rebuild exposed edges using the portrait's own ink and estimate pixel opacity."}
+                   "note": "Restore verified ink from original art, remove background remnants and recover edge color and opacity."}
     receipt = dict(method, attribution=attribution, **result)
     target = output / "candidates" / (row["id"] + ".spu")
     target.parent.mkdir(parents=True, exist_ok=True)

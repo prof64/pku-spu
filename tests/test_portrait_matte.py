@@ -111,6 +111,33 @@ class MattingTests(unittest.TestCase):
         self.assertTrue(np.array_equal(idx, f["indices"]))
         self.assertIn("no reliable background", flags)
 
+    def test_recover_cut_out_ink_and_matching_paint_from_original(self):
+        f = example()
+        f["normal"][10:15, 13:16] = 0
+        f["indices"][10:15, 13:16] = 0
+        # A detached dark fleck is not part of the missing stroke.
+        f["raw"][0, 1] = INK
+        _, idx, a, flags = next(matte.process([f], MODEL))
+        self.assertIn("recovered prior cuts", flags)
+        self.assertEqual(a[10, 13], 255)
+        self.assertEqual(idx[10, 13], 1)
+        self.assertEqual(idx[13, 14], 2)
+        self.assertEqual(a[0, 1], 0)
+        self.assertEqual(f["normal"][10, 13, 3], 0)
+
+    def test_different_shiny_paint_not_used_to_recover_holes(self):
+        f = example()
+        f["normal"][10, 13] = 0
+        f["raw_shiny"] = f["raw"].copy()
+        f["raw_shiny"][10, 13] = SKIN
+        self.assertIs(matte.restore_ink(f, MODEL), f)
+
+    def test_special_background_may_reuse_dark_ink(self):
+        f = example()
+        f["expression"] = "Special0"
+        f["raw"][9, 10:20] = INK
+        self.assertIs(matte.restore_ink(f, {"Special0": MODEL["Normal"]}), f)
+
     def test_independent_palette_alpha(self):
         f = example()
         shiny = f["raw"].copy()
