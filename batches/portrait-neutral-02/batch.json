@@ -1,0 +1,163 @@
+{
+  "format": "spu-batch",
+  "version": 1,
+  "name": "portrait-neutral-02",
+  "sprites": [
+    {
+      "id": "gen9/0972-houndstone",
+      "name": "Houndstone",
+      "file": "gen9/0972-houndstone.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/0977-dondozo",
+      "name": "Dondozo",
+      "file": "gen9/0977-dondozo.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen2/0166-ledian",
+      "name": "Ledian",
+      "file": "gen2/0166-ledian.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen7/0738-vikavolt",
+      "name": "Vikavolt",
+      "file": "gen7/0738-vikavolt.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/0979-annihilape",
+      "name": "Annihilape",
+      "file": "gen9/0979-annihilape.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0481-mesprit",
+      "name": "Mesprit",
+      "file": "gen4/0481-mesprit.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0529-drilbur",
+      "name": "Drilbur",
+      "file": "gen5/0529-drilbur.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen2/0175-togepi",
+      "name": "Togepi",
+      "file": "gen2/0175-togepi.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0535-tympole",
+      "name": "Tympole",
+      "file": "gen5/0535-tympole.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0502-dewott",
+      "name": "Dewott",
+      "file": "gen5/0502-dewott.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen1/0080-slowbro",
+      "name": "Slowbro",
+      "file": "gen1/0080-slowbro.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen1/0075-graveler",
+      "name": "Graveler",
+      "file": "gen1/0075-graveler.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0489-phione",
+      "name": "Phione",
+      "file": "gen4/0489-phione.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0499-pignite",
+      "name": "Pignite",
+      "file": "gen5/0499-pignite.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen7/0790-cosmoem",
+      "name": "Cosmoem",
+      "file": "gen7/0790-cosmoem.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen2/0191-sunkern",
+      "name": "Sunkern",
+      "file": "gen2/0191-sunkern.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen9/0980-clodsire",
+      "name": "Clodsire",
+      "file": "gen9/0980-clodsire.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen3/0380-latias",
+      "name": "Latias",
+      "file": "gen3/0380-latias.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen5/0550-basculin",
+      "name": "Basculin",
+      "file": "gen5/0550-basculin.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen8/0822-corvisquire",
+      "name": "Corvisquire",
+      "file": "gen8/0822-corvisquire.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen2/0165-ledyba",
+      "name": "Ledyba",
+      "file": "gen2/0165-ledyba.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen2/0208-steelix",
+      "name": "Steelix",
+      "file": "gen2/0208-steelix.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen8/0849-toxtricity",
+      "name": "Toxtricity",
+      "file": "gen8/0849-toxtricity.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen4/0458-mantyke",
+      "name": "Mantyke",
+      "file": "gen4/0458-mantyke.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen2/0220-swinub",
+      "name": "Swinub",
+      "file": "gen2/0220-swinub.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    },
+    {
+      "id": "gen7/0729-brionne",
+      "name": "Brionne",
+      "file": "gen7/0729-brionne.spu",
+      "note": "Reviewed regular neutral portrait. Other expressions and shiny colors stay as before."
+    }
+  ]
+}
