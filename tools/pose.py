@@ -25,6 +25,9 @@ art leaves unused, is never chosen), and writes OUT_PREFIX-1.png ... (native pix
 the answers as the model gave them (OUT_PREFIX-1.model.png ...), the prompt (OUT_PREFIX.prompt.txt)
 and OUT_PREFIX-sheet.png: the sprite at rest beside every candidate at the same pixel size. Look at the
 sheet and keep the candidate that is the same creature, the same size, in the pose asked for.
+Keep its OUT_PREFIX-1.provenance.json and the prompt alongside the selected PNG, renaming
+all three to the same stem. The receipt records the chosen model, hashes of the inputs,
+model output and native PNG, and the grid and colors used to normalize it.
 
 `edit` changes one thing in a pose already drawn and keeps the rest: the version a look needs (`--look
 female` shows the model the sprite at rest in that look: "give the tail tip the female's heart-shaped notch"),
@@ -37,12 +40,17 @@ draws it (a flame that keeps flickering on its own part: "draw the tail without 
 Needs GEMINI_API_KEY (Google's API, asked directly) or OPENROUTER_API_KEY in the environment. Each drawing
 costs a few cents.
 """
-import argparse, base64, concurrent.futures, json, math, os, subprocess, sys, tempfile, types, urllib.error, urllib.request
+import argparse, base64, concurrent.futures, json, math, os, re, subprocess, sys, tempfile, types, urllib.error, urllib.request
+from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
-import views
 from PIL import Image
+if __package__:
+    from . import views
+else:
+    import views
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "google/gemini-nano-banana-2.1"
@@ -129,8 +137,8 @@ def ask(model, prompt, images, out):
     """One drawing from the model, saved at out; None, or what went wrong. With GEMINI_API_KEY, Google's own
     API is asked (a Google model, named without "google/"); otherwise OpenRouter, with OPENROUTER_API_KEY."""
     if os.environ.get("GEMINI_API_KEY") and model.startswith("google/"):
-        parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/png", "data": base64.b64encode(Path(p).read_bytes()).decode()}}
-                                      for p in images]
+        parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/png", "data": base64.b64encode(data).decode()}}
+                                      for data in images]
         body = {"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]}}
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model.split('/', 1)[1]}:generateContent",
                                      data=json.dumps(body).encode(),
@@ -146,8 +154,8 @@ def ask(model, prompt, images, out):
                 Path(out).write_bytes(base64.b64decode(data["data"])); return None
         return f"no drawing came back: {str(d)[:300]}"
     content = [{"type": "text", "text": prompt}]
-    for path in images:
-        content.append({"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(Path(path).read_bytes()).decode()}})
+    for data in images:
+        content.append({"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(data).decode()}})
     body = {"model": model, "messages": [{"role": "user", "content": content}], "modalities": ["image", "text"]}
     req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"], "Content-Type": "application/json"})
@@ -243,7 +251,78 @@ def snap(src, pal, out, cell=None, area=None, colors=None):
     for i, c in enumerate(pal):
         rgba[idx == i] = c + (255,)
     Image.fromarray(rgba, "RGBA").save(out)
-    return dict(native=[idx.shape[1], idx.shape[0]], cell=round(px, 2))
+    return dict(native=[idx.shape[1], idx.shape[0]], cell=round(px, 2),
+                grid={"width": px, "height": py, "x": phx, "y": phy})
+
+
+def file_hash(path):
+    return sha256(Path(path).read_bytes()).hexdigest()
+
+
+def model_id(value):
+    """Keep only a provider/model identifier, never a local path or URL."""
+    if isinstance(value, str) and re.fullmatch(r"[\w][\w.:+-]*(?:/[\w][\w.:+-]*)?", value):
+        if value not in (os.environ.get("GEMINI_API_KEY"), os.environ.get("OPENROUTER_API_KEY")):
+            return value
+    return None
+
+
+def generate(options, prompt, inputs, source_hash, pose=None):
+    """Send the very bytes named in each candidate's receipt. No paths, free text or API keys."""
+    images = [Path(path).read_bytes() for path in inputs]
+    if file_hash(options.spu) != source_hash:
+        raise ValueError("The source sprite changed while preparing its references")
+    prompt_file = Path(f"{options.prefix}.prompt.txt")
+    prompt_file.write_text(prompt + "\n", encoding="utf-8")
+    receipt = {"action": options.cmd, "view": options.view, "model": model_id(options.model),
+               "source_spu_sha256": source_hash, "inputs_sha256": [sha256(image).hexdigest() for image in images],
+               "prompt_sha256": sha256(prompt.encode()).hexdigest(), "prompt_file_sha256": file_hash(prompt_file)}
+    if not receipt["model"]:
+        receipt["model_sha256"] = sha256(options.model.encode()).hexdigest()
+    if pose:
+        receipt["source_pose_sha256"] = file_hash(pose)
+    with concurrent.futures.ThreadPoolExecutor(options.n) as pool:
+        errors = list(pool.map(lambda i: ask(options.model, prompt, images, f"{options.prefix}-{i}.model.png"),
+                               range(1, options.n + 1)))
+    return errors, receipt
+
+
+def recorded_snap(src, pal, out, receipt, cell=None, area=None, colors=None):
+    """A manual re-snap can be tied to a prior generation only by its exact model output."""
+    receipt = dict(receipt)
+    model_hash = file_hash(src)
+    if receipt["action"] == "snap":
+        raw = Path(src)
+        previous = raw.with_name(raw.name.removesuffix(".model.png") + ".provenance.json")
+        if raw.name.endswith(".model.png") and previous.is_file():
+            data = previous.read_bytes()
+            prior = json.loads(data)
+            if prior.get("model_output_sha256") == model_hash:
+                receipt["generation_receipt_sha256"] = sha256(data).hexdigest()
+                receipt["model"] = model_id(prior.get("model"))
+                if prior.get("view") in VIEWS:
+                    receipt["view"] = prior["view"]
+                for field in ("prompt_sha256", "prompt_file_sha256", "model_sha256"):
+                    if re.fullmatch(r"[a-f0-9]{64}", str(prior.get(field))):
+                        receipt[field] = prior[field]
+                # Re-snapping to the same filename replaces the old receipt. Carry
+                # the original generation inputs forward, separate from --ref.
+                generation = prior.get("generation", prior)
+                if isinstance(generation, dict) and generation.get("action") in ("draw", "edit"):
+                    original = {"action": generation["action"]}
+                    for field in ("source_spu_sha256", "source_pose_sha256", "tool_sha256"):
+                        if re.fullmatch(r"[a-f0-9]{64}", str(generation.get(field))):
+                            original[field] = generation[field]
+                    inputs = generation.get("inputs_sha256")
+                    if isinstance(inputs, list) and all(re.fullmatch(r"[a-f0-9]{64}", str(s)) for s in inputs):
+                        original["inputs_sha256"] = inputs
+                    receipt["generation"] = original
+    info = snap(src, pal, out, cell, area, colors)
+    receipt.update(version=1, time=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   tool_sha256=file_hash(__file__), model_output_sha256=model_hash, output_sha256=file_hash(out),
+                   snap={**info, "requested_cell": cell, "area": area, "colors": list(colors or range(1, len(pal)))})
+    Path(out).with_suffix(".provenance.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
+    return info
 
 
 def sheet(images, out, k=4):
@@ -283,6 +362,7 @@ def main(argv):
         with tempfile.TemporaryDirectory() as tmp:
             big = os.path.join(tmp, "ref.png"); im = reference(o.spu, o.view, big)
         im.save(o.out); print(f"{o.out}: {im.width} x {im.height} px"); return
+    source_hash = file_hash(o.spu)
     pal, name = palette(o.spu)
     if o.cmd == "numbers":
         # every pixel as its palette number in hex ("." clear), with column and row numbers: where a
@@ -305,7 +385,8 @@ def main(argv):
             area = float((np.abs(r - np.array(KEY, float)).sum(-1) >= 160).sum()) / 64
             have = {tuple(int(v) for v in c) for c in r.reshape(-1, 3)}
             colors = sorted({i for i, c in enumerate(pal) if i and tuple(c) in have} | set(o.colors or []))
-        print(json.dumps(snap(o.src, pal, o.out, o.cell, area, colors))); return
+        receipt = {"action": "snap", "source_spu_sha256": source_hash, "inputs_sha256": [file_hash(o.ref)] if o.ref else []}
+        print(json.dumps(recorded_snap(o.src, pal, o.out, receipt, o.cell, area, colors))); return
     if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENROUTER_API_KEY")): sys.exit("needs GEMINI_API_KEY or OPENROUTER_API_KEY")
     if o.view not in VIEWS: sys.exit(f"view is one of {', '.join(VIEWS)}")
     prefix = Path(o.prefix); prefix.parent.mkdir(parents=True, exist_ok=True)
@@ -316,19 +397,18 @@ def main(argv):
             reference(o.spu, o.view, f"{prefix}.look.png", look=o.look); inputs.append(f"{prefix}.look.png")
         prompt = EDIT.format(name=name, change=o.change.strip(),
                              look=LOOK.format(name=name, look=palette.looks[o.look]) if o.look else "")
-        Path(f"{prefix}.prompt.txt").write_text(prompt + "\n")
-        with concurrent.futures.ThreadPoolExecutor(o.n) as pool:
-            errors = list(pool.map(lambda i: ask(o.model, prompt, inputs, f"{prefix}-{i}.model.png"), range(1, o.n + 1)))
         area = float((np.asarray(Image.open(o.pose).convert("RGBA"))[..., 3] > 127).sum())
         colors = set(used(o.pose, pal)) | set(o.colors or [])
         if o.look:
             look_rest = Image.open(f"{prefix}.look.png").convert("RGB")   # enlarged on magenta: its colors are the look's
             have = {c for c in look_rest.getdata()}
             colors |= {i for i, c in enumerate(pal) if i and tuple(c) in have}
+        errors, receipt = generate(o, prompt, inputs, source_hash, o.pose)
         made = [o.pose]
         for i, err in enumerate(errors, 1):
             if err: print(f"{prefix}-{i}: {err}"); continue
-            got = snap(f"{prefix}-{i}.model.png", pal, f"{prefix}-{i}.png", area=area, colors=sorted(colors))
+            got = recorded_snap(f"{prefix}-{i}.model.png", pal, f"{prefix}-{i}.png", receipt,
+                                area=area, colors=sorted(colors))
             print(f"{prefix}-{i}.png: {got['native'][0]} x {got['native'][1]} px (grid {got['cell']})")
             made.append(f"{prefix}-{i}.png")
         sheet(made, f"{prefix}-sheet.png")
@@ -343,13 +423,11 @@ def main(argv):
         canvas = Image.new("RGBA", (like.width + 32, like.height + 32), KEY + (255,)); canvas.paste(like, (16, 16), like)
         canvas.convert("RGB").save(f"{prefix}.like.png"); inputs.append(f"{prefix}.like.png")
     prompt = PROMPT.format(name=name, view=VIEWS[o.view], pose=o.pose.strip(), like=LIKE if o.like else "")
-    Path(f"{prefix}.prompt.txt").write_text(prompt + "\n")
-    with concurrent.futures.ThreadPoolExecutor(o.n) as pool:
-        errors = list(pool.map(lambda i: ask(o.model, prompt, inputs, f"{prefix}-{i}.model.png"), range(1, o.n + 1)))
+    errors, receipt = generate(o, prompt, inputs, source_hash, o.like)
     made = [rest_png]
     for i, err in enumerate(errors, 1):
         if err: print(f"{prefix}-{i}: {err}"); continue
-        got = snap(f"{prefix}-{i}.model.png", pal, f"{prefix}-{i}.png", area=area, colors=colors)
+        got = recorded_snap(f"{prefix}-{i}.model.png", pal, f"{prefix}-{i}.png", receipt, area=area, colors=colors)
         print(f"{prefix}-{i}.png: {got['native'][0]} x {got['native'][1]} px (grid {got['cell']})")
         made.append(f"{prefix}-{i}.png")
     sheet(made, f"{prefix}-sheet.png")

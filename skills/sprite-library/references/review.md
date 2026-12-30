@@ -5,12 +5,18 @@ page, where each sprite plays lit, in every move and look, and gets Good or Redo
 `tools/batch.py` does all of it (its docstring has the details); it needs the `spu` command (`--spu`
 or `$SPU`; built in the spu repository at `target/release/spu`).
 
-    python3 tools/batch.py add <batch> <group>/<id> <file.spu> --note "..." [--about "..."]
+    python3 tools/batch.py add <batch> <group>/<id> <file.spu> --by "public name" --origin "source and revision" --note "..." [--about "..."]
     python3 tools/batch.py send <batch>       # commits and pushes the batch, asks in the queue
     python3 tools/batch.py answer <batch>     # what the owner said
     python3 tools/batch.py land <batch>       # files the good ones; the rest stay in the batch to redo
     python3 tools/batch.py land <batch> --said-good <group>/<id>    # approved somewhere else
 
+- Use the actual contributor or tool. Keep names and origin notes public. The last
+  Smeargle edit can supply the contributor, and a recorded input can supply the origin.
+  Preserve authors, source credits, licence details and edit history. Before changing
+  a displayed credit, inspect `python3 tools/provenance.py compare <group>/<id> <file.spu>`
+  and use `--review` to explain the decision at submission and approval. Edit size
+  alone cannot decide attribution. Include the resulting history files in the commit.
 - **What goes in**: only sprites that passed the checks and your own look at the lit sheets. When the
   bar is new, a sample of two or three first; the rest after the owner's verdict.
 - **Notes**: a few words per sprite on what to look at ("Faint redone: slumps, then lies flat, tail
@@ -24,7 +30,8 @@ or `$SPU`; built in the spu repository at `target/release/spu`).
 
 Work on a branch of the repository (a worktree), then merge it once it is clean:
 
-1. Moves: the motion file to `tools/motion/<game>/<id>.py`, its pose drawings (with their prompts) to
+1. File the motion script at `tools/motion/<game>/<id>.py`. Keep each selected pose's
+   `.png`, `.prompt.txt` and `.provenance.json` together under one stem in
    `tools/motion/<game>/poses/<id>/`. Lighting: the lighting file to `tools/lighting/<game>/<id>.py`,
    the evidence to `docs/evidence/`.
 2. Rebuild each sprite from the filed files and compare it with what the owner saw, frame for frame

@@ -48,11 +48,47 @@ tools/batch.py gaps                                 # check every sprite again, 
 - A Pokémon the library has gets the parts in every file of it (finished, in `sources/`, waiting
   in a batch). **One it does not have gets a stub**: `sources/<group>/<number>-<name>.spu`,
   holding only what the source gives. No source skips a Pokémon.
-- **Every sprite carries credits**, in its `credits.json` extra: for each part (battle, map,
+- **Credits** live in the `credits.json` extra for each part (battle, map,
   portrait, lighting, animation, looks), who made it, the game or collection it is taken from,
   and what it was redrawn from. Smeargle shows them. The collab's art is CC BY-NC 4.0 and asks
   for that credit; each artist is named in the sprite.
-- Run again, it replaces its own parts and leaves the rest alone.
+- Reimporting replaces only the collection's parts. Inspect earlier art and use
+  `--review` to explain a replacement if the imported pieces have changed or predate the checks.
+
+## Coverage and history
+
+`python3 tools/coverage.py` counts official species by generation and feature.
+Use `--entries` for forms, fan games, props and eggs or `--json` for individual
+expressions and map actions. A feature counts once if at least one form has it.
+
+```sh
+python3 tools/provenance.py show gen1/0025-pikachu --pieces
+python3 tools/provenance.py show gen1/0025-pikachu --piece drawing/portrait/portrait
+python3 tools/provenance.py compare gen1/0025-pikachu ~/work/pikachu.spu
+python3 tools/provenance.py check
+```
+
+Smeargle saves the edit history in each file. The library separately records the
+contributor, origin, credits, input and output hashes, changed pieces and related
+recipe hashes in `provenance/<group>/<id>.jsonl`. The batch and import tools
+append these records. Commit the records with the sprites. For a new source or
+an in-place edit made with Smeargle, run
+`python3 tools/provenance.py record <file.spu> --by "public name" --origin "source and revision"`.
+Keep names and source notes suitable for publication. Include licence details in the credits.
+
+Use `compare` before changing displayed credits. It reports removed credits, unchanged
+pieces, matching drawings even under new names, and matching visible palette indices
+and opacity for same-sized drawings. Check palettes, linked parts and earlier versions
+with `show --piece`. A match count cannot decide authorship. Keep relevant attribution
+and document any change with `--review` when submitting and approving. History keeps
+earlier names and the reason for changing the display.
+
+The starting inventory at `741f7dc5` pins all 2,183 existing files. Four older Uranium
+source files have embedded source material without structured credits. Git can show
+committed versions where available. A commit author may be the person filing a sprite.
+Missing artist names, individual edits before tracking began and unreadable versions
+remain unknown. The checks verify consistency with recorded facts. They cannot verify
+the identity of a contributor or reconstruct missing details.
 
 ## One schema: PKU
 
@@ -113,7 +149,7 @@ A sprite is looked at by a person before it goes in the library. Batches wait
 in `batches/<name>/`, and `tools/batch.py` moves them along:
 
 ```sh
-tools/batch.py add first-six gen1/0001-bulbasaur ~/work/bulbasaur.spu --note "what to look at"
+tools/batch.py add first-six gen1/0001-bulbasaur ~/work/bulbasaur.spu --by "public name" --origin "source and revision" --note "what to look at"
 tools/batch.py send first-six     # commit, push, and ask in the queue at console.prof64.net
 tools/batch.py answer first-six   # what was answered
 tools/batch.py land first-six     # file the good ones in the library, keep the rest to redo

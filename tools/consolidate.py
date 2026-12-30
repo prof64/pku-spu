@@ -27,9 +27,11 @@ Smeargle shows these. What a source brought is also noted in an extra of its own
 running it again replaces its own parts and nobody else's: a portrait or map view that did not
 come from the source is left alone.
 
-Running it again is safe: a file already holding the parts of the same commit is skipped
-(`--force` redoes it). Afterwards run `tools/batch.py gaps`, which checks every sprite and
-rewrites the indexes (it shelves new groups too).
+An unchanged source revision is skipped unless --force is given. Refresh every part
+of an earlier import together (the parts share a palette). A sprite edited since its
+import, or imported before replacement checks existed, needs --review with the reason
+for replacing the old parts. Earlier credits stay until separately reviewed.
+Afterwards run `tools/batch.py gaps`, which checks every sprite and rewrites the indexes.
 
 Needs Pillow and numpy, and the `spu` command for the stubs' thumbnails (--spu, or $SPU).
 
@@ -81,6 +83,8 @@ is what the library's schema asks of `portrait` and the `map-` views. As they ar
   head points the collab marks on each frame.
 """
 import argparse, concurrent.futures, json, os, re, shutil, subprocess, sys, xml.etree.ElementTree
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -113,6 +117,7 @@ class Found:
     map       None, or [animation]: {"id", "name", "loop": "whole" | "hold" | None, "cues": [(tick, name)],
               "ticks": [ticks each frame lasts], "frames": [{view id: picture}], "female": the same list or None}
     credits   rows for credits.json
+    inputs    per part, the source files and their hashes, variant credits and source names
     note      what the source has that could not be brought (kept in the import extra)
 
     A picture is (plain, shiny or None, x, y): RGBA arrays of the same size, and where the sprite's
@@ -122,6 +127,7 @@ class Found:
     def __init__(self, key, number, form, name):
         self.key, self.number, self.form, self.name = key, number, form, name
         self.portrait, self.map, self.credits, self.note = None, None, [], []
+        self.inputs = {}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -257,11 +263,32 @@ def take_out(sprite, source):
     sprite.set_extra(f"import/{source}.json", None)
 
 
-def merge(sprite, found, source, about):
+def import_digest(sprite, source):
+    """Conservative check for edits, including shared palettes and tracks in other views."""
+    previous = sprite.extras
+    try:
+        sprite.extras = [(p, data) for p, data in previous if p != f"import/{source}.json"]
+        return sha256(sprite.encode()).hexdigest()
+    finally:
+        sprite.extras = previous
+
+
+def merge(sprite, found, source, about, review=None):
     """Put what a source found into a sprite: its portrait and its map views, beside what is there.
     `about` is kept in the import extra (where it was read, at which commit). A view the sprite has
     that this source did not put there is left alone, and the found part for it is not brought."""
-    take_out(sprite, source)
+    before = took(sprite, source)
+    if before:
+        if before.get("key", found.key) != found.key:
+            raise ValueError(f"{found.key}: this file belongs to another source form ({before['key']})")
+        available = {k for k in ("portrait", "map") if getattr(found, k)}
+        if not set(before["parts"]) <= available:
+            raise ValueError(f"{found.key}: cannot replace a shared palette partially. "
+                             "Include every previously imported part, including map and portrait when both exist.")
+        if not (review or "").strip() and before.get("output_sha256") != import_digest(sprite, source):
+            raise ValueError(f"{found.key}: existing import has changed or predates edit checks. "
+                             "Inspect the prior work and give --review with the reason to replace it.")
+        take_out(sprite, source)
     there = {v["id"] for v in sprite.views}
     portrait = found.portrait if "portrait" not in there else None
     animations = found.map if not any(v.startswith("map-") for v in there) else None
@@ -405,9 +432,14 @@ def merge(sprite, found, source, about):
             for t in (m["tracks"] if m else []):
                 t["image"] = [(tick, d if d is not None and sprite.drawings[d]["places"][at] else None) for tick, d in t["image"]]
     sprite.looks = [l for l in sprite.looks if l["replace"] or l["show"] or l["hide"] or l["palette"] is not None]
-    rows = [r for r in credits_of(sprite) if r.get("source") != about["source"] and r.get("name") != about["source"]]
+    # An upstream change alone does not establish that an earlier contribution is gone.
+    rows = credits_of(sprite)
     wanted = {part for part, brought in (("portrait", portrait), ("map", animations)) if brought}
-    set_credits(sprite, rows + [r for r in found.credits if r["part"] in wanted])
+    noted["key"] = found.key
+    noted["inputs"] = {part: details for part, details in found.inputs.items() if part in wanted}
+    noted["credits"] = [r for r in found.credits if r["part"] in wanted]
+    set_credits(sprite, rows + noted["credits"])
+    noted["output_sha256"] = import_digest(sprite, source)
     sprite.set_extra(f"import/{source}.json", (json.dumps(noted, indent=1, ensure_ascii=False) + "\n").encode())
     return True
 
@@ -484,7 +516,14 @@ class Library:
         (ROOT / "sources" / ".index.lock").unlink(missing_ok=True)
 
 
-def consolidate(found, library, source, about, force=False, spu=None):
+def store(sprite, path, operation, origin, review=None):
+    """Bind the receipt to the actual bytes before replacing a library file."""
+    import provenance
+    provenance.record(path, sprite.encode(), operation=operation, origin=origin, by="tools/consolidate.py", review=review)
+    sprite.write(path)
+
+
+def consolidate(found, library, source, about, force=False, spu=None, review=None):
     """Put what a source found for one Pokémon into the library: into every file it has, or a stub.
     Says what it did: (id, "merged" | "stub" | "same" | "nothing", notes)."""
     if not found.portrait and not found.map:
@@ -498,21 +537,18 @@ def consolidate(found, library, source, about, force=False, spu=None):
     else:
         files = library.files(sprite_id)
     did = "same"
-    for path, finished in files:
+    for path, _ in files:
         if path.is_file():
             sprite = Sprite.read(path)
         else:
             sprite = Sprite()
             sprite.name, sprite.schema = found.name, SCHEMA
         before = took(sprite, source)
-        if before and before.get("commit") == about.get("commit") and before.get("tool") == about.get("tool") and not force:
+        if (before and before.get("commit") == about.get("commit") and before.get("tool") == about.get("tool")
+                and before.get("key", found.key) == found.key and not force):
             continue
-        if not stub:
-            group = sprite_id.split("/")[0]
-            origin = ROOT / "sources" / f"{sprite_id}.spu"
-            own_credits(sprite, group, finished, Sprite.read(origin) if finished and origin.is_file() else None)
-        if merge(sprite, found, source, about) or not stub:
-            sprite.write(path)
+        if merge(sprite, found, source, about, review):
+            store(sprite, path, "import", f"{about['repository']}@{about['commit']}:{found.key}", review)
             did = "stub" if stub else "merged"
             if stub:
                 thumb = ROOT / "sources" / "thumbs" / f"{sprite_id}.png"
@@ -544,8 +580,17 @@ PMD_SPELLED = {"Type_Null": "Type: Null", "Jangmo_o": "Jangmo-o", "Hakamo_o": "H
                "Nidoran_F": "Nidoran♀", "Nidoran_M": "Nidoran♂", "Flabebe": "Flabébé"}
 
 
-def rgba(path):
-    return np.array(Image.open(path).convert("RGBA"))
+def source_bytes(path, inputs=None):
+    """Hash exactly what the decoder receives. Only relative paths travel with the sprite."""
+    data = path.read_bytes()
+    if inputs is not None:
+        checkout, hashes = inputs
+        hashes[path.relative_to(checkout).as_posix()] = sha256(data).hexdigest()
+    return data
+
+
+def rgba(path, inputs=None):
+    return np.array(Image.open(BytesIO(source_bytes(path, inputs))).convert("RGBA"))
 
 
 def coded(art):
@@ -692,7 +737,7 @@ def pmd_backdrop(art, backdrops, near=12):
     return can
 
 
-def pmd_portraits(plain, shiny, backdrops):
+def pmd_portraits(plain, shiny, backdrops, inputs=None):
     """({emotion: picture}, the same of the shiny folder, the emotions whose backdrop was kept, as
     (emotion, "plain" or "shiny")) of a collab portrait folder and its shiny one (their own files,
     not their forms'): the Pokémon alone, the backdrop it is drawn on taken out. A pixel is
@@ -710,7 +755,7 @@ def pmd_portraits(plain, shiny, backdrops):
 
     Then what such a backdrop leaves beside it is taken too (see below), by stricter leave of the Pokémon's colors."""
     def read(folder):
-        return {file.stem: rgba(file) for file in (sorted(folder.glob("*.png")) if folder.is_dir() else []) if "^" not in file.stem}
+        return {file.stem: rgba(file, inputs) for file in sorted(folder.glob("*.png")) if "^" not in file.stem}
 
     arts = {"plain": read(plain), "shiny": read(shiny)}
     could = {which: {e: pmd_backdrop(art, backdrops) for e, art in of.items()} for which, of in arts.items()}
@@ -929,14 +974,14 @@ def pmd_bulbasaur_portrait(plain, shiny, guide):
 PMD_RECOLORED = {"0001/0000": ({"map": pmd_bulbasaur, "portrait": pmd_bulbasaur_portrait, "guide": "0001"}, "recolored to match the battle sprite")}
 
 
-def pmd_sheets(folder):
+def pmd_sheets(folder, inputs=None):
     """A collab sprite folder's animations, by name: {"ticks", "hit", "rush", "back", "rows": [[(frame, x, y)]]}:
     a row per direction, a frame as its cell of the sheet and where the middle of its shadow is in it."""
     file = folder / "AnimData.xml"
     if not file.is_file():
         return {}
     listed = {}
-    for a in xml.etree.ElementTree.parse(file).getroot().iter("Anim"):
+    for a in xml.etree.ElementTree.fromstring(source_bytes(file, inputs)).iter("Anim"):
         listed[a.findtext("Name")] = a
     out = {}
     for name, a in listed.items():
@@ -955,8 +1000,8 @@ def pmd_sheets(folder):
             continue
         w, h = int(a.findtext("FrameWidth")), int(a.findtext("FrameHeight"))
         ticks = [max(1, int(d.text)) for d in a.find("Durations")]
-        art = rgba(sheet)
-        marks = rgba(shadow) if shadow.is_file() else None
+        art = rgba(sheet, inputs)
+        marks = rgba(shadow, inputs) if shadow.is_file() else None
         if art.shape[1] < w * len(ticks) or art.shape[0] < h or (marks is not None and marks.shape != art.shape):
             continue
         rows = []
@@ -973,7 +1018,7 @@ def pmd_sheets(folder):
                 row.append((cell, x, y))
             rows.append(row)
         tick_at = lambda frame: sum(ticks[:int(frame)]) if frame is not None and int(frame) < len(ticks) else None
-        out[name] = {"ticks": ticks, "rows": rows, "copy": of != name, "hit": tick_at(a.findtext("HitFrame")),
+        out[name] = {"ticks": ticks, "rows": rows, "copy": of != name, "sheet": of, "hit": tick_at(a.findtext("HitFrame")),
                      "rush": tick_at(a.findtext("RushFrame")), "back": tick_at(a.findtext("ReturnFrame"))}
     return out
 
@@ -993,6 +1038,10 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
     title = PMD_SPELLED.get(species["name"], species["name"].replace("_", " ").strip())
     label = form["name"].replace("_", " ").strip()
     found = Found(f"{dex}/{form_key}", int(dex), label or None, f"{title} ({label})" if label else title)
+    found.inputs = {p: {"files_sha256": {}, "variants": [], "names": {}} for p in parts}
+
+    def inputs(part):
+        return checkout, found.inputs[part]["files_sha256"]
 
     def folder(kind, shiny, gender):
         path = [dex, form_key, shiny, gender]
@@ -1013,6 +1062,16 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
         # the species' own entry speaks for its plain form; a form's, for the form
         at = node(shiny, gender) if (shiny, gender) != ("0000", "0000") else species if form_key == "0000" else form
         given = (at or {}).get(f"{kind}_credit") or {}
+        directory = folder(kind, shiny, gender)
+        # The tracker lists the present authors. The credit log can also name earlier
+        # contributors, their roles and the specific motions or expressions they made.
+        variant = {"path": directory.relative_to(checkout).as_posix(), "shiny": shiny != "0000",
+                   "gender": genders.get(gender, gender), "tracker_credit": given}
+        log = directory / "credits.txt"
+        if log.is_file():
+            variant["credit_log"] = source_bytes(log, inputs(part)).decode("utf-8").splitlines()
+        found.inputs[part]["variants"].append(variant)
+        start = len(found.credits)
         for who in [given.get("primary")] + list(given.get("secondary") or []):
             if not who:
                 continue
@@ -1022,9 +1081,10 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
                 continue
             name, contact = names.get(who, ("", ""))
             number = re.sub(r"\D", "", who)
-            found.credits.append({"part": part, "role": "author", "name": name or f"Discord user {number}",
+            found.credits.append({"part": part, "role": "author", "name": name or (f"Discord user {number}" if number else who),
                                   "contact": contact if contact and not contact.startswith("<@") else f"discord:{number}" if number else "",
                                   "source": PMD, "licence": PMD_LICENCE, "note": note})
+        variant["credits"] = [row["name"] for row in found.credits[start:]]
 
     def remark(part, row_note):
         for row in found.credits:
@@ -1034,7 +1094,8 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
     # ---- portrait
     faces, kept = {}, {}
     for g in ({"0000", male, female} - {None} if "portrait" in parts else ()):
-        *faces[g], kept[g] = pmd_portraits(folder("portrait", "0000", g), folder("portrait", "0001", g), backdrops)
+        *faces[g], kept[g] = pmd_portraits(folder("portrait", "0000", g), folder("portrait", "0001", g), backdrops,
+                                          inputs("portrait"))
     faces.setdefault("0000", ({}, {}))
     first = "0000" if "Normal" in faces["0000"][0] else male if male and "Normal" in faces[male][0] else female if female and "Normal" in faces[female][0] else None
     if first and "portrait" in parts:
@@ -1043,16 +1104,18 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
         if recolors.get("portrait"):
             for emotion in own:
                 guide = checkout / "portrait" / dex / recolors["guide"] / f"{emotion}.png"
-                guide = rgba(guide) if guide.is_file() else None
+                guide = rgba(guide, inputs("portrait")) if guide.is_file() else None
                 own[emotion], twin = recolors["portrait"](own[emotion], shiny.get(emotion), guide)
                 if twin is not None:
                     shiny[emotion] = twin
         size = own["Normal"].shape
         picture = lambda emotion, a, b: (a[emotion], b[emotion] if emotion in b and b[emotion].shape == size else None, size[1] // 2, size[0])
         looks = {}
+        found.inputs["portrait"]["names"]["portrait"] = "Normal"
         for emotion in own:
             if emotion != "Normal" and own[emotion].shape == size:
                 look_id = re.sub(r"(?<=[a-z])(?=\d)", "-", emotion.lower())
+                found.inputs["portrait"]["names"][f"portrait-{look_id}"] = emotion
                 looks[look_id] = (re.sub(r"(\d+)$", r" \1", emotion).replace("-E", "-e"), picture(emotion, own, shiny))
         other = female if female and female != first and "Normal" in faces[female][0] and faces[female][0]["Normal"].shape == size else None
         found.portrait = {"plain": picture("Normal", own, shiny), "looks": looks,
@@ -1063,6 +1126,7 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
         if recolors.get("portrait"):
             found.credits.append({"part": "portrait", "role": "author", "name": PROF, "note": recolored})
         if other:
+            found.inputs["portrait"]["names"]["portrait-female"] = "Normal"
             credit("portrait", "portrait", "0000", other, "The female.")
             credit("portrait", "portrait", "0001", other, "The female's shiny colors.")
             if len(faces[other][0]) > 1:
@@ -1074,7 +1138,8 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
             found.note.append("The shiny portrait has no plain face, so the shiny portrait shows the plain colors.")
 
     # ---- map
-    sheets = {g: (pmd_sheets(folder("sprite", "0000", g)), pmd_sheets(folder("sprite", "0001", g))) if "map" in parts else ({}, {})
+    sheets = {g: (pmd_sheets(folder("sprite", "0000", g), inputs("map")),
+                  pmd_sheets(folder("sprite", "0001", g), inputs("map"))) if "map" in parts else ({}, {})
               for g in {"0000", male, female} - {None}}
     first = "0000" if sheets["0000"][0] else male if male and sheets[male][0] else female if female and sheets[female][0] else None
     if first:
@@ -1089,7 +1154,11 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
             anim_id = PMD_ANIMATIONS.get(name) or re.sub(r"(?<=[a-z])(?=[A-Z0-9])", "-", name).lower()
             if name not in PMD_ANIMATIONS and (not every or anim_id in PMD_NAMES):
                 continue
+            origin = {"action": name, "sheet": sheet["sheet"]}
+            found.inputs["map"]["names"][anim_id] = origin
             rows, was_paired = paired(sheet, shiny.get(name))
+            if name in shiny and was_paired:
+                origin["shiny_sheet"] = shiny[name]["sheet"]
             rows = repaint(rows)
             if not was_paired:
                 unpaired.append(name)
@@ -1099,7 +1168,12 @@ def pmd_found(checkout, tracker, names, dex, form_key, backdrops, parts=("portra
             if other:
                 theirs = sheets[other][0].get(name)
                 if theirs and theirs["ticks"] == sheet["ticks"] and len(theirs["rows"]) == len(rows):
-                    her_rows = repaint(paired(theirs, sheets[other][1].get(name))[0])
+                    twin = sheets[other][1].get(name)
+                    her_rows, her_paired = paired(theirs, twin)
+                    her_rows = repaint(her_rows)
+                    origin["female_sheet"] = theirs["sheet"]
+                    if twin and her_paired:
+                        origin["female_shiny_sheet"] = twin["sheet"]
                     hers = [{v: her_rows[r][f] for r, v in enumerate(views)} for f in range(len(sheet["ticks"]))]
                 elif theirs:
                     unmatched.append(name)
@@ -1142,18 +1216,35 @@ def pmd_forms(tracker, wanted):
             yield dex, key
 
 
+def revision(checkout, supplied):
+    """The revision in the import record must name the files we are reading."""
+    if (checkout / ".git").exists():
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(checkout), *args], text=True).strip()
+        commit = git("rev-parse", "HEAD")
+        if supplied and supplied != commit:
+            raise SystemExit("--commit does not match the checkout's HEAD")
+        if git("status", "--porcelain", "--untracked-files=normal", "--", "sprite", "portrait", "tracker.json", "credit_names.txt"):
+            raise SystemExit("PMD source files differ from HEAD. Use a clean SpriteCollab checkout.")
+    else:
+        commit = supplied
+    if not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", commit or ""):
+        raise SystemExit("Provide the full source revision with --commit for an archive without Git history.")
+    return commit
+
+
 def pmd_collab(args):
     checkout = Path(args.checkout).expanduser().resolve()
-    tracker = json.loads((checkout / "tracker.json").read_text())
+    commit = revision(checkout, args.commit)
+    metadata = {}
+    tracker = json.loads(source_bytes(checkout / "tracker.json", (checkout, metadata)))
     names = {}
-    for line in (checkout / "credit_names.txt").read_text().splitlines()[1:]:
+    for line in source_bytes(checkout / "credit_names.txt", (checkout, metadata)).decode("utf-8").splitlines()[1:]:
         cells = (line.split("\t") + ["", "", ""])[:3]
         names[cells[1]] = (cells[0].strip(), cells[2].strip())
-    commit = args.commit
-    if not commit and (checkout / ".git").exists():
-        commit = subprocess.run(["git", "-C", str(checkout), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     parts = tuple(p for p in ("portrait", "map") if p in (args.parts or "portrait,map").split(","))
-    about = {"source": PMD, "repository": "https://github.com/PMDCollab/SpriteCollab", "commit": commit or "unknown",
+    about = {"source": PMD, "repository": "https://github.com/PMDCollab/SpriteCollab", "commit": commit,
+             "metadata_sha256": metadata, "revision_from": "git" if (checkout / ".git").exists() else "supplied",
              "licence": PMD_LICENCE, "tool": [PMD_TOOL, *parts, "the schema's animations" if args.named_only else "every animation"]}
     wanted = set()
     for span in (args.dex or "").split(","):
@@ -1166,8 +1257,8 @@ def pmd_collab(args):
     if "portrait" in parts:
         # learned from every portrait of the checkout, which takes minutes: kept for the next run on the same commit
         import pickle, tempfile
-        learned = Path(tempfile.gettempdir()) / f"pmd-backdrops-{commit or 'unknown'}-{PMD_TOOL}.pickle"
-        if commit and learned.is_file():
+        learned = Path(tempfile.gettempdir()) / f"pmd-backdrops-{commit}-{PMD_TOOL}.pickle"
+        if learned.is_file():
             backdrops = pickle.loads(learned.read_bytes())
         else:
             backdrops = pmd_backdrops(checkout)
@@ -1175,7 +1266,7 @@ def pmd_collab(args):
     counted, notes = {}, []
     for dex, key in pmd_forms(tracker, wanted):
         found = pmd_found(checkout, tracker, names, dex, key, backdrops, parts, not args.named_only)
-        sprite_id, did, said = consolidate(found, library, "pmd-collab", about, args.force, spu)
+        sprite_id, did, said = consolidate(found, library, "pmd-collab", about, args.force, spu, args.review)
         counted[did] = counted.get(did, 0) + 1
         if did != "nothing":
             has = "+".join(p for p, there in (("portrait", found.portrait), ("map", found.map)) if there)
@@ -1197,7 +1288,7 @@ def credits(args):
             origin = ROOT / "sources" / f"{sprite_id}.spu"
             own_credits(sprite, sprite_id.split("/")[0], finished, Sprite.read(origin) if finished and origin.is_file() else None)
             if sprite.extra("credits.json") != before:
-                sprite.write(path)
+                store(sprite, path, "credits", "Legacy credit rules for the library's original imports")
                 done += 1
     print(f"{done} files given their credits")
 
@@ -1214,6 +1305,7 @@ def main():
                      help="leave out the animations the schema does not name (rotate, pose, tumble: some 25 a Pokémon)")
     pmd.add_argument("--commit", help="the commit the checkout is at, when it is not a git checkout")
     pmd.add_argument("--force", action="store_true", help="redo the files that already hold this commit's parts")
+    pmd.add_argument("--review", help="why it is appropriate to replace earlier imported parts after inspecting them")
     pmd.set_defaults(act=pmd_collab)
     crediting = commands.add_parser("credits", help="give every sprite already here the credits for what it holds")
     crediting.set_defaults(act=credits)
