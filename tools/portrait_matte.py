@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-VERSION = 1
+VERSION = 2
 FRAME = np.zeros((40, 40), bool)
 FRAME[[0, -1]] = FRAME[:, [0, -1]] = True
 OFFSETS = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]
@@ -150,6 +150,15 @@ def backdrop(face, model, support, frequency, stable=None):
     seam = alternating & (distance[inv] <= 19) & ~recurring[inv] & ~protected
     seam &= (totals[inv] <= 70) & colorful[inv]
     dropped |= seam & around(dropped) & around(around(dropped))
+    # Follow a short, narrowing gap even when the pose is identical across
+    # expressions. The old masks can all make the same mistake. In a gap,
+    # the *color* changes with the backdrop, not with the shiny palette.
+    # Only follow shades sampled in quantity outside this very portrait.
+    samples = np.bincount(inv[dropped], minlength=len(values))
+    broad = (samples >= 8) & (samples * 2 >= totals) & colorful
+    pocket = broad[inv] & ~shifted & ~same_place
+    for _ in range(4):
+        dropped |= pocket & around(dropped, True)
     if prior.any() and not independent and not face.get("standalone"):
         # Large disconnected removals can instead be color sharing with
         # bright clothing, skin or sclera. Require independent corroboration.
@@ -173,7 +182,7 @@ def backdrop(face, model, support, frequency, stable=None):
     return dropped, flags
 
 
-def unmix(face, bg):
+def conservative_unmix(face, bg):
     """Fit the local two-color compositing equation on the outermost rim.
 
     The source is quantized to a tiny palette. Recover foreground from
@@ -217,6 +226,70 @@ def unmix(face, bg):
     # Use the existing color pair (normal + shiny) of the supporting pixel.
     idx[y[ok], x[ok]] = idx[yy[pair][ok], xx[pair][ok]]
     opacity[y[ok], x[ok]] = np.rint(255 * a[ok].clip(.22, .90)).astype(np.uint8)
+    return idx, opacity
+
+
+def unmix(face, bg):
+    """Recover the ink in the exposed contour of a quantized portrait.
+
+    Glow pixels often reuse the artist's shading colors, which do not lie
+    on a straight RGB line between ink and background. Infer coverage from
+    contrast instead. Use a color already in the portrait for the ink,
+    keeping its shiny counterpart. Never change the interior or sample
+    across the frame. A single-pixel line needs more coverage than a fringe
+    backed by an intact dark outline.
+    """
+    fg = ~bg
+    ring = fg & around(bg)
+    idx = face["indices"].copy()
+    opacity = fg.astype(np.uint8) * 255
+    if not ring.any():
+        return idx, opacity
+    tone = np.array([.25, .6, .15], dtype=np.float32)
+    rgb = face["normal"][..., :3].astype(np.float32)
+    lum = rgb @ tone
+    low = np.clip(np.quantile(lum[fg], .075), 25., 92.)
+    y, x = np.where(ring & (lum > low + 12))
+    if not len(y):
+        return idx, opacity
+    # Find the darkest nearby outline color with a distance penalty. With
+    # an isolated pale highlight use the closest hue among existing inks.
+    dy, dx = np.indices((5, 5)).reshape(2, -1) - 2
+    d = dx * dx + dy * dy
+    yy, xx = y[:, None] + dy, x[:, None] + dx
+    valid = (yy >= 0) & (yy < 40) & (xx >= 0) & (xx < 40)
+    yy, xx = yy.clip(0, 39), xx.clip(0, 39)
+    distance = np.linalg.norm(rgb[yy, xx] - rgb[y, x][:, None], axis=2)
+    cost = np.where(fg[yy, xx] & valid, lum[yy, xx] + d * 6 + .04 * distance, np.inf)
+    best = np.arange(len(y)), cost.argmin(1)
+    iy, ix = yy[best], xx[best]
+    missing = lum[iy, ix] > low + 29
+    if missing.any():
+        py, px = np.where(fg & (lum <= low + 15))
+        if not len(py):
+            return conservative_unmix(face, bg)
+        _, keep = np.unique(idx[py, px], return_index=True)
+        py, px = py[keep], px[keep]
+        delta = rgb[py, px] - rgb[y[missing], x[missing]][:, None]
+        choice = (delta * delta).sum(2).argmin(1)
+        iy[missing], ix[missing] = py[choice], px[choice]
+    ink, painted = lum[iy, ix], lum[y, x]
+    near = valid & (d <= 2)
+    outer = near & bg[yy, xx]
+    plate = face["raw"][..., :3].astype(np.float32) @ tone
+    background = (plate[yy, xx] * outer).sum(1) / outer.sum(1)
+    threshold = np.minimum(ink + 32, painted - 14)
+    under = near & (fg & ~ring)[yy, xx] & (lum[yy, xx] < threshold[:, None])
+    alpha = (background - painted) / np.maximum(12., background - ink)
+    # On pale or saturated plates, a matching brightness can imply near
+    # zero coverage despite chromatic contrast. Preserve thin strokes.
+    alpha = np.where(under.any(1), np.clip(alpha, .14, .98), np.clip(alpha, .62, 1.))
+    # An enclosed patch of flat color is not evidence of an outline.
+    # Only borrow ink from elsewhere for a visible outside edge.
+    exterior = around(face["normal"][..., 3] == 0, True) | FRAME
+    change = (ink <= painted - 10) & (~missing | exterior[y, x])
+    idx[y[change], x[change]] = idx[iy[change], ix[change]]
+    opacity[y[change], x[change]] = np.rint(255 * alpha[change]).astype(np.uint8)
     return idx, opacity
 
 

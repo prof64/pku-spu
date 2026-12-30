@@ -49,6 +49,7 @@ def build(row, faces, checkout, output, revision, model, method):
             raise ValueError(f"{row['id']} {key}: already has a custom matte")
         partial = int(((alpha > 0) & (alpha < 255)).sum())
         removed = int(((alpha == 0) & (old > 0)).sum())
+        repainted = int(((indices != face["indices"]) & (alpha > 0)).sum())
         if removed >= 120 and old.min() == 0:
             flags.append("extensive removal")
         if "check shiny silhouette" in flags:
@@ -60,13 +61,13 @@ def build(row, faces, checkout, output, revision, model, method):
                 # Never use a new silhouette on an incompatible shiny variant.
                 flags.append("held for shiny review")
                 indices, alpha = face["indices"], old
-                partial = removed = 0
+                partial = removed = repainted = 0
         changed = not (np.array_equal(indices, face["indices"]) and np.array_equal(alpha, old))
         if changed:
             edits[key] = (indices, alpha)
         files = {face[k]: checksum(checkout / face[k]) for k in ("path", "shiny_path") if face[k]}
         records.append(dict(drawing=key, inputs=files, removed=removed, partial=partial,
-                            changed=changed, review=flags))
+                            recolored=repainted, changed=changed, review=flags))
     binding = sha256(data).hexdigest()
     result = {"id": row["id"], "name": row["name"], "input": row["file"], "input_sha256": binding,
               "drawings": records}
@@ -74,7 +75,7 @@ def build(row, faces, checkout, output, revision, model, method):
         return result
     attribution = {"source": f"{imported['repository']}@{revision} and SPU sha256:{binding}",
                    "contributor": "tools/portrait_matte.py",
-                   "note": "Remove portrait backdrop remnants and estimate native edge opacity."}
+                   "note": "Remove background remnants, rebuild exposed edges using the portrait's own ink and estimate pixel opacity."}
     receipt = dict(method, attribution=attribution, **result)
     target = output / "candidates" / (row["id"] + ".spu")
     target.parent.mkdir(parents=True, exist_ok=True)
