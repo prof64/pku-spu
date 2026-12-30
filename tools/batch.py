@@ -330,7 +330,8 @@ def gaps(spu, files):
             fail(f"`{spu} check` could not check the sprites. If that spu command is from before schemas "
                  f"(it lists no `check`), bring the format's checkout up to date and build it again.\n{checked.stderr}")
         reports += json.loads(checked.stdout)
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+    workers = min(8, max(1, int(os.environ.get("SPU_JOBS", "8"))))
+    with concurrent.futures.ThreadPoolExecutor(workers) as pool:
         laid = list(pool.map(lambda file: laid_out(spu, file), files))
     found = []
     for report, wrong in zip(reports, laid):
@@ -400,7 +401,7 @@ def waiting(spu):
     (BATCHES / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
 
 
-def add(args):
+def add(args, *, refresh=True):
     group, _, name = args.id.partition("/")
     if group not in GROUPS or not PLAIN.match(name):
         fail(f'"{args.id}" is not a library id: <group>/<file name>, group one of {", ".join(GROUPS)}')
@@ -470,7 +471,8 @@ def add(args):
     write(args.batch, batch)
     # Its thumbnail is drawn again from the file just put there.
     (there / "thumbs" / f"{args.id}.png").unlink(missing_ok=True)
-    waiting(spu)
+    if refresh:
+        waiting(spu)
     print(f'{entry["name"]} is in batch {args.batch} ({len(batch["sprites"])} so far)')
 
 
