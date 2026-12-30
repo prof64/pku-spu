@@ -72,7 +72,8 @@ artwork. It checks whether a narrow gap follows the background in both
 palettes, or whether the surrounding colors suggest that a cut removed an
 eye or highlight. It uses native pixels and the existing paired palette.
 Independent shiny drawings bypass this comparison. Look for
-`check enclosed gaps`, `check recovered detail`, `check pale rim` and
+`check enclosed gaps`, `check recovered detail`, `check pale rim`,
+`check frame highlight`, `check alternating stripe` and
 `check remaining sky bands` under `review` in `results.jsonl`. These
 changes are proposals. Pay particular attention to highlights surrounded
 by dark ink and openings that show the sky through a loop.

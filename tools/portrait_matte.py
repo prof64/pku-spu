@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-VERSION = 5
+VERSION = 6
 FRAME = np.zeros((40, 40), bool)
 FRAME[[0, -1]] = FRAME[:, [0, -1]] = True
 OFFSETS = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]
@@ -345,7 +345,8 @@ def unmix(face, bg, fringe=None):
     if fringe is not None:
         outer |= ~outer.any(1)[:, None] & valid & bg[yy, xx]
     plate = face["raw"][..., :3].astype(np.float32) @ tone
-    background = (plate[yy, xx] * outer).sum(1) / outer.sum(1)
+    samples = outer.sum(1)
+    background = (plate[yy, xx] * outer).sum(1) / np.maximum(1, samples)
     threshold = np.minimum(ink + 32, painted - 14)
     under = near & (fg & ~ring)[yy, xx] & (lum[yy, xx] < threshold[:, None])
     alpha = (background - painted) / np.maximum(12., background - ink)
@@ -355,7 +356,7 @@ def unmix(face, bg, fringe=None):
     # An enclosed patch of flat color is not evidence of an outline.
     # Only borrow ink from elsewhere for a visible outside edge.
     exterior = around(face["normal"][..., 3] == 0, True) | FRAME
-    change = (ink <= painted - 10) & (~missing | exterior[y, x])
+    change = (samples > 0) & (ink <= painted - 10) & (~missing | exterior[y, x])
     idx[y[change], x[change]] = idx[iy[change], ix[change]]
     opacity[y[change], x[change]] = np.rint(255 * alpha[change]).astype(np.uint8)
     return idx, opacity
@@ -454,6 +455,58 @@ def trim_rim(raw, twin, bg):
             break
         outside[y[remove], x[remove]] = True
     return bg | outside if (outside & ~bg).sum() <= 12 else bg
+
+
+def check_bands(pair, bg, original, tone, same, flags):
+    """Separate displaced highlights and omitted stripes using local evidence."""
+    result = bg.copy()
+    # A pale marking may meet the frame well above the actual stripe of
+    # that color. Require a matching interior with the same bordering paint.
+    for area in regions(bg & ~original):
+        if not (area & FRAME).any() or area.sum() < 4 or np.unique(pair[area]).size != 1:
+            continue
+        shade = pair == pair[area][0]
+        direct = shade & original
+        interior = shade & ~bg
+        if direct.sum() < 8 or interior.sum() < max(5, area.sum()):
+            continue
+        rows = np.where(direct.any(1))[0]
+        if np.abs(np.where(area.any(1))[0][:, None] - rows).min() <= 3:
+            continue
+        rim = around(area) & ~area
+        if (rim & bg).any():
+            continue
+        flank = around(interior) & ~bg & ~interior & (tone >= 120)
+        values, counts = np.unique(pair[flank], return_counts=True)
+        if (rim & np.isin(pair, values[counts >= 3])).sum() >= rim.sum() * .5:
+            result[area] = False
+    if (bg & ~result).any():
+        flags.append("check frame highlight")
+
+    # A missed stripe may share a skin or eye color. Only trace it when
+    # its two transitions alternate with *different* confirmed outer bands.
+    # This also avoids a global deletion of every pixel of that shade.
+    outside = flood(result, FRAME)
+    bright = (tone > 145) & same
+    y, x = np.where((pair[:, :-2] == pair[:, 2:]) & (pair[:, :-2] != pair[:, 1:-1])
+                    & bright[:, :-2] & bright[:, 1:-1] & bright[:, 2:])
+    for color in np.unique(pair[FRAME & ~result & bright]):
+        band = (pair == color) & bright & ~result
+        middle = band[y, x + 1] & outside[y, x] & outside[y, x + 2]
+        ends = band[y, x] & band[y, x + 2] & outside[y, x + 1]
+        other = np.r_[pair[y[middle], x[middle]], pair[y[ends], x[ends] + 1]]
+        _, counts = np.unique(other, return_counts=True)
+        if (counts >= 2).sum() < 2:
+            continue
+        seed = np.zeros_like(bg)
+        seed[y[middle], x[middle] + 1] = True
+        seed[y[ends], x[ends]] = seed[y[ends], x[ends] + 2] = True
+        stripe = flood(band, seed)
+        if (stripe & FRAME).sum() >= 4 and stripe.sum() <= 90:
+            result |= stripe
+    if (result & ~bg).any():
+        flags.append("check alternating stripe")
+    return result
 
 
 def check_regions(face, bg, model, flags):
@@ -577,6 +630,7 @@ def check_regions(face, bg, model, flags):
         common = ((hits >= 2) & (hits * 2 >= counts))[inv]
         fringe = common & ~same & ~result & ~ring & around(around(gaps, True), True)
         fringe &= around(tone < 120, True) & (tone > 120)
+    result = check_bands(pair, result, original, raw[..., :3].mean(-1), same, flags)
     trimmed = trim_rim(raw, twin, result)
     if (trimmed & ~result).any():
         flags.append("check pale rim")

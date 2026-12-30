@@ -34,6 +34,44 @@ def example():
 
 
 class MattingTests(unittest.TestCase):
+    def test_trace_missing_stripe_only_between_two_known_colors(self):
+        # Only the leftmost strip is the sky. A patch of that same
+        # color in the face must survive, as must a lone dither seam.
+        pair = np.zeros((40, 40), int)
+        pair[:10, :5] = 1
+        pair[10:20, :5] = pair[24:30, 23:27] = 2
+        pair[20:, :5] = 3
+        pair[10, 1:5:2] = 1
+        pair[19, 1:5:2] = 3
+        tone = (pair > 0) * 190
+        same = np.ones_like(pair, bool)
+        bg = (pair == 1) | (pair == 3)
+        flags = []
+        checked = matte.check_bands(pair, bg, bg, tone, same, flags)
+        self.assertTrue(checked[:, :5].all())
+        self.assertFalse(checked[:, 5:].any())
+        self.assertIn("check alternating stripe", flags)
+        same[19] = False
+        self.assertTrue(np.array_equal(matte.check_bands(pair, bg, bg, tone, same, []), bg))
+
+    def test_shared_frame_highlight_must_have_distant_sky_and_matching_paint(self):
+        pair = np.zeros((40, 40), int)
+        pair[25:, :5] = 1
+        pair[:4, 10:15] = pair[8:12, 10:15] = 2
+        pair[:2, 11:14] = pair[9:11, 11:14] = 1
+        original = np.zeros_like(pair, bool)
+        original[25:, :5] = True
+        bg = original.copy()
+        bg[:2, 11:14] = True
+        tone = (pair > 0) * 190
+        same = np.ones_like(bg)
+        flags = []
+        after = matte.check_bands(pair, bg, original, tone, same, flags)
+        self.assertTrue(np.array_equal(after, original))
+        self.assertIn("check frame highlight", flags)
+        pair[8:12, 10:15] = 0
+        self.assertTrue(np.array_equal(matte.check_bands(pair, bg, original, tone, same, []), bg))
+
     def test_shared_sky_in_highlight_and_loop(self):
         f = example()
         # Both regions share the palette and an accent border. The small
