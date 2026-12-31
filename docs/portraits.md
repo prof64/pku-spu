@@ -119,6 +119,12 @@ catch a gradient where one version nearly matches the removed sky and the
 other is a shade away. A large patch might be part of the character, so
 compare it to the original before clearing it.
 
+**Partial recolors** looks for a patch at the frame that stayed the same
+or nearly the same while other pixels of its color changed in the shiny
+palette. Switch to the regular and shiny comparison to check it. A piece of
+sky can share an exact shade with the body in one palette. Some real details
+also keep their color.
+
 **Other forms** compares the same expression in forms of the same species.
 It looks for matching edges in the original art despite differences in color.
 Pink marks indicate solid pixels that disappear in the other forms, or gaps

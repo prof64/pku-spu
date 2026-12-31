@@ -524,6 +524,47 @@ def gradient_bands(pairs, opacity):
     return result
 
 
+def split_palettes(pairs, opacity):
+    """Flag an unusual patch at the frame that missed a recolor.
+
+    The same regular swatch may be armor in one part and sky elsewhere.
+    A shiny recolor can reveal that distinction even when the entire
+    exposed sky of that color was mistakenly kept.
+    """
+    planes = review.model.colors(pairs)
+    codes = (planes[:, 0].astype(np.int64) << 24) | planes[:, 1]
+    solid = (opacity >= 178).all(axis=1)
+    uses = np.concatenate([np.unique(c[m]) for c, m in zip(codes, solid)])
+    shades, counts = np.unique(uses, return_counts=True)
+    common = shades[counts > 3]
+    result = np.zeros_like(solid)
+    for i, (pair, code, ink) in enumerate(zip(pairs, codes, solid)):
+        edge = ink & review.model.FRAME
+        if not edge.any() or review.model.separate(pair):
+            continue
+        values, pos, inv = np.unique(code, return_index=True, return_inverse=True)
+        grid = inv.reshape(40, 40)
+        colors = pair[..., :3].reshape(2, -1, 3)[:, pos].astype(np.int16)
+        delta = abs(colors[0] - colors[1]).max(1)
+        size = np.bincount(grid[ink], minlength=len(values))
+        dyed = (delta >= 48) & (size >= 4)
+        if not dyed.any():
+            continue
+        looks = np.stack([values >> 24, values & 0xffffff])
+        shared = np.any(looks[:, :, None] == looks[:, None, dyed], axis=(0, 2))
+        # Quantization can shift the swatch on the rim. Require an
+        # unchanged copy of one side of the pair elsewhere in that case.
+        unchanged = np.isin(looks, looks[0, delta == 0]).any(axis=0)
+        unusual = ~np.isin(values, common) & (colors.mean((0, 2)) > 66)
+        possible = shared & unusual & ((delta <= 4) | ((delta <= 44) & unchanged))
+        for shade in np.unique(grid[edge & possible[grid]]):
+            region = ink & (grid == shade)
+            patch = region & ~small_regions(region, 3)
+            if (patch & edge).sum() >= 2:
+                result[i] |= review.matte.flood(patch, edge & patch)
+    return result
+
+
 def outline_changes(pictures, opacity):
     """Find a large one-sided change between otherwise similar portraits.
 
@@ -573,9 +614,10 @@ def compare_poses(images, drawings):
     if len(images) == 0:
         return
     grid = np.asarray(images)
-    for row, bits in zip(drawings, gradient_bands(grid[:, 0], grid[:, 2, ..., 3])):
-        if bits.any():
-            row["flags"]["gradient_bands"] = [np.flatnonzero(bits).tolist()] * 2
+    for check in (gradient_bands, split_palettes):
+        for row, bits in zip(drawings, check(grid[:, 0], grid[:, 2, ..., 3])):
+            if bits.any():
+                row["flags"][check.__name__] = [np.flatnonzero(bits).tolist()] * 2
     if len(images) < 2:
         return
     shifts = changing_colors(grid[:, 0], grid[:, 2, ..., 3])

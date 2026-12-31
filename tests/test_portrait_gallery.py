@@ -224,6 +224,41 @@ class Gallery(unittest.TestCase):
         opacity[0, :, 1, 0] = 255
         self.assertEqual(np.flatnonzero(gallery.gradient_bands(pictures, opacity)).tolist(), [0, 40])
 
+    def test_partial_recolor_finds_a_second_use_of_the_body_color(self):
+        art = np.zeros((1, 3, 2, 40, 40, 4), np.uint8)
+        pictures, alpha = art[:, 0], art[:, 2, ..., 3]
+        pictures[..., :3] = [130, 180, 240]
+        pictures[0, :, :2, :2, :3] = [239, 205, 15]
+        pictures[0, 0, 7:14, 5:14, :3] = [239, 205, 15]
+        pictures[0, 1, 7:14, 5:14, :3] = [55, 32, 160]
+        alpha[0, :, :2, :2] = alpha[0, :, 7:14, 5:14] = 255
+        rows = [{"flags": {}}]
+        gallery.compare_poses(art, rows)
+        self.assertEqual(rows[0]["flags"]["split_palettes"], [[0, 1, 40, 41]] * 2)
+        self.assertTrue(gallery.split_palettes(pictures[:, ::-1], alpha[:, ::-1]).any())
+        self.assertFalse(gallery.split_palettes(pictures.repeat(4, 0), alpha.repeat(4, 0)).any())
+        with patch.object(review.model, "separate", return_value=True):
+            self.assertFalse(gallery.split_palettes(pictures, alpha).any())
+        alpha[0, 1, 1, 1] = 20
+        self.assertFalse(gallery.split_palettes(pictures, alpha).any())
+        alpha[0, 1, 1, 1] = 255
+        pictures[0, 1, :2, :2, :3] = [55, 32, 160]
+        self.assertFalse(gallery.split_palettes(pictures, alpha).any())
+
+    def test_partial_recolor_checks_quantization_and_separate_highlights(self):
+        pictures = np.zeros((1, 2, 40, 40, 4), np.uint8)
+        alpha = np.zeros((1, 2, 40, 40), np.uint8)
+        pictures[0, 0, :8, :8, :3] = [215, 174, 7]
+        pictures[0, 1, :8, :8, :3] = [101, 113, 165]
+        pictures[0, 1, :2, :2, :3] = pictures[0, 1, 6, 6, :3] = [237, 215, 2]
+        alpha[0, :, :8, :8] = 255
+        self.assertFalse(gallery.split_palettes(pictures, alpha).any())
+        pictures[0, :, 15, 15, :3] = [237, 215, 2]
+        self.assertEqual(np.flatnonzero(gallery.split_palettes(pictures, alpha)).tolist(),
+                         [0, 1, 40, 41])
+        alpha[0, :, :2, :2] = 0
+        self.assertFalse(gallery.split_palettes(pictures, alpha).any())
+
     def test_same_pose_across_forms_finds_missing_paint_and_extra_sky(self):
         art = np.full((40, 40, 4), 255, np.uint8)
         art[9:25, 9:25, :3] = 30
