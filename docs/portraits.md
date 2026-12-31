@@ -66,7 +66,15 @@ also compares 9 × 9 patches of dark strokes at offsets up to eight pixels
 to find features that shift independently from the rest of the face.
 Compare the source to rule out moving details such as tears or flashes.
 
-Open a match in either filter to see the other pose in the
+**Changes with the sky** finds small patches still present in two poses.
+It checks for the same local outline enclosing a different color in each
+pose, with at least one color also visible in the original background.
+Each color must be identical in regular and shiny art. This can reveal sky
+behind a shoulder even when earlier crops filled the opening every time.
+Eye reflections, teeth and some shadows also match. Inspect both originals
+before removing a pixel.
+
+Open a match in any of the three filters to see the other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 

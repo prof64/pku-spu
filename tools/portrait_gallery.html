@@ -115,7 +115,7 @@ const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(
 const all = entries.flatMap(e => e.drawings.map((d,i) => ({e,d,i})));
 const selected = new Set(all.filter(({d}) => d.selected).map(o => o.e.dex));
 const names = {tiny_gaps:'Small enclosed gaps',diagonal_gaps:'Diagonal openings',flat_cuts:'Cuts within one color',
-  matching_strokes:'Ink in another pose',matching_gaps:'Gap in another pose',
+  matching_strokes:'Ink in another pose',matching_gaps:'Gap in another pose',changing_colors:'Changes with the sky',
   edge_gaps:'Gaps at the frame',flecks:'Detached pixels',
   soft_edges:'Recovered soft edges',glints:'Drop highlights',form_differences:'Other forms',
   shared_paint:'Trapped paint',openings:'Enclosed gaps',dither:'Dither on edge',colored_tips:'Colored tips',
@@ -189,7 +189,8 @@ function magnify(p, index=-1, compare=true) {
   zoomIndex=index;
   const match=index>=0 && (
     ($('flags').value==='matching_strokes' && active.d.matches?.[detailK][p]) ||
-    ($('flags').value==='matching_gaps' && active.d.openings?.[detailK][p]));
+    ($('flags').value==='matching_gaps' && active.d.openings?.[detailK][p]) ||
+    ($('flags').value==='changing_colors' && active.d.shifts?.[p]));
   const form=index>=0 && $('flags').value==='form_differences' && active.d.forms?.[detailK][p];
   const showing=compare && (match || form);
   $('compare').hidden=!(match || form);

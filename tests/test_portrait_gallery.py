@@ -118,6 +118,32 @@ class Gallery(unittest.TestCase):
             pictures[1, 8:14, 10:15, :3] = 98
             self.assertEqual(gallery.matching_gaps(pictures, alpha), [{}, {}])
 
+    def test_solid_background_change_inside_a_moving_outline(self):
+        art = np.full((2, 3, 2, 40, 40, 4), 255, np.uint8)
+        pictures, alpha = art[:, 0], art[:, 2, ..., 3]
+        alpha[:] = 0
+        for i, y, x in ((0, 8, 9), (1, 10, 12)):
+            alpha[i, :, y-2:y+4, x-2:x+3] = 255
+            pictures[i, :, y-2:y+4, x-2:x+3, :3] = 32
+            pictures[i, :, y, x, :3] = [255, 255, 255] if i == 0 else [221, 153, 178]
+        rows = [{"flags": {}}, {"flags": {}}]
+        gallery.compare_poses(art, rows)
+        self.assertEqual(rows[0]["flags"]["changing_colors"], [[329], [329]])
+        self.assertEqual(rows[0]["shifts"], {329: [1, 2, 3]})
+        self.assertEqual(rows[1]["shifts"], {412: [0, -2, -3]})
+        # A change in shiny ink, a nearly identical shade or no visible
+        # background swatch in either pose must not trigger this check.
+        pictures[1, 1, 10, 12, :3] = 99
+        self.assertEqual(gallery.changing_colors(pictures, alpha), [{}, {}])
+        pictures[1, :, 10, 12, :3] = 252
+        self.assertEqual(gallery.changing_colors(pictures, alpha), [{}, {}])
+        pictures[1, :, 10, 12, :3] = [221, 153, 178]
+        pictures[0, :, 8, 9, :3] = [102, 181, 244]
+        self.assertEqual(gallery.changing_colors(pictures, alpha), [{}, {}])
+        pictures[0, :, 8, 9, :3] = 255
+        alpha[1, 1, 10, 12] = 0
+        self.assertEqual(gallery.changing_colors(pictures, alpha), [{}, {}])
+
     def test_same_pose_across_forms_finds_missing_paint_and_extra_sky(self):
         art = np.full((40, 40, 4), 255, np.uint8)
         art[9:25, 9:25, :3] = 30

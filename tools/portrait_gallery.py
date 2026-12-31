@@ -157,7 +157,6 @@ def local_gaps(codes, luma, opacity):
     one drawing and transparent in the other. Keep a reference offset,
     never any paint from the other expression.
     """
-    result = [{} for _ in codes]
     sky = np.zeros_like(codes, bool)
     frequent = sky.copy()
     for i, (plane, alpha) in enumerate(zip(codes, opacity)):
@@ -170,8 +169,47 @@ def local_gaps(codes, luma, opacity):
     outline = (luma < 139) & (opacity >= 144) & ~sky
     boxes = review.consistency._windows
     near = (boxes(outline, 1) >= 2) & (boxes(outline, 3) >= 6)
-    i, y, x = np.nonzero(near & sky & frequent & (opacity >= 192))
-    j, v, u = np.nonzero(near & (opacity == 0))
+    return local_matches(codes, outline, near & sky & frequent & (opacity >= 192),
+                         near & (opacity == 0))
+
+
+def changing_colors(pairs, opacity):
+    """Find a spot that stays solid in two poses but changes with the sky.
+
+    Compare only shared colors inside matching contours. Exclude independently
+    drawn palettes, large fills and colors common to the other expressions.
+    A small bright detail can still be real, especially in an eye.
+    """
+    codes, other = np.moveaxis(review.model.colors(pairs), 1, 0)
+    aligned = np.array([not review.model.separate(pair) for pair in pairs])
+    visible = (opacity.min(1) >= 192) & aligned[:, None, None]
+    stable = (codes == other) & visible
+    rgb = pairs[:, 0, ..., :3].astype("f")
+    luma = rgb @ np.array([.25, .6, .15], "f")
+    sky = np.zeros_like(stable)
+    rare = sky.copy()
+    ink = np.concatenate([np.unique(c[m]) for c, m in zip(codes, stable)])
+    palette, usage = np.unique(ink, return_counts=True)
+    uncommon = np.isin(codes, palette[usage <= 2])
+    for i, (plane, alpha) in enumerate(zip(codes, opacity)):
+        colors, index = np.unique(plane, return_inverse=True)
+        grid = index.reshape(40, 40)
+        cut = np.bincount(grid[alpha.max(0) == 0], minlength=len(colors))
+        kept = np.bincount(grid[stable[i]], minlength=len(colors))
+        sky[i] = (cut >= 2)[grid]
+        rare[i] = (kept <= 12)[grid]
+    spots = stable & uncommon & rare & (luma > 100)
+    outline = visible & ~spots & (luma < 142)
+    boxes = review.consistency._windows
+    near = (boxes(outline, 1) >= 2) & (boxes(outline, 3) >= 6)
+    return local_matches(codes, outline, spots & near, spots & near, sky=sky)
+
+
+def local_matches(codes, outline, source, target, *, sky=None):
+    """Return the best translated reference for each matching contour."""
+    result = [{} for _ in codes]
+    i, y, x = np.nonzero(source)
+    j, v, u = np.nonzero(target)
     if not len(i) or not len(j):
         return result
     lines = np.where(outline, codes, -1)
@@ -186,6 +224,14 @@ def local_gaps(codes, luma, opacity):
         nearby = (i[part, None] != j) & (abs(y[part, None] - v) <= 8) & (abs(x[part, None] - u) <= 8)
         a, b = np.nonzero(nearby)
         a += start
+        if sky is not None:
+            left = codes[i[a], y[a], x[a]]
+            right = codes[j[b], v[b], u[b]]
+            shifts = review.model.SHIFTS
+            delta = ((left[:, None] >> shifts) & 255) - ((right[:, None] >> shifts) & 255)
+            changed = (delta * delta).sum(1) >= 32**2
+            backdrop = sky[i[a], y[a], x[a]] | sky[j[b], v[b], u[b]]
+            a, b = a[changed & backdrop], b[changed & backdrop]
         left, right = centers[i[a], y[a], x[a]], centers[j[b], v[b], u[b]]
         agree = ((left >= 0) & (left == right)).sum((1, 2)) >= 2
         a, b = a[agree], b[agree]
@@ -256,6 +302,11 @@ def compare_poses(images, drawings):
     if len(images) < 2:
         return
     grid = np.asarray(images)
+    shifts = changing_colors(grid[:, 0], grid[:, 2, ..., 3])
+    for drawing, refs in zip(drawings, shifts):
+        if refs:
+            drawing["flags"]["changing_colors"] = [list(refs), list(refs)]
+            drawing["shifts"] = refs
     for k in range(2):
         for check, flag, field in ((matching_strokes, "matching_strokes", "matches"),
                                    (matching_gaps, "matching_gaps", "openings")):
