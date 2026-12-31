@@ -76,6 +76,36 @@ class Gallery(unittest.TestCase):
         art[1, 2, 0, 14, 10, 3] = 55
         self.assertFalse(gallery.matching_strokes(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
 
+    def test_same_pose_across_forms_finds_missing_paint_and_extra_sky(self):
+        art = np.full((40, 40, 4), 255, np.uint8)
+        art[9:25, 9:25, :3] = 30
+        other = art.copy()
+        other[9:25, 9:25, :3] = [153, 55, 122]
+        wrong = np.roll(art, 4, 0)
+        entries = [dict(drawings=[dict(flags={})]) for _ in range(6)]
+        ink = np.zeros(1600, np.uint8)
+        ink[411:422] = 255
+        ink[413] = 129
+        edited = ink.copy()
+        edited[411] = edited[413] = 0
+        edited[805] = 255
+        forms = {(25, "Angry", False, 1): [
+            (0, 0, gallery.form_edges(art), edited),
+            (1, 0, gallery.form_edges(other), ink),
+            (2, 0, gallery.form_edges(other), ink),
+            (3, 0, gallery.form_edges(art), ink),
+            (4, 0, gallery.form_edges(wrong), edited)],
+            (25, "Angry", True, 1): [(5, 0, gallery.form_edges(art), edited)]}
+        gallery.compare_forms(entries, forms)
+        case = entries[0]["drawings"][0]
+        self.assertEqual(case["flags"]["form_differences"], [[], [411, 805]])
+        self.assertEqual(set(case["forms"][1]), {411, 805})
+        for ref, drawing in case["forms"][1].values():
+            self.assertIn(ref, [1, 2, 3])
+            self.assertEqual(drawing, 0)
+        for entry in entries[1:]:
+            self.assertEqual(entry["drawings"][0], dict(flags={}))
+
     def test_paired_color_prevents_a_false_seam_except_on_a_redrawn_shiny(self):
         ink = np.ones((2, 40, 40), bool)
         ink[:, 7, 4] = False

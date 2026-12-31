@@ -116,7 +116,7 @@ const all = entries.flatMap(e => e.drawings.map((d,i) => ({e,d,i})));
 const selected = new Set(all.filter(({d}) => d.selected).map(o => o.e.dex));
 const names = {tiny_gaps:'Small enclosed gaps',diagonal_gaps:'Diagonal openings',flat_cuts:'Cuts within one color',
   matching_strokes:'Ink in another pose',edge_gaps:'Gaps at the frame',flecks:'Detached pixels',
-  soft_edges:'Recovered soft edges',glints:'Drop highlights',
+  soft_edges:'Recovered soft edges',glints:'Drop highlights',form_differences:'Other forms',
   shared_paint:'Trapped paint',openings:'Enclosed gaps',dither:'Dither on edge',colored_tips:'Colored tips',
   uncertain:'Uncertain pixels',expression_conflicts:'Pose differences',backdrop_patches:'Background patches'};
 const unique = arr => [...new Set(arr)];
@@ -187,14 +187,16 @@ function magnify(p, index=-1, compare=true) {
   const origin=n=>zoom?Math.max(0,Math.min(20,n-10)):0;
   zoomIndex=index;
   const match=index>=0 && $('flags').value==='matching_strokes' && active.d.matches?.[detailK][p];
-  const showing=compare && match;
-  $('compare').hidden=!match;
-  $('compare').textContent=showing?'Show before':'Compare pose';
+  const form=index>=0 && $('flags').value==='form_differences' && active.d.forms?.[detailK][p];
+  const showing=compare && (match || form);
+  $('compare').hidden=!(match || form);
+  $('compare').textContent=showing?'Show before':form?'Compare form':'Compare pose';
   $('compare').onclick=()=>magnify(p,index,!compare);
   const second=$('details').children[1];
-  const [i,dy,dx]=showing || [active.i,0,0];
-  const other={e:active.e,d:active.e.drawings[i],i};
-  second.replaceWith(showing ? face(other,4+detailK,label(other.d),'dark')
+  const [i,dy,dx]=showing && match ? match : [showing ? form[1] : active.i,0,0];
+  const e=showing && form ? entries[form[0]] : active.e;
+  const other={e,d:e.drawings[i],i};
+  second.replaceWith(showing ? face(other,4+detailK,form ? e.name : label(other.d),'dark')
     : face(active,2+detailK,'Before','dark'));
   for(const frame of $('details').querySelectorAll('.frame')){
     const img=frame.firstChild;

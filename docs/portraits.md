@@ -63,6 +63,13 @@ detail in another expression. Open a match to see that other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 
+**Other forms** compares the same expression in forms of the same species.
+It looks for matching edges in the original art despite differences in color.
+Pink marks indicate solid pixels that disappear in the other forms, or gaps
+where the other forms show solid paint. The second panel shows a matching
+form. Check that the shape should be the same before changing it. The filter
+can also show legitimate differences such as a longer horn.
+
 **Drop highlights** looks for a very short white stroke next to removed blue
 paint. It can catch a sweat drop even when the sky and drop share every
 color. Compare against the other eye or another pose before restoring paint.

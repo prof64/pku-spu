@@ -194,7 +194,55 @@ def earlier(row, receipt, commit):
     return review.inputs._placed(Sprite.parse(data))
 
 
-def entry(row, faces, plan, revision, saved, filename, *, baseline=None):
+def form_edges(picture):
+    """Compact layout of color changes and stronger outlines, independent of hue."""
+    rgb = picture[..., :3].astype(np.int16)
+    edges = []
+    for axis in (0, 1):
+        distance = np.abs(np.diff(rgb, axis=axis)).max(axis=2)
+        edges.extend(((distance > 0).ravel(), (distance >= 60).ravel()))
+    return int.from_bytes(np.packbits(np.concatenate(edges)).tobytes(), "big")
+
+
+def compare_forms(entries, groups):
+    """Match a drawing to the same expression in structurally similar forms.
+
+    Each group is keyed by species, expression, gender and palette. Report
+    only clear disagreements about solid versus empty pixels. A real form
+    difference, such as a longer horn, also belongs in the review.
+    """
+    for (*_, look), group in groups.items():
+        if len(group) < 2:
+            continue
+        links = [[] for _ in group]
+        for n, (_, _, left, _) in enumerate(group):
+            for k in range(n):
+                right = group[k][2]
+                common = (left & right).bit_count()
+                if common < 100:
+                    continue
+                score = common / (left | right).bit_count()
+                if score >= .84:
+                    links[n].append((score, k))
+                    links[k].append((score, n))
+        for neighbors, (entry_id, index, _, alpha) in zip(links, group):
+            if not neighbors:
+                continue
+            best = max(neighbors)[0]
+            peers = [group[j] for s, j in sorted(neighbors, reverse=True) if s >= best - .115]
+            ref = np.stack([peer[3] for peer in peers])
+            differs = ((alpha == 0) & (ref >= 192)) | ((alpha >= 192) & (ref == 0))
+            positions = np.flatnonzero(3 * differs.sum(0) >= 2 * len(peers)).tolist()
+            if not positions:
+                continue
+            drawing = entries[entry_id]["drawings"][index]
+            drawing["flags"].setdefault("form_differences", [[], []])[look] = positions
+            matches = drawing.setdefault("forms", [{}, {}])[look]
+            for p in positions:
+                matches[p] = list(peers[differs[:, p].argmax()][:2])
+
+
+def entry(row, faces, plan, revision, saved, filename, *, baseline=None, form_groups=None, entry_id=None):
     path, binding, sprite, _, previous = review.source(row, revision)
     if baseline:
         before = earlier(row, previous, baseline)
@@ -216,6 +264,12 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None):
         before = np.stack([f[look] for look in review.LOOKS])
         new = pixels[key]
         images.append([review.original(f), before, new])
+        if form_groups is not None:
+            for look in (0, 1):
+                group = (row["number"], f["expression"], key == "portrait-female", look)
+                edges = form_edges(images[-1][0][look])
+                alpha = new[look, ..., 3].flatten()
+                form_groups.setdefault(group, []).append((entry_id, len(drawings), edges, alpha))
         old_mask, new_mask = (p[..., 3] > 0 for p in (before, new))
         changes = [(~old_mask & new_mask), (old_mask & ~new_mask),
                    (old_mask & new_mask & (new != before).any(-1))]
@@ -261,12 +315,14 @@ def build(checkout, output, records, *, saved, only=None, baseline=None):
     images = output / "images"
     images.mkdir()
     entries = []
+    form_groups = {}
     for row, faces in review.inputs.load_faces(checkout, review.ROOT, only=selected, include_reviewed=True):
         if not faces:
             continue
         record = choices.get(row["id"])
         entries.append(entry(row, faces, record, revision, saved, images / f"{len(entries)}.png",
-                             baseline=baseline))
+                             baseline=baseline, form_groups=form_groups, entry_id=len(entries)))
+    compare_forms(entries, form_groups)
     if not entries or (selected and len(entries) != len(selected)):
         raise ValueError("Incomplete gallery")
     data = json.dumps(dict(saved=saved, entries=entries), ensure_ascii=False, separators=(",", ":"))
