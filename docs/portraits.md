@@ -247,6 +247,25 @@ The batch tool commits and pushes when filing. An in-place portrait review
 keeps unfinished sources where they started. A stale input, changed credits
 or lost editor history needs investigation before filing.
 
+## Background trapped in an opening
+
+**Filled background gaps** flags a review that filled a predicted opening
+using only colors from the nearby backdrop in both looks. A highlight that
+changes color on the shiny is left alone. A mouth can reuse a sky color in
+both looks, so inspect each alert before accepting it.
+
+```sh
+python3 tools/portrait_openings.py ../SpriteCollab
+python3 tools/portrait_openings.py ../SpriteCollab --only "$ID:$DRAWING" \
+  --output ../openings --reviewer "$REVIEWER"
+python3 tools/portrait_gallery.py ../SpriteCollab ../comparison --manifest ../openings/manifest.json
+```
+
+The second command accepts one or more explicit sprite and drawing pairs.
+It edits Smeargle copies only, keeps the prior receipt and training label,
+and limits changes to the selected openings and their immediate outlines.
+Inspect **Reopened background gaps** and use the normal batch steps to file.
+
 ## Outlines against the picture border
 
 When an antialiased line touches the crop, its middle can be fully opaque
