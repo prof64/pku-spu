@@ -254,8 +254,48 @@ def local_matches(codes, outline, source, target, *, sky=None):
     return result
 
 
+def repeated_opening(offsets, valid, alpha, other, left, right, same_color):
+    """Look for a hidden background band using at least two other poses.
+
+    Require both a local outline and agreement across the drawing. A
+    shifted eye or mouth can match at several offsets in a single pose.
+    Count that pose only once. A matching painted pixel votes against a
+    gap. Isolated disagreements are too weak unless grouped together.
+    """
+    boxes = review.consistency._windows
+    # align_pose groups candidate translations by the other drawing.
+    starts = np.flatnonzero(np.r_[True, np.diff(offsets[:, 0]) != 0])
+    if len(starts) < 2:
+        return {}
+    open_area = valid & (other == 0) & (alpha >= 192) & (left > 85) & ~same_color
+    if not open_area.any():
+        return {}
+    common = valid & (abs(left - right) <= 24) & (alpha >= 154) & (other >= 154)
+    ink = common & (left < 130)
+    outline = valid & (((left < 130) & (alpha >= 154)) | ((right < 130) & (other >= 154)))
+    fraction = ink.sum((1, 2)) / np.maximum(1, outline.sum((1, 2)))
+    near, dark = boxes(common, 3), boxes(ink, 4)
+    clash = valid & ((left < 105) != (right < 105)) & (abs(left - right) > 44)
+    wrong = boxes(clash, 3)
+    anchor = (dark >= 5) & (near >= 6) & (wrong <= 1) & (boxes(common, 1) >= 1)
+    anchor &= fraction[:, None, None] > .22
+    votes = open_area & anchor
+    if not votes.any():
+        return {}
+    keep = common & same_color & anchor
+    opened = np.logical_or.reduceat(votes, starts, axis=0).sum(0)
+    painted = np.logical_or.reduceat(keep, starts, axis=0).sum(0)
+    gaps = (opened >= 2) & (opened > painted)
+    gaps &= boxes(gaps[None], 2)[0] >= 3
+    if not gaps.any():
+        return {}
+    score = votes * (near + 2 * dark - 4 * wrong + 16 * fraction[:, None, None])
+    best = score.argmax(0).ravel()
+    return {int(p): offsets[best[p]].tolist() for p in np.flatnonzero(gaps)}
+
+
 def matching_gaps(pictures, opacity):
-    """Compare opaque sky colors to open areas next to the same strokes."""
+    """Compare retained paint to open areas beside the same strokes."""
     if len(pictures) < 2:
         return [{} for _ in pictures]
     boxes = review.consistency._windows
@@ -268,17 +308,20 @@ def matching_gaps(pictures, opacity):
         open_colors, n = np.unique(codes[i][alpha == 0], return_counts=True)
         sky = np.isin(codes[i], open_colors[n >= 2])
         inspect = sky & (alpha >= 192)
-        if not inspect.any():
-            continue
         offsets, valid, src = align_pose(marks, i)
         other_alpha = opacity[src]
+        left, right = luma[i], luma[src]
+        if len(pictures) >= 3:
+            repeated = repeated_opening(offsets, valid, alpha, other_alpha, left, right,
+                                        codes[i] == codes[src])
+            for p, reference in repeated.items():
+                result[i].setdefault(p, reference)
         sites = inspect & valid & (other_alpha == 0)
         if not sites.any():
             continue
         alike = valid.copy()
         for c in np.moveaxis(rgb, -1, 0):
             alike &= abs(c[i] - c[src]) <= 16
-        left, right = luma[i], luma[src]
         common = alike & (other_alpha >= 144) & (alpha >= 144) & ~sky
         outlines = common & (left <= 143)
         near = boxes(common, 3)

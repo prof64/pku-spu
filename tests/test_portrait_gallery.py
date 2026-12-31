@@ -100,6 +100,26 @@ class Gallery(unittest.TestCase):
             art[1, 2, :, 14, 10, 3] = 64
             self.assertFalse(gallery.matching_gaps(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
 
+    def test_openings_can_reveal_sky_without_an_exposed_sample(self):
+        pictures = np.full((5, 40, 40, 4), 255, np.uint8)
+        alpha = np.full((5, 40, 40), 255, np.uint8)
+        pictures[:, 12:25, 12:25, :3] = 46
+        pictures[:, 16:19, 17, :3] = [120, 202, 224]
+        pictures[1:3, 16:19, 17, :3] = [236, 165, 180]
+        alpha[1:3, 16:19, 17] = 0
+        self.assertFalse(np.any(alpha[0] == 0))
+        # No sky sample in the candidate. Both references show the gap.
+        found = gallery.matching_gaps(pictures[:3], alpha[:3])[0]
+        self.assertEqual(set(found), {657, 697, 737})
+        self.assertTrue(all(ref[0] in (1, 2) for ref in found.values()))
+        # The same reference must not vote twice, and two corroborating
+        # painted poses cancel two votes for a gap.
+        with patch.object(review.consistency, "_offsets", return_value=[(1, 0, 0), (1, 0, 0)]):
+            self.assertFalse(gallery.matching_gaps(pictures[:3], alpha[:3])[0])
+        self.assertFalse(gallery.matching_gaps(pictures, alpha)[0])
+        alpha[1:3, 16, 17] = 255
+        self.assertFalse(gallery.matching_gaps(pictures[:3], alpha[:3])[0])
+
     def test_local_opening_moves_independently_of_whole_pose(self):
         pictures = np.full((2, 40, 40, 4), 255, np.uint8)
         alpha = np.zeros((2, 40, 40), np.uint8)

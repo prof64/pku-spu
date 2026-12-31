@@ -64,6 +64,9 @@ It marks solid pixels that share a color with the removed background where
 another expression shows an opening beside the same lines. The gallery
 also compares 9 × 9 patches of dark strokes at offsets up to eight pixels
 to find features that shift independently from the rest of the face.
+Even when a whole band of background survives the cut, this check can
+find it by comparing the surrounding strokes. At least two other drawings
+must show the opening and more must show the opening than the same paint.
 Compare the source to rule out moving details such as tears or flashes.
 
 **Changes with the sky** finds small patches still present in two poses.
