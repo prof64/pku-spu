@@ -93,6 +93,27 @@ class Gallery(unittest.TestCase):
         alpha[:, :15, 16] = 0
         self.assertFalse(gallery.matching_strokes(art[:3], alpha[:3])[0])
 
+    def test_clipped_tip_must_continue_the_same_swatch_in_both_poses(self):
+        art = np.full((2, 40, 40, 4), 255, np.uint8)
+        art[:, :8, 9:21, :3] = 80
+        art[0, :4, 12:15, :3] = [254, 230, 121]
+        art[1, :4, 12:15, :3] = [247, 210, 79]
+        alpha = np.full((2, 40, 40), 255, np.uint8)
+        alpha[0, 0, 12:15] = 0
+        with patch.object(review.consistency, "_offsets", return_value=[(1, 0, 0)]):
+            self.assertEqual(gallery.matching_strokes(art, alpha)[0],
+                             {i: [1, 0, 0] for i in (12, 13, 14)})
+            # The reference must have a visible continuation into the drawing.
+            alpha[1, 1:3, 12:15] = 0
+            self.assertFalse(gallery.matching_strokes(art, alpha)[0])
+            alpha[1] = 255
+            art[1, 1:3, 12:15, :3] = [246, 210, 79]
+            self.assertFalse(gallery.matching_strokes(art, alpha)[0])
+            art[1, 1:3, 12:15, :3] = [247, 210, 79]
+            # A changed contour cannot confirm the tip.
+            art[1, 2:6, 15:19, :3] = 210
+            self.assertFalse(gallery.matching_strokes(art, alpha)[0])
+
     def test_opening_in_a_shifted_pose_requires_sky_and_local_ink(self):
         art = np.full((2, 3, 2, 40, 40, 4), 255, np.uint8)
         art[0, 0, :, 4:18, 4:18, :3] = 60

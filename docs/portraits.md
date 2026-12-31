@@ -63,6 +63,9 @@ detail in another expression. For enclosed cuts up to 32 pixels the palette
 can change. A large color change requires at least two matching poses with
 solid ink and more votes for paint than for a gap. This reveals details like
 a yellow forehead marking that shares a color with a yellow background.
+At the frame edge, the gallery also checks for tips cut off where the
+artist reused a background color. The same swatch must continue into
+opaque paint in each pose, with other strokes lining up nearby.
 **Gap in another pose** checks the reverse.
 It marks solid pixels that share a color with the removed background where
 another expression shows an opening beside the same lines. The gallery

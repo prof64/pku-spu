@@ -136,6 +136,43 @@ def enclosed_strokes(offsets, valid, alpha, other, left, right, similar):
     return {int(p): offsets[best[p]].tolist() for p in np.flatnonzero(check)}
 
 
+def clipped_strokes(offsets, possible, alpha, color, other, difference):
+    """Find missing tips where a stroke runs out of the frame.
+
+    Require the same swatch to continue into solid paint in both poses.
+    The swatch can change between poses, so anchor the match with nearby
+    strokes of *other* colors. A sky patch by itself cannot be an anchor.
+    """
+    margin = review.model.FRAME
+    kept = alpha >= 180
+    sites = margin & possible.any(0) & review.matte.around(alpha != 0, True)
+    if not sites.any():
+        return {}
+    result = {}
+    for y, x in zip(*np.where(sites)):
+        box = np.s_[max(0, y-4):y+5, max(0, x-4):x+5]
+        shade = color[y, x]
+        adjacent = (color[box] == shade) & kept[box]
+        # A cropped tip may be two pixels deep.
+        adjacent &= (abs(review.model.Y[box] - y) <= 2) & (abs(review.model.X[box] - x) <= 2)
+        if not adjacent.any():
+            continue
+        ref = np.flatnonzero(possible[:, y, x] & (difference[:, y, x] <= 44))
+        if not len(ref):
+            continue
+        crop = (ref, *box)
+        witness = other[crop]
+        matched = (witness[:, adjacent] == other[ref, y, x, None]).any(1)
+        anchors = kept[box] & (color[box] != shade)
+        agree = (witness[:, anchors] == color[box][anchors]).sum(1)
+        wrong = (witness[:, anchors] < 0) | (difference[crop][:, anchors] > 32)
+        clash = wrong.sum(1)
+        score = np.where(matched & (agree >= 5) & (clash <= 2), agree - 2 * clash, 0)
+        if score.max() > 0:
+            result[int(40 * y + x)] = offsets[ref[score.argmax()]].tolist()
+    return result
+
+
 def matching_strokes(pictures, opacity):
     """Find cuts through ink that survives in another expression of the same form.
 
@@ -150,6 +187,7 @@ def matching_strokes(pictures, opacity):
     rgb = pictures[..., :3].astype(np.int16)
     luma = rgb @ np.array([.25, .6, .15], "f")
     marks = list(review.consistency._landmarks(luma))
+    codes = review.model.colors(pictures)
     for i, alpha in enumerate(opacity):
         if alpha.all():
             continue
@@ -164,6 +202,9 @@ def matching_strokes(pictures, opacity):
         a, b = luma[i], luma[src]
         result[i].update(enclosed_strokes(offsets, valid, alpha, opacity[src],
                                           a, b, difference <= 36))
+        if (possible & review.model.FRAME).any():
+            other = np.where(solid, codes[src], -1)
+            result[i].update(clipped_strokes(offsets, possible, alpha, codes[i], other, difference))
         alike = difference <= 13
         possible &= alike
         if not possible.any():
