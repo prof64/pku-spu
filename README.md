@@ -72,6 +72,35 @@ matching SpriteCollab checkout, run the following to replay the review.
 python3 tools/portrait_review.py verify ../SpriteCollab --strict-code
 ```
 
+### Portrait names and missing expressions
+
+The [portrait catalog](docs/portrait-labels.json) lists shared names and their
+meanings. PMD’s four Special slots are local to each form. Search by what a
+portrait shows, even when the same idea appears in several slots.
+
+```sh
+python3 tools/portrait_catalog.py --tag powered-down
+python3 tools/portrait_catalog.py --tag shadowed --tag grin
+python3 tools/portrait_catalog.py --missing
+python3 tools/portrait_catalog.py --missing --forms
+python3 tools/portrait_catalog.py --check
+```
+
+- Tags describe the artwork. They leave the original look, drawing, credits
+  and PMD source untouched. A Ditto-like face in a portrait says nothing about
+  the available battle or map views. Several tags can describe one drawing,
+  and several drawings can share the same tags.
+- Use an existing name whenever it fits. For a new shared term, define it
+  once under `labels`. Keep the species-specific detail in a short `note`.
+  Under `portraits`, key each record by full library ID and original drawing
+  ID. An empty `tags` list marks a drawing that still needs interpretation.
+  Run `--check` after an import to find new slots and outdated references.
+- `--tag` searches Specials and requires every requested tag. `--missing`
+  counts the neutral portrait and 15 standard emotions on the primary form
+  of each species. Add `--forms` to check every form separately. A Special
+  tagged `happy` cannot fill a missing standard Happy slot. A shiny palette
+  or a sex variant does not add an emotion.
+
 ## Coverage and history
 
 `python3 tools/coverage.py` counts official species by generation and feature.
