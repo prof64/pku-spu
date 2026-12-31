@@ -162,8 +162,9 @@ Smeargle's review page says the same beside the sprite.
 
 ## Looking at sprites before they join
 
-A sprite is looked at by a person before it goes in the library. Batches wait
-in `batches/<name>/`, and `tools/batch.py` moves them along:
+A person reviews each sprite before it enters the library unless the owner
+explicitly delegates a portrait review. Batches wait in `batches/<name>/`,
+and `tools/batch.py` moves them along.
 
 ```sh
 tools/batch.py add first-six gen1/0001-bulbasaur ~/work/bulbasaur.spu --by "public name" --origin "source and revision" --note "what to look at"
@@ -181,6 +182,9 @@ still waiting, which the next round closes), and `send --follows <question>`
 does when the redo has another name. `answer --wait` holds until the batch
 has been looked at. `land --said-good <id>` files a sprite the owner called
 good somewhere other than the queue's page, and leaves the rest waiting.
+For a [delegated portrait review](docs/portraits.md), add
+`--reviewer "public name"` to that command so the approval is attributed
+to the actual reviewer.
 
 `send` and `land` commit and push the branch they are run on: work on a branch
 and merge it (with a merge commit, so the commit a review points at stays).

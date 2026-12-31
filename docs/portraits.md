@@ -236,7 +236,7 @@ approval path can omit `--reviewer`.
 
 ```sh
 python3 tools/portrait_batch.py ../saved/manifest.json --batch "$BATCH" --spu "$SPU"
-python3 tools/batch.py land "$BATCH" --in-place --spu "$SPU" \
+python3 tools/batch.py --spu "$SPU" land "$BATCH" --in-place \
   --reviewer "$REVIEWER" --said-good "$ID"
 python3 tools/portrait_review.py verify ../SpriteCollab --strict-code --only "$ID"
 ```
