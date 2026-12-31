@@ -88,6 +88,11 @@ Open a match in any of the three filters to see the other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 
+**Corners matching the sky** checks for an opaque pixel that matches a
+transparent neighbor diagonally. The tip of a narrow gap can be missed
+when two dark strokes almost touch. Look at the same spot in another pose
+before removing a pixel. Tears and highlights can share the sky color.
+
 **Dither on edge** marks the visible part of a two-color checkerboard that
 crosses the current cut. Look for a patch of backdrop that continues past
 the outline. Alternating colors can also belong to intentional shading.

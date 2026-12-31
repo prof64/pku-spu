@@ -284,6 +284,23 @@ class Gallery(unittest.TestCase):
         with patch.object(review.model, "separate", return_value=True):
             self.assertEqual(gallery.detail_flags(art, mask)["dither"], [[358], []])
 
+    def test_diagonal_endpoints_need_matching_color_and_solid_ink_in_each_look(self):
+        art = np.zeros((2, 40, 40, 4), np.uint8)
+        alpha = np.full((2, 40, 40), 255, np.uint8)
+        for y, x in [(0, 0), (5, 39), (39, 0), (39, 39)]:
+            alpha[:, y, x] = 0
+            art[:, y, x, 0] = art[:, y + (1 if y < 20 else -1), 1 if not x else 38, 0] = 80
+        alpha[1, 1, 1] = 110
+        # A shared color in the regular look differs in shiny artwork.
+        art[1, 38, 38, 0] = 90
+        flags = gallery.detail_flags(art, alpha > 0, alpha)
+        self.assertEqual(flags["corner_cuts"], [[41, 278, 1521], [278, 1521]])
+        # A shared side is already inspected separately.
+        art[:, 0, 1, 0], alpha[:, 0, 1] = 80, 0
+        flags = gallery.detail_flags(art, alpha > 0, alpha)
+        self.assertIn(41, flags["flat_cuts"][0])
+        self.assertNotIn(41, flags["corner_cuts"][0])
+
     def test_changed_candidate_is_rejected_before_reading_it(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, "changed.bin")

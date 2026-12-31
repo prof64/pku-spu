@@ -80,7 +80,23 @@ def details(code, mask):
             "dither": review.consistency.checkerboard(code, mask)}
 
 
-def detail_flags(pair, masks):
+def corner_cuts(code, alpha):
+    """Find solid ends of gaps that match the sky across a corner.
+
+    Follow both diagonals in both directions. A glint or a drop can be
+    a real one-pixel detail, so only flag it for review.
+    """
+    visible, open_air = alpha >= 192, alpha == 0
+    hits = np.zeros_like(visible)
+    for left, right in ((np.s_[:-1, :-1], np.s_[1:, 1:]),
+                        (np.s_[:-1, 1:], np.s_[1:, :-1])):
+        same = code[left] == code[right]
+        hits[left] |= same & visible[left] & open_air[right]
+        hits[right] |= same & visible[right] & open_air[left]
+    return hits
+
+
+def detail_flags(pair, masks, opacity=None):
     """Use paired swatches for aligned looks. Check a redrawn shiny independently."""
     code = review.model.colors(pair)
     independent = review.model.separate(pair)
@@ -91,8 +107,14 @@ def detail_flags(pair, masks):
     same = not independent and np.array_equal(masks[0], masks[1])
     shiny = regular if same else details(code[1], masks[1])
     # Sparse coordinates keep the offline gallery small.
-    return {key: [np.flatnonzero(plane[key]).tolist() for plane in (regular, shiny)]
-            for key in regular if regular[key].any() or shiny[key].any()}
+    flags = {key: [np.flatnonzero(plane[key]).tolist() for plane in (regular, shiny)]
+             for key in regular if regular[key].any() or shiny[key].any()}
+    if opacity is not None:
+        corners = [corner_cuts(plane, alpha) & ~marks["flat_cuts"]
+                   for plane, alpha, marks in zip(code, opacity, (regular, shiny))]
+        if any(m.any() for m in corners):
+            flags["corner_cuts"] = [np.flatnonzero(m).tolist() for m in corners]
+    return flags
 
 
 def align_pose(marks, i):
@@ -609,7 +631,7 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None, form_gr
                 continue
             flags[name] = [base64.b64encode(np.packbits(b).tobytes()).decode("ascii")
                            for b in review.unpack(bits)]
-        flags.update(detail_flags(images[-1][0], new_mask))
+        flags.update(detail_flags(images[-1][0], new_mask, new[..., 3]))
         glints = review.consistency.glints(images[-1][0], new_mask)
         if glints.any():
             flags["glints"] = [np.flatnonzero(b).tolist() for b in glints]
