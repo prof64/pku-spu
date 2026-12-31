@@ -297,11 +297,61 @@ def matching_gaps(pictures, opacity):
     return result
 
 
+def gradient_bands(pairs, opacity):
+    """Look for missed gradient steps at the frame, including palette collisions.
+
+    A dither step may differ by a single RGB level in one look. The other
+    look can use a neighboring gradient color for the entire band. Avoid
+    flagging ink used in many poses or independently drawn shiny art.
+    """
+    planes = review.model.colors(pairs)
+    cut = (opacity == 0).all(axis=1)
+    visible = (opacity >= 128).all(axis=1)
+    frame = review.model.FRAME
+    result = np.zeros_like(visible)
+    common = []
+    for look in np.moveaxis(planes, 1, 0):
+        swatches = np.concatenate([np.unique(c[m]) for c, m in zip(look, visible)])
+        colors, usage = np.unique(swatches, return_counts=True)
+        common.append(colors[usage > 2])
+    for i, (pair, ink) in enumerate(zip(pairs, visible)):
+        if not cut[i].any() or not (ink & frame).any() or review.model.separate(pair):
+            continue
+        code = (planes[i, 0].astype(np.int64) << 24) | planes[i, 1]
+        colors, samples, index = np.unique(code, return_index=True, return_inverse=True)
+        grid = index.reshape(40, 40)
+        counts = np.bincount(grid[cut[i]], minlength=len(colors))
+        sky = np.flatnonzero(counts >= 2)
+        if not len(sky):
+            continue
+        table = pair[..., :3].reshape(2, -1, 3)[:, samples].astype(np.int16)
+        delta = abs(table[:, :, None] - table[:, None, sky]).max(-1)
+        # Exact pairs shared with sky already have other checks.
+        near, far = delta.min(0), delta.max(0)
+        alias = ((near <= 3) & (far <= 42) & (far > 0)).any(1)
+        if not alias.any():
+            continue
+        tone = table.mean(2).min(0)
+        plausible = (tone > 78) & (tone < 246) & (abs(table[0] - table[1]).max(1) <= 48)
+        for plane, frequent in zip(planes[i], common):
+            plausible &= ~np.isin(plane.ravel()[samples], frequent)
+        spots = ink & (alias & plausible)[grid]
+        rim = (spots & frame).sum()
+        if rim >= 3 or (rim and np.unique(grid[spots]).size >= 2):
+            result[i] = spots
+    return result
+
+
 def compare_poses(images, drawings):
     """Evaluate each palette independently, including differently drawn poses."""
-    if len(images) < 2:
+    if len(images) == 0:
         return
     grid = np.asarray(images)
+    for row, bits in zip(drawings, gradient_bands(grid[:, 0], grid[:, 2, ..., 3])):
+        if bits.any():
+            row["flags"]["gradient_bands"] = [np.flatnonzero(bits).tolist()] * 2
+    if len(images) < 2:
+        return
     shifts = changing_colors(grid[:, 0], grid[:, 2, ..., 3])
     for drawing, refs in zip(drawings, shifts):
         if refs:

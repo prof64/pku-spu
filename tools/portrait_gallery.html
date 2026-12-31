@@ -116,7 +116,7 @@ const all = entries.flatMap(e => e.drawings.map((d,i) => ({e,d,i})));
 const selected = new Set(all.filter(({d}) => d.selected).map(o => o.e.dex));
 const names = {tiny_gaps:'Small enclosed gaps',diagonal_gaps:'Diagonal openings',flat_cuts:'Cuts within one color',
   matching_strokes:'Ink in another pose',matching_gaps:'Gap in another pose',changing_colors:'Changes with the sky',
-  edge_gaps:'Gaps at the frame',flecks:'Detached pixels',
+  edge_gaps:'Gaps at the frame',flecks:'Detached pixels',gradient_bands:'Similar background colors',
   soft_edges:'Recovered soft edges',glints:'Drop highlights',form_differences:'Other forms',
   shared_paint:'Trapped paint',openings:'Enclosed gaps',dither:'Dither on edge',colored_tips:'Colored tips',
   uncertain:'Uncertain pixels',expression_conflicts:'Pose differences',backdrop_patches:'Background patches'};

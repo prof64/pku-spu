@@ -144,6 +144,28 @@ class Gallery(unittest.TestCase):
         alpha[1, 1, 10, 12] = 0
         self.assertEqual(gallery.changing_colors(pictures, alpha), [{}, {}])
 
+    def test_missed_gradient_can_match_the_sky_only_in_the_second_palette(self):
+        art = np.zeros((1, 3, 2, 40, 40, 4), np.uint8)
+        pictures, opacity = art[:, 0], art[:, 2, ..., 3]
+        pictures[..., :3] = [239, 95, 103]
+        pictures[0, 0, 0, :3, :3] = [239, 71, 71]
+        opacity[0, :, 0, :3] = 255
+        # Even a single pose can contain an offset gradient step.
+        rows = [{"flags": {}}]
+        gallery.compare_poses(art, rows)
+        self.assertEqual(rows[0]["flags"]["gradient_bands"], [[0, 1, 2]] * 2)
+        # A widely reused paint, a different shiny outline and an isolated
+        # highlight do not give the same evidence.
+        self.assertFalse(gallery.gradient_bands(pictures.repeat(3, 0), opacity.repeat(3, 0)).any())
+        with patch.object(review.model, "separate", return_value=True):
+            self.assertFalse(gallery.gradient_bands(pictures, opacity).any())
+        opacity[0, :, 0, 1:3] = 0
+        self.assertFalse(gallery.gradient_bands(pictures, opacity).any())
+        # A second rare dither color inside the frame corroborates the tip.
+        pictures[0, :, 1, 0, :3] = [239, 94, 102]
+        opacity[0, :, 1, 0] = 255
+        self.assertEqual(np.flatnonzero(gallery.gradient_bands(pictures, opacity)).tolist(), [0, 40])
+
     def test_same_pose_across_forms_finds_missing_paint_and_extra_sky(self):
         art = np.full((40, 40, 4), 255, np.uint8)
         art[9:25, 9:25, :3] = 30

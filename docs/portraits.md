@@ -78,6 +78,11 @@ Open a match in any of the three filters to see the other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 
+**Similar background colors** looks at the frame in both palettes. It can
+catch a gradient where one version nearly matches the removed sky and the
+other is a shade away. A large patch might be part of the character, so
+compare it to the original before clearing it.
+
 **Other forms** compares the same expression in forms of the same species.
 It looks for matching edges in the original art despite differences in color.
 Pink marks indicate solid pixels that disappear in the other forms, or gaps
