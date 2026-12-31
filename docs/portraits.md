@@ -296,3 +296,27 @@ excluding the separate soft edge layer that is applied after prediction.
 Measure changes on whole unseen species across both looks, then look at
 individual disagreements. One wrong eye can be a fraction of a percent of
 the pixels in a picture.
+
+## Checking future predictions
+
+Measure fresh automatic cutouts against the saved review without changing
+any sprites. The benchmark uses the species excluded by the weights' own
+training recipe. It includes every form with art, ignores earlier selections
+when predicting, and reports special scenes separately.
+
+```sh
+python3 tools/portrait_benchmark.py ../SpriteCollab
+python3 tools/portrait_benchmark.py ../SpriteCollab --weights ../experiment.npz --details
+python3 tools/portrait_benchmark.py ../SpriteCollab --only gen1/0005-charmeleon --details
+```
+
+`exact_both` counts drawings whose entire visible shape agrees in both
+palettes. A pixel counts as visible at any nonzero opacity. The average
+counts each palette as one image. `--details` lists the largest differences
+first, with missing and extra pixels in regular, shiny order. These are
+comparisons to reviewer judgment. They do not measure color spill or
+opacity differences between two visible pixels.
+
+Compare two models using the same held-out IDs. Keep both the weights and
+the adjacent JSON recipe from each training run. Use the gallery to inspect
+any changed outlines.
