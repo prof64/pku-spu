@@ -101,7 +101,7 @@ class Example:
 
 
 def reviewed(checkout, root, *, frozen=False):
-    """Read the released shapes or the exact earlier labels used to fit this model.
+    """Read the reviewed solid masks or the earlier labels used to fit this model.
 
     Later review can change a label without rewriting the training history.
     Only the differences need a separate pair of stored bit planes.
@@ -129,6 +129,10 @@ def reviewed(checkout, root, *, frozen=False):
                 raise ValueError(f"{row['id']} has a different released silhouette")
             if frozen and "training_foreground" in record:
                 masks = review.unpack(record["training_foreground"])
+            elif not frozen and "soft_edges" in record:
+                # Predict the solid mask. Only the edge fitter can restore
+                # these faint strokes without changing any interior paint.
+                masks &= ~review.unpack(record["soft_edges"])
             yield Example(row["number"], face["expression"], art, masks)
 
 

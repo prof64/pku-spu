@@ -224,6 +224,11 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None):
             flags[name] = [base64.b64encode(np.packbits(b).tobytes()).decode("ascii")
                            for b in review.unpack(bits)]
         flags.update(detail_flags(images[-1][0], new_mask))
+        glints = review.consistency.glints(images[-1][0], new_mask)
+        if glints.any():
+            flags["glints"] = [np.flatnonzero(b).tolist() for b in glints]
+        if "soft_edges" in items[key]:
+            flags["soft_edges"] = [np.flatnonzero(b).tolist() for b in review.unpack(items[key]["soft_edges"])]
         drawings.append(dict(key=key, expression=f["expression"], female=key == "portrait-female",
                              counts=np.stack([b.sum((1, 2)) for b in changes], -1).tolist(),
                              selected=bool(previous.get("selection") and key == "portrait"),

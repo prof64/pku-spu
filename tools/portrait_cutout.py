@@ -7,10 +7,10 @@ detail because an unrelated part of the face has a heavy outline.
 import numpy as np
 
 if __package__:
-    from .portrait_matte import around, unmix
+    from .portrait_matte import around, flood, unmix
     from .portrait_model import colors, FRAME, X, Y
 else:
-    from portrait_matte import around, unmix
+    from portrait_matte import around, flood, unmix
     from portrait_model import colors, FRAME, X, Y
 
 PIXELS = Y * 40 + X
@@ -86,6 +86,12 @@ def _effects(codes, mask, lum):
         if not dark[component].any():
             keep |= component
         elif component.sum() <= 64 and lum[component].max() >= 198:
+            # A dark floating feature in an enclosed opening can have a
+            # specular dot. Keep its highlight but still unmix its contour.
+            if (component.sum() >= 9 and np.median(lum[component]) < 114
+                    and not (flood(~mask | component, FRAME) & component).any()):
+                keep |= component & (lum >= 198)
+                continue
             keep |= component
             # A hand or tail that re-enters the frame can be detached
             # too. Infer its rim only where it reuses BOTH the outline

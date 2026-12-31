@@ -22,11 +22,11 @@ import zlib
 import numpy as np
 
 if __package__:
-    from . import portrait_consistency as consistency
+    from . import portrait_consistency as consistency, portrait_edges as edges
     from . import portrait_cutout as cutout, portrait_edit as editor, portrait_inputs as inputs
     from . import portrait_matte as matte, portrait_model as model, provenance
 else:
-    import portrait_consistency as consistency
+    import portrait_consistency as consistency, portrait_edges as edges
     import portrait_cutout as cutout, portrait_edit as editor, portrait_inputs as inputs
     import portrait_matte as matte, portrait_model as model, provenance
 
@@ -68,12 +68,15 @@ def source_files(checkout, face):
             for key in ("path", "shiny_path", "guide_path") if face[key]}
 
 
-def decision(face, masks, accents, *, preserve=False, notes=()):
+def decision(face, masks, accents, *, preserve=False, notes=(), soft_edges=None):
     if (accents & ~masks).any() or not masks.any((1, 2)).all():
         raise ValueError("Each look must contain paint and cover its accents")
-    return dict(drawing=face["drawing"], source_rgba_sha256=digest(original(face).tobytes()),
+    item = dict(drawing=face["drawing"], source_rgba_sha256=digest(original(face).tobytes()),
                 foreground=pack(masks), accents=pack(accents), preserve_selection=preserve,
                 notes=list(notes))
+    if soft_edges is not None and soft_edges.any():
+        item["soft_edges"] = pack(soft_edges)
+    return item
 
 
 def reflections(pair, pixels, masks, layers):
@@ -107,7 +110,19 @@ def render(face, item, *, locked=False, previous=None):
     masks, accents = unpack(item["foreground"]), unpack(item["accents"])
     if (accents & ~masks).any():
         raise ValueError("A protected accent falls outside the foreground")
-    pixels = cutout.render(face["paint"], masks, accents, locked=locked)
+    soft = unpack(item["soft_edges"]) if "soft_edges" in item else None
+    if soft is not None:
+        if (locked or item["preserve_selection"] or item.get("reflections")
+                or face["expression"].startswith("Special") or model.separate(original(face))
+                or not np.array_equal(masks[0], masks[1]) or not np.array_equal(soft[0], soft[1])
+                or (soft & (~masks | accents)).any()):
+            raise ValueError("Incompatible soft edge")
+        core = masks & ~soft
+        pixels = cutout.render(face["paint"], core, accents)
+        source, opacity = edges.coverage(face["paint"], core[0], pixels)
+        edges.apply(face["paint"], pixels, source, opacity, soft[0])
+    else:
+        pixels = cutout.render(face["paint"], masks, accents, locked=locked)
     if item.get("reflections"):
         if locked or item["preserve_selection"]:
             raise ValueError("Cannot change reflections on a locked drawing")
@@ -133,7 +148,7 @@ def enclosed(air):
         outside = larger
 
 
-def inspection(pair, masks, probability):
+def inspection(pair, masks, probability, pixels=None):
     """Flag ambiguous regions in both palettes for a second look.
 
     A trapping stroke may enclose the backdrop between two limbs or the
@@ -156,14 +171,16 @@ def inspection(pair, masks, probability):
         outside, n = np.unique(code[~mask], return_counts=True)
         mixed = mask & np.isin(code, outside[n >= 2])
         shared[k] = mixed & enclosed(~mask | mixed)
-    tips = consistency.colored_tips(pair, masks, cutout.render(pair, masks))
+    if pixels is None:
+        pixels = cutout.render(pair, masks)
+    tips = consistency.colored_tips(pair, masks, pixels)
     checks = {"openings": holes, "shared_paint": shared, "dither": dither, "colored_tips": tips,
-              "backdrop_patches": patches,
+              "backdrop_patches": patches, "glints": consistency.glints(pair, masks),
               "uncertain": (probability > .12) & (probability < .88)}
     return {key: pack(bits) for key, bits in checks.items() if bits.any()}
 
 
-def propose(face, predictor, previous):
+def propose(face, predictor, previous, *, locked=False):
     pair = original(face)
     probability = predictor.predict(pair, face["expression"])
     masks = model.classify(pair, probability)
@@ -179,11 +196,19 @@ def propose(face, predictor, previous):
         notes.append("fills the frame")
     if not masks.any((1, 2)).all():
         raise ValueError(f"{face['drawing']}: no foreground found, supply a reviewed mask")
+    pixels = cutout.render(face["paint"], masks, locked=locked)
+    soft = None
+    if not (preserve or locked or model.separate(pair) or face["expression"].startswith("Special")):
+        source, opacity = edges.coverage(face["paint"], masks[0], pixels)
+        if opacity.any():
+            soft = opacity > 0
+            edges.apply(face["paint"], pixels, source, opacity, soft[0])
+            masks |= soft
     old = np.stack([face[look][..., 3] > 0 for look in LOOKS])
     if (old != masks).sum((1, 2)).max() >= 20:
         notes.append("large change")
-    result = decision(face, masks, np.zeros_like(masks), preserve=preserve, notes=notes)
-    result["inspection"] = inspection(pair, masks, probability)
+    result = decision(face, masks, np.zeros_like(masks), preserve=preserve, notes=notes, soft_edges=soft)
+    result["inspection"] = inspection(pair, masks, probability, pixels)
     result["uncertain_pixels"] = ((probability > .12) & (probability < .88)).sum((1, 2)).tolist()
     return result
 
@@ -215,7 +240,7 @@ def checkpoint():
 
 
 def method(revision, reviewer):
-    modules = (consistency, cutout, matte, model, inputs, inputs.pmd, editor)
+    modules = (consistency, cutout, edges, matte, model, inputs, inputs.pmd, editor)
     paths = [Path(module.__file__) for module in modules]
     paths.extend((Path(__file__), Path(__file__).with_name("portrait_train.py")))
     return dict(version=VERSION, upstream=revision, **checkpoint(),
@@ -372,7 +397,7 @@ def run(args):
         elif args.command == "propose":
             if previous.get("version") == VERSION:
                 raise ValueError(f"{row['id']}: already reviewed")
-            proposed = [propose(f, predictor, previous) for f in faces]
+            proposed = [propose(f, predictor, previous, locked=len(sprite.palettes) > 2) for f in faces]
             flags = consistency.conflicts(np.stack([original(f) for f in faces]),
                                           np.stack([unpack(p["foreground"]) for p in proposed]))
             for proposal, conflict in zip(proposed, flags):

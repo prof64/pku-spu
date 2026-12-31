@@ -71,6 +71,23 @@ class Inference(unittest.TestCase):
         self.assertTrue(review.unpack(flags["shared_paint"])[:, 23, 20].all())
         np.testing.assert_array_equal(masks, before)
 
+    def test_sky_colored_droplet_with_only_a_tiny_highlight_left(self):
+        pair = np.full((2, 40, 40, 4), [140, 187, 211, 255], np.uint8)
+        pair[:, 13:32, 20:28] = [45, 44, 49, 255]
+        pair[:, 18:20, 19] = 255
+        masks = np.zeros(pair.shape[:-1], bool)
+        masks[:, 13:32, 20:28] = True
+        masks[0, 18:20, 19] = True  # lonely white glint
+        masks[1, 16:22, 16:20] = True  # complete drop
+        flags = consistency.glints(pair, masks)
+        self.assertTrue(flags[0, 18, 18])
+        self.assertFalse(flags[1].any())
+        self.assertFalse((flags & masks).any())
+        masks[0, 18:20, 19] = False
+        self.assertTrue(consistency.glints(pair, masks)[0, 18:20, 19].all())
+        pair[0, :19, 19] = 255  # a white bolt that continues to the frame
+        self.assertFalse(consistency.glints(pair, masks).any())
+
     def test_dither_only_flags_a_tile_straddling_the_cut(self):
         code = np.full((40, 40), 5, dtype="i")
         code[15:17, 20:22] = [[3, 7], [7, 3]]
@@ -151,6 +168,91 @@ class Inference(unittest.TestCase):
         self.assertEqual(boxes.sum(), 18)
 
 
+class ReusedGradient(unittest.TestCase):
+    def setUp(self):
+        self.face, self.m = example()
+        paint = self.face["paint"]
+        self.shade = [92, 123, 143, 255]
+        paint[:, 7] = paint[:, 0]
+        paint[:, 36:] = self.shade  # ordinary gradient
+        paint[:, 7, 11:16] = self.shade  # same color, now a half-ink transition
+        self.m[:, 7] = False
+        self.predictor = Mock()
+        self.predictor.predict.return_value = self.m.astype(float)
+
+    def propose(self, **kwargs):
+        return review.propose(self.face, self.predictor, {}, **kwargs)
+
+    def test_restore_only_the_faint_rim_without_changing_any_visible_pixel(self):
+        item = self.propose()
+        soft = review.unpack(item["soft_edges"])
+        self.assertTrue(soft[:, 7, 11:16].all())
+        self.assertEqual(10, soft.sum())
+        np.testing.assert_array_equal(review.unpack(item["foreground"]), self.m | soft)
+        result = review.render(self.face, item)
+        base = cutout.render(self.face["paint"], self.m)
+        np.testing.assert_array_equal(result[self.m], base[self.m])
+        np.testing.assert_array_equal(result[:, 7, 11:16, :3], base[:, 8, 11:16, :3])
+        self.assertTrue((result[soft, 3] == 128).all())
+        self.assertTrue((result[:, 36:] == 0).all())
+        soft[:, 7, 13] = False
+        item.update(soft_edges=review.pack(soft), foreground=review.pack(self.m | soft))
+        subset = review.render(self.face, item)
+        self.assertFalse(subset[:, 7, 13].any())
+        np.testing.assert_array_equal(subset[soft], result[soft])
+
+    def test_ignore_local_sky_unrelated_palette_and_locked_art(self):
+        self.assertNotIn("soft_edges", self.propose(locked=True))
+        previous = {"selection": {"rgba_sha256": review.digest(self.face["normal"].tobytes())}}
+        protected = review.propose(self.face, self.predictor, previous)
+        self.assertTrue(protected["preserve_selection"])
+        self.assertNotIn("soft_edges", protected)
+        self.face["expression"] = "Special0"
+        self.assertNotIn("soft_edges", self.propose())
+        self.face["expression"] = "Normal"
+        paint = self.face["paint"]
+        paint[1, 7, 11:16] = [234, 255, 245, 255]
+        self.assertNotIn("soft_edges", self.propose())
+        paint[:, 7, 11:16] = self.shade
+        paint[:, 6, :5] = self.shade
+        self.assertNotIn("soft_edges", self.propose())
+
+    def test_reject_unsupported_mixed_and_overlapping_edges(self):
+        item = self.propose()
+        soft = review.unpack(item["soft_edges"])
+        with self.assertRaisesRegex(ValueError, "soft edge"):
+            review.render(self.face, item, locked=True)
+        with self.assertRaisesRegex(ValueError, "soft edge"):
+            review.render(self.face, item | dict(accents=item["soft_edges"]))
+        soft[1, 7, 11] = False
+        with self.assertRaisesRegex(ValueError, "soft edge"):
+            review.render(self.face, item | dict(soft_edges=review.pack(soft)))
+        soft[:, 7, 11] = True
+        soft[:, 35, 12] = True
+        item.update(soft_edges=review.pack(soft), foreground=review.pack(self.m | soft))
+        with self.assertRaisesRegex(ValueError, "soft edge"):
+            review.render(self.face, item)
+
+    def test_do_not_bridge_a_narrow_opening_or_paint_in_an_eye(self):
+        m = self.m[0]
+        m[8:14, 13] = False
+        m[14:19, 11:16] = False
+        m[21:27, 14:21] = False
+        pair = self.face["paint"]
+        pair[:, ~m] = [164, 211, 239, 255]
+        pair[:, m] = [20, 35, 47, 255]
+        pair[:, 36:] = self.shade
+        pair[:, 7, 11:16] = pair[:, 21, 14:21] = pair[:, 19:24, 7] = self.shade
+        initial = pair.copy()
+        initial[:, ~m] = 0
+        _, alpha = review.edges.coverage(pair, m, initial)
+        self.assertTrue(alpha[:, 19:24, 7].all())
+        self.assertFalse(alpha[:, 21, 14:21].any())
+        self.assertFalse(alpha[:, 7, 13].any())
+        outside = review.edges._outside(~m & (alpha[0] == 0))
+        self.assertTrue(outside[16, 13])
+
+
 class Rendering(unittest.TestCase):
     def test_blend_uses_original_ink_and_preserves_inside(self):
         face, m = example()
@@ -184,6 +286,24 @@ class Rendering(unittest.TestCase):
         np.testing.assert_array_equal(result[..., 3] > 0, m)
         pair[:, 9, 21] = pair[:, 14, 13]
         np.testing.assert_array_equal(cutout.render(pair, m)[:, 8, 21], pair[:, 8, 21])
+
+    def test_dark_island_inside_a_ring_has_a_soft_rim_and_a_solid_glint(self):
+        face, masks = example()
+        pair = face["paint"]
+        pair[:, 10:30, 10:30] = pair[0, 0, 0]
+        masks[:, 10:30, 10:30] = False
+        pair[:, 17:25, 17:25] = [92, 123, 143, 255]
+        masks[:, 17:25, 17:25] = True
+        pair[:, 18:24, 18:24] = [20, 35, 47, 255]
+        pair[:, 19, 21] = 255
+        result = cutout.render(pair, masks)
+        self.assertTrue((result[:, 17, 20, 3] < 255).all())
+        self.assertTrue((result[:, 19, 21] == 255).all())
+        # A bright droplet in the open air still gets full protection.
+        masks[:, 6:12, 18:21] = False
+        pair[:, 6:12, 18:21] = pair[0, 0, 0]
+        outside = cutout.render(pair, masks)
+        self.assertTrue((outside[:, 17, 20, 3] == 255).all())
 
     def test_accent_and_detached_effect_are_opaque(self):
         face, m = example()

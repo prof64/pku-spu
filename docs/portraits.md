@@ -63,6 +63,12 @@ detail in another expression. Open a match to see that other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 
+**Drop highlights** looks for a very short white stroke next to removed blue
+paint. It can catch a sweat drop even when the sky and drop share every
+color. Compare against the other eye or another pose before restoring paint.
+**Recovered soft edges** shows faint strokes that use a color from a distant
+part of the background. Look at these on both light and dark surfaces.
+
 Open a marked portrait to zoom in without the marks. **Next detail** visits
 other marked areas. Click any enlarged view to see the whole drawing. Click
 again to enlarge that spot in all four views. Coordinates start at the upper
@@ -105,7 +111,7 @@ shown in that round, even when they have many forms.
 
 Each line of `decisions.jsonl` describes one sprite. It binds every drawing to
 the input sprite, model and original regular and shiny pixels. Keep these
-bindings. Edit the two boolean masks in a copy of that file, leaving the
+bindings. Edit the masks in a copy of that file, leaving the
 original PNGs and sprites alone. Record a short public reason for corrections.
 For example, given a particular drawing record `item` and a verified point
 `(x, y)` shared by both looks, the following restores its source color.
@@ -127,6 +133,13 @@ the original color from edge correction. Clear both bits for background.
 Use the individual plane when outlines differ. For translucent reflections,
 each region uses a source pixel from the same drawing and an opacity byte.
 The two looks may require different coverage.
+
+If `soft_edges` is present, it marks a subset of the foreground shared by
+both looks. To reject a proposed edge, clear that position in both
+`foreground` and `soft_edges`. To convert it to ordinary paint, clear it
+only in `soft_edges`. Remove the field when empty. Recheck the soft edges
+after changing the rest of the silhouette. The builder rejects any that
+no longer have the right ink or background beside them.
 
 A prior neutral selection defaults to `preserve_selection=true`. Changing it
 requires a new review, setting the flag to false and recording the reason.
@@ -173,9 +186,18 @@ separately. The model has no species-ID rules.
 
 `portrait_cutout.py` treats shape and opacity separately. It estimates edge
 coverage from nearby paint and exposed background, using an actual ink color
-from the same drawing. It can follow repeated colors into an inside corner.
+from the same drawing. It follows repeated colors into an inside corner
+and distinguishes dark features with a glint inside a closed opening from
+bright, detached drops in the open air.
 New palette pairs are appended only where necessary. A sprite with extra
 linked palettes must be representable with its existing colors.
+
+A thin stroke can reuse the exact color of a different band of the sky.
+`portrait_edges.py` estimates the missing opacity only where nearby exposed
+sky is uniform and both palettes support the same neighboring ink. The
+extra layer leaves every previously visible pixel alone. It cannot fill
+enclosed holes or seal open channels. Linked palettes, independent drawings,
+preserved selections and special scenes skip this step.
 
 The portable weights and recipe live in `tools/portrait_model.npz` and
 `tools/portrait_model.json`. The recipe excludes 172 complete species and
@@ -196,7 +218,8 @@ python3 tools/portrait_train.py ../SpriteCollab ../retrained.npz \
 ```
 
 For a new experiment use `--holdout ../species.json` instead of `--recipe`,
-with a JSON array of national numbers. This uses the latest reviewed labels.
+with a JSON array of national numbers. This uses the latest reviewed labels,
+excluding the separate soft edge layer that is applied after prediction.
 Measure changes on whole unseen species across both looks, then look at
 individual disagreements. One wrong eye can be a fraction of a percent of
 the pixels in a picture.

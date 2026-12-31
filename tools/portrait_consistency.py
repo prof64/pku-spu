@@ -8,10 +8,10 @@ import numpy as np
 
 if __package__:
     from .portrait_model import colors, FRAME, X, Y
-    from .portrait_matte import around
+    from .portrait_matte import around, flood
 else:
     from portrait_model import colors, FRAME, X, Y
-    from portrait_matte import around
+    from portrait_matte import around, flood
 
 
 def _windows(mask, radius):
@@ -21,6 +21,42 @@ def _windows(mask, radius):
     a = np.pad(mask, ((0, 0), pad, pad))
     a = a.cumsum(1, dtype=np.int32).cumsum(2, dtype=np.int32)
     return a[:, side:, side:] + a[:, :-side, :-side] - a[:, :-side, side:] - a[:, side:, :-side]
+
+
+def glints(pair, masks):
+    """Look for a cut through a small highlight in a blue sweat drop.
+
+    Some artists reuse every color of the sky in the droplet. A short
+    vertical reflection beside missing blue pixels is still informative,
+    even when no rim color survives in the foreground. Flag the opening
+    for inspection, since bursts and white fur can produce the same cue.
+    """
+    red, green, blue = np.moveaxis(pair[..., :3].astype(np.int16), -1, 0)
+    light = (blue >= 215) & (green >= 202) & (red >= 197) & (blue >= red - 9)
+    wet = (blue > 128) & (blue >= red + 18) & (green >= red - 12) & (blue > green - 32)
+    missing = ~masks & wet
+    empty = np.zeros_like(masks)
+    if not missing.any() or not light.any():
+        return empty
+    vertical = light[:, :-1] & light[:, 1:]
+    small = empty.copy()
+    small[:, :-1] |= vertical
+    small[:, 1:] |= vertical
+    small &= (_windows(light, 2) <= 6) & ~FRAME
+    if not small.any():
+        return empty
+    dark = masks & (red + 2 * green + blue < 495)
+    near = _windows(missing, 1)
+    depth = _windows(masks, 3)
+    line = (_windows(light, 3) <= 5) & (depth >= 14)
+    inner = (depth >= 30) & (_windows(dark, 3) >= 6)
+    mark = small & (line | inner) & (_windows(missing, 2) >= 4)
+    mark &= (near >= 2) & (~masks | inner | (_windows(masks & wet, 2) <= 3))
+    for k in (0, 1):
+        if mark[k].any():
+            # White lightning and clouds often run all the way to the frame.
+            mark[k] &= ~flood(light[k] & ~masks[k], FRAME)
+    return (mark & ~masks) | (missing & (_windows(mark, 1) > 0))
 
 
 def checkerboard(code, mask):

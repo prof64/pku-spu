@@ -116,6 +116,7 @@ const all = entries.flatMap(e => e.drawings.map((d,i) => ({e,d,i})));
 const selected = new Set(all.filter(({d}) => d.selected).map(o => o.e.dex));
 const names = {tiny_gaps:'Small enclosed gaps',diagonal_gaps:'Diagonal openings',flat_cuts:'Cuts within one color',
   matching_strokes:'Ink in another pose',edge_gaps:'Gaps at the frame',flecks:'Detached pixels',
+  soft_edges:'Recovered soft edges',glints:'Drop highlights',
   shared_paint:'Trapped paint',openings:'Enclosed gaps',dither:'Dither on edge',colored_tips:'Colored tips',
   uncertain:'Uncertain pixels',expression_conflicts:'Pose differences',backdrop_patches:'Background patches'};
 const unique = arr => [...new Set(arr)];
@@ -154,7 +155,7 @@ function face(o, col, title, ground, overlay=false) {
   if (pixels.length) {
     const c=el('canvas'); c.width=c.height=40;
     const ctx=c.getContext('2d');
-    ctx.fillStyle=['tiny_gaps','diagonal_gaps','edge_gaps','matching_strokes'].includes($('flags').value) ? '#00fa82' : '#ff2969';
+    ctx.fillStyle=['tiny_gaps','diagonal_gaps','edge_gaps','matching_strokes','glints'].includes($('flags').value) ? '#00fa82' : '#ff2969';
     for (const p of pixels) ctx.fillRect(p%40,Math.floor(p/40),1,1);
     frame.append(c);
   }
