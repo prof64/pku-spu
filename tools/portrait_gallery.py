@@ -76,7 +76,8 @@ def details(code, mask):
         split[a] |= seam
         split[b] |= seam
     return {"tiny_gaps": holes & ~diagonal, "diagonal_gaps": diagonal, "flat_cuts": split,
-            "edge_gaps": edge, "flecks": flecks}
+            "edge_gaps": edge, "flecks": flecks,
+            "dither": review.consistency.checkerboard(code, mask)}
 
 
 def detail_flags(pair, masks):
@@ -604,6 +605,8 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None, form_gr
                    (old_mask & new_mask & (new != before).any(-1))]
         flags = {}
         for name, bits in items[key].get("inspection", {}).items():
+            if name in ("dither", "glints"):  # Recompute on the final cut, even if all flags disappear.
+                continue
             flags[name] = [base64.b64encode(np.packbits(b).tobytes()).decode("ascii")
                            for b in review.unpack(bits)]
         flags.update(detail_flags(images[-1][0], new_mask))

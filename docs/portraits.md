@@ -88,6 +88,10 @@ Open a match in any of the three filters to see the other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 
+**Dither on edge** marks the visible part of a two-color checkerboard that
+crosses the current cut. Look for a patch of backdrop that continues past
+the outline. Alternating colors can also belong to intentional shading.
+
 **Similar background colors** looks at the frame in both palettes. It can
 catch a gradient where one version nearly matches the removed sky and the
 other is a shade away. A large patch might be part of the character, so
