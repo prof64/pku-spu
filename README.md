@@ -57,35 +57,20 @@ tools/batch.py gaps                                 # check every sprite again, 
 
 ### Portrait review
 
-Run `python3 tools/rematte.py /path/to/SpriteCollab /path/to/new-review`
-with NumPy, Pillow and Smeargle available. The checkout must match the PMD
-revision recorded in each sprite. Use `--only gen1/0025-pikachu` to limit a
-run. The command builds separate review copies outside this repository.
+[Review portraits](docs/portraits.md) at their original 40 × 40 resolution.
+A local segmentation model proposes a foreground for each expression. A
+separate step recovers the outline color and opacity. Use the offline gallery
+to compare the original, earlier crop and both palettes over light and dark
+backgrounds. A random sample draws each species at most once per pass.
 
-Inspect the native pixels on black and white. The approved edge treatment
-uses the portrait's own dark outline colors with partial opacity. Check narrow
-gaps, antennae and any recovered pixels against the original artwork. The
-review journal lists uncertain backgrounds and independently drawn shinies.
+The review covers the active copy of each sprite, with a finished entry
+taking precedence over its source. The saved sprite records the source
+files, mask, reviewer, model and exact output pixels by hash. With the
+matching SpriteCollab checkout, run the following to replay the review.
 
-For neutral portraits the tool also compares matching regular and shiny
-artwork. It checks whether a narrow gap follows the background in both
-palettes, or whether the surrounding colors suggest that a cut removed an
-eye or highlight. It uses native pixels and the existing paired palette.
-Independent shiny drawings bypass this comparison. Look for
-`check enclosed gaps`, `check recovered detail`, `check pale rim`,
-`check frame highlight`, `check alternating stripe` and
-`check remaining sky bands` under `review` in `results.jsonl`. These
-changes are proposals. Pay particular attention to highlights surrounded
-by dark ink and openings that show the sky through a loop.
-
-Approval of a regular neutral portrait covers only that image. Use
-`tools.portrait_pick.prepare(candidate, preview_png, output)` to match the
-reviewed PNG and keep the other expressions and shiny artwork intact.
-Stage the selected copies with `tools/portrait_batch.py`, then use
-`tools/batch.py land BATCH --in-place --said-good ID ...` for approved IDs.
-This keeps unfinished sources in their original location. The saved receipt
-binds the approved pixels to the preview, and subsequent runs skip that
-drawing after checking it still matches.
+```sh
+python3 tools/portrait_review.py verify ../SpriteCollab --strict-code
+```
 
 ## Coverage and history
 

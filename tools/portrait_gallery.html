@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
+<title>Portrait library</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10131a;--panel:#1b202b;--line:#343d4e;--ink:#f3f5fb;--dim:#abb7c9;--a:#96efcf;--dark:#06070c;--light:#fff7e7;--field:var(--dark);--unit:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+main{width:min(1216px,100%);padding:28px;margin:auto}
+header,.row,nav,.filter,.toolbar,.name,.tag,.foot,.parts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav,.foot,.name,.toolbar{justify-content:space-between}
+h1,h2,p,figure{margin:0}
+h1{font-size:30px;line-height:1.3;letter-spacing:-1px}h2{font-size:22px;letter-spacing:-.65px}
+p,small,.foot,.tag,.dex,figcaption{color:var(--dim);font-size:13px}
+.tag,.dex,figcaption{font:600 11px/1.35 ui-monospace,Menlo,monospace;letter-spacing:.55px}
+.tag,figcaption{text-transform:uppercase}
+.tag{color:var(--a);margin-bottom:6px;letter-spacing:1.25px}
+.tag:before{content:'';width:7px;height:7px;background:currentColor;box-shadow:0 0 0 3px #96efcf28}
+#totals{margin:5px 0 2px}
+button,input,select{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;min-width:0;padding:9px 12px}
+button,select{cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--a)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fad486;outline-offset:3px}
+button[aria-pressed="true"]{background:#183a35;border-color:#327264;color:var(--a)}
+.primary{background:var(--a);color:#0e2c26;font-weight:650;border:1px solid var(--a)}
+.primary:hover:not(:disabled){background:#b7ffe7}
+.filter{padding:20px 0 14px;border-bottom:1px solid var(--line)}
+input{flex:2 1 190px}
+.filter select{flex:1 0 106px}
+#expr{max-width:175px}
+#view{max-width:212px}
+nav{padding:12px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}
+.row{gap:6px}nav button{font-size:13px;padding:7px 10px}
+[hidden]{display:none!important}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;max-width:365px;padding:12px;border-radius:12px}
+.name{flex-wrap:nowrap;gap:6px;min-height:20px}
+.name strong{font-size:15px;line-height:1.3;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dex{flex:none;color:var(--a)}
+.faces{display:flex;justify-content:center;align-items:center;gap:4px}
+figure{text-align:center;min-width:0}
+figcaption{margin-top:7px}
+.frame{position:relative;display:block;overflow:hidden;background:var(--field);width:var(--unit);height:var(--unit)}
+.frame img{display:block;position:absolute;width:600%;max-width:none;image-rendering:pixelated;pointer-events:none}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.dark{background:var(--dark)}.light{background:var(--light)}
+[data-ground="light"]{--field:var(--light)}
+[data-ground="grid"] .frame:not(.dark,.light){background-color:#394253;background-image:conic-gradient(#54647a 25%,transparent 0 50%,#54647a 0 75%,transparent 0);background-size:20px 20px}
+.parts{justify-content:space-between;gap:5px;margin-top:auto}
+.parts small{white-space:nowrap}
+.foot{margin-top:22px;padding:18px 0;border-top:1px solid var(--line)}
+#empty{padding:40px 5px}
+#meta{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(930px,96%);padding:22px}
+dialog::backdrop{background:#030712d6}
+#details{--unit:200px;gap:12px;display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;margin:20px 0}
+dialog .toolbar{gap:10px}
+select{max-width:100%}
+#facts{margin-top:14px}
+#flags{color:var(--a)}
+@media(max-width:940px){#details{--unit:160px}}
+@media(max-width:760px){#details{grid-template-columns:repeat(2,max-content);--unit:160px}nav{position:relative}main{padding:18px}}
+@media(max-width:430px){dialog{padding:14px}#details{--unit:120px}.filter,header,.toolbar{gap:8px}
+#expr,#view{max-width:none}.card{max-width:none}.filter select{max-width:100%}.foot{gap:12px}.parts small{font-size:12px}}
+@media(max-width:326px){:root{--unit:80px}#details{--unit:80px}main{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div id="tag" class="tag">PMD · portraits</div><h1>Portrait library</h1><p id="totals"></p></div>
+<div class="row"><button id="browse">Browse all</button><button class="primary" id="random">Random sample</button></div>
+</header>
+<div class="filter">
+<input type="search" aria-label="Search by name or number" id="search" placeholder="Name or Pokédex number">
+<select id="gen" aria-label="Generation"><option value="">All generations</option></select>
+<select id="expr" aria-label="Expression"><option value="">All expressions</option></select>
+<select id="view" aria-label="Comparison">
+<option value="both">Dark and light</option><option value="before">Before and after</option>
+<option value="source">Source and result</option><option value="colors">Regular and shiny</option>
+</select>
+<select id="palette" aria-label="Palette"><option value="0">Regular</option><option value="1">Shiny</option></select>
+<select id="ground" aria-label="Background" hidden><option value="dark">Dark</option><option value="light">Light</option><option value="grid">Checkerboard</option></select>
+<select id="flags" aria-label="Inspection flags" hidden><option value="">All drawings</option></select>
+</div>
+<nav><span id="meta" aria-live="polite"></span><div class="row"><button id="prev">← Previous</button><button id="next">Next →</button></div></nav>
+<div id="grid"></div><p id="empty" hidden>No matching portraits. Try another name, generation or expression.</p>
+<div class="foot"><span id="hint"></span><button id="more">Next →</button></div>
+</main>
+<dialog id="dialog" aria-labelledby="title">
+<div class="toolbar"><div><h2 id="title"></h2><p id="caption"></p></div><button id="close">Close ×</button></div>
+<div id="details"></div>
+<div class="toolbar"><div class="row"><button id="left" aria-label="Previous expression">←</button><select id="pose" aria-label="Choose expression"></select><button id="right" aria-label="Next expression">→</button></div><button id="swap">Show shiny</button></div>
+<p id="facts"></p>
+</dialog>
+<script id="database" type="application/json">__PORTRAIT_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {saved,entries} = JSON.parse($('database').textContent);
+const fmt = n => n.toLocaleString('en-US');
+const dex = e => '#' + String(e.dex).padStart(4,'0');
+const look = k => k ? 'Shiny' : 'Regular';
+const label = d => (d.expression === 'Normal' ? 'Neutral' : d.expression.replace(/(Special)(\d+)/,'$1 $2')) + (d.female ? ' · female' : '');
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9♀♂]/g,'');
+const all = entries.flatMap(e => e.drawings.map((d,i) => ({e,d,i})));
+const selected = new Set(all.filter(({d}) => d.selected).map(o => o.e.dex));
+const names = {shared_paint:'Trapped paint',openings:'Enclosed gaps',dither:'Dither on edge',colored_tips:'Colored tips',
+  uncertain:'Uncertain pixels',expression_conflicts:'Pose differences',backdrop_patches:'Background patches'};
+const unique = arr => [...new Set(arr)];
+for (const g of unique(entries.map(e=>e.gen)).sort((a,b)=>a-b)) $('gen').add(new Option('Gen '+g,g));
+for (const s of unique(all.map(({d})=>d.expression)).sort()) $('expr').add(new Option(label({expression:s}),s));
+for (const f of unique(all.flatMap(({d})=>Object.keys(d.flags))).sort()) $('flags').add(new Option(names[f] || f,f));
+$('flags').hidden = $('flags').length === 1;
+$('expr').value = all.some(o=>o.d.expression==='Normal') ? 'Normal' : '';
+$('tag').textContent = saved ? 'PMD · Saved in Smeargle' : 'PMD · Review proposals';
+$('totals').textContent = fmt(entries.length)+' entries · '+fmt(all.length)+' drawings · Regular and shiny';
+const size = 12;
+let results=[], page=0, sample=false, seen=new Set(), active, detailK;
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className=cls;
+  if (text !== undefined) node.textContent=text;
+  return node;
+}
+function face(o, col, title, ground, overlay=false) {
+  const {e,d,i}=o, fig=el('figure'), frame=el('span','frame '+ground), img=el('img');
+  img.src='images/'+e.file;
+  img.style.top=(-100*i)+'%';
+  img.style.left=(-100*col)+'%';
+  img.alt=e.name+' · '+label(d)+' · '+look(col%2)+' · '+title;
+  frame.append(img);
+  const flag=$('flags').value, data=d.flags[flag];
+  if (overlay && flag && data) {
+    const c=el('canvas'); c.width=c.height=40;
+    const ctx=c.getContext('2d'), bits=atob(data[col%2]);
+    ctx.fillStyle='rgba(255,45,100,0.86)';
+    for (let p=0;p<1600;p++) if (bits.charCodeAt(p>>3)&(128>>(p%8))) ctx.fillRect(p%40,Math.floor(p/40),1,1);
+    frame.append(c);
+  }
+  fig.append(frame,el('figcaption','',title));
+  return fig;
+}
+function card(o) {
+  const {e,d}=o, k=Number($('palette').value);
+  const btn=el('button','card'), name=el('span','name'), pics=el('div','faces'), line=el('span','parts');
+  name.append(el('strong','',e.name),el('span','dex',dex(e)));
+  const final=saved ? 'After' : 'Proposed';
+  switch ($('view').value) {
+    case 'source':pics.append(face(o,k,'Source',''),face(o,4+k,final,'',true));break;
+    case 'before':pics.append(face(o,2+k,'Before',''),face(o,4+k,final,'',true));break;
+    case 'colors':pics.append(face(o,4,'Regular','',true),face(o,5,'Shiny','',true));break;
+    default:pics.append(face(o,4+k,'Dark','dark',true),face(o,4+k,'Light','light',true));
+  }
+  line.append(el('small','',label(d)),el('small','','Gen '+e.gen));
+  btn.append(name,pics,line);
+  btn.title=e.name+' · '+label(d);
+  btn.onclick=()=>detail(o,k);
+  return btn;
+}
+function detail(o,k) {
+  active=o;detailK=k;
+  const {e,d,i}=o, [restored,removed,edge]=d.counts[k];
+  $('title').textContent=e.name+' '+dex(e);
+  $('caption').textContent='Gen '+e.gen+' · '+look(k)+' · '+label(d);
+  $('details').replaceChildren(face(o,k,'Source',''),face(o,2+k,'Before','dark'),face(o,4+k,'Dark','dark'),face(o,4+k,'Light','light'));
+  $('pose').replaceChildren(...e.drawings.map((u,index)=>new Option(label(u),index)));
+  $('pose').value=i;
+  $('left').disabled=$('right').disabled=e.drawings.length===1;
+  $('swap').textContent='Show '+look(1-k).toLowerCase();
+  $('facts').textContent=restored+' pixels restored · '+removed+' removed · '+edge+' changed in color or opacity'+
+    (!k && d.selected ? (d.preserved ? ' · Prior selection preserved' : ' · Prior selection revised') : '');
+  if (!$('dialog').open) $('dialog').showModal();
+}
+function shift(delta) {
+  const {e,i}=active, n=e.drawings.length, pos=(i+n+delta)%n;
+  detail({e,d:e.drawings[pos],i:pos},detailK);
+}
+function choose() {
+  const search=norm($('search').value), expr=$('expr').value, gen=$('gen').value, f=$('flags').value;
+  const number=search && /^\d+$/.test(search) ? Number(search) : null;
+  return all.filter(({e,d}) => (!gen || +gen===e.gen) && (!expr || expr===d.expression) &&
+    (!f || Object.hasOwn(d.flags,f)) && (!search || (number===null ? norm(e.name).includes(search) : e.dex===number)));
+}
+function shuffled(list) {
+  for(let i=list.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+}
+function draw() {
+  const n=results.length, lo=page*size, now=results.slice(lo,lo+size);
+  if(sample) for (const {e} of now) seen.add(e.dex);
+  $('grid').replaceChildren(...now.map(card));
+  $('empty').hidden=n>0;
+  $('prev').disabled=!page;
+  $('next').disabled=$('more').disabled=lo+size>=n;
+  $('browse').setAttribute('aria-pressed',String(!sample));
+  $('random').textContent=sample ? 'Shuffle unseen' : 'Random sample';
+  $('meta').textContent=n ? (sample?'Sample · ':'')+fmt(lo+1)+'–'+fmt(lo+now.length)+' of '+fmt(n)+(sample?' species':' drawings') : '0 drawings';
+  $('hint').textContent=sample?'Each species appears once per round. Click a portrait to see every expression.':
+    ($('flags').value?'Marked pixels appear in pink. Click to see the unmarked portrait.':'Click any portrait for the source, earlier crop and all expressions.');
+  if (sample && selected.size) $('hint').textContent+=' Earlier neutral selections are skipped in neutral samples.';
+  $('palette').hidden=$('view').value==='colors';
+  $('ground').hidden=$('view').value==='both';
+}
+function refresh(random=false) {
+  page=0;sample=random;results=choose();
+  if(sample) {
+    const uniqueDex=new Map();
+    for (const o of shuffled(results)) {
+      if (o.d.expression==='Normal' && selected.has(o.e.dex)) continue;
+      uniqueDex.set(o.e.dex,o);
+    }
+    const bySpecies=shuffled([...uniqueDex.values()]);
+    results=bySpecies.filter(o=>!seen.has(o.e.dex));
+    if(!results.length && uniqueDex.size){seen.clear();results=bySpecies}
+    if(!uniqueDex.size){sample=false;results=choose()}
+  }
+  draw();
+}
+function turn(d) {
+  const target=page+d;
+  if(target<0 || target*size>=results.length) return;
+  page=target;draw();window.scrollTo(0,0);
+}
+$('prev').onclick=()=>turn(-1);
+$('next').onclick=$('more').onclick=()=>turn(1);
+$('browse').onclick=()=>refresh();
+$('random').onclick=()=>refresh(true);
+$('search').oninput=()=>refresh();
+for(const id of ['expr','gen','flags']) $(id).onchange=()=>refresh();
+for(const id of ['view','palette']) $(id).onchange=draw;
+$('ground').onchange=()=>document.body.dataset.ground=$('ground').value;
+$('close').onclick=()=>$('dialog').close();
+$('swap').onclick=()=>detail(active,1-detailK);
+$('left').onclick=()=>shift(-1);
+$('right').onclick=()=>shift(1);
+$('pose').onchange=()=>shift(Number($('pose').value)-active.i);
+$('dialog').onclick=e=>{if(e.target===$('dialog') && (e.offsetX<0 || e.offsetY<0 || e.offsetX>$('dialog').clientWidth || e.offsetY>$('dialog').clientHeight)) $('dialog').close()};
+document.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+  const delta=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+  if(delta){e.preventDefault();if($('dialog').open) shift(delta);else turn(delta)}
+};
+refresh(true);
+</script>
+</body>
+</html>

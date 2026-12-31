@@ -1,4 +1,5 @@
 """Check the read-only portrait adapter without requiring a PMD checkout."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
@@ -80,6 +81,46 @@ class PortraitInputsTests(unittest.TestCase):
         shiny[1, 1, 0] += 1
         with self.assertRaisesRegex(ValueError, "1 shiny pixels differ"):
             inputs._match(self.root, current, "0002", "0000", self.form)
+
+    def test_reviewed_source_and_placed_art_are_both_bound(self):
+        raw = self._array((71, 152, 34))
+        self._image("0002/Normal.png", raw)
+        normal = raw.copy()
+        normal[1, 1] = (30, 40, 50, 153)
+        shiny = self._array((88, 153, 51))
+        placed = dict(normal=normal, shiny=shiny, drawing="portrait")
+        path = "portrait/0002/Normal.png"
+        source = sha256((self.root / path).read_bytes()).hexdigest()
+        hashes = {k: sha256(placed[k].tobytes()).hexdigest() for k in ("normal", "shiny")}
+        entry = dict(drawing="portrait", inputs={path: source}, rgba_sha256=hashes)
+        record = dict(version=7, drawings=[entry])
+        target = self.root / "fixture.spu"
+
+        def read(**kw):
+            return inputs._faces(self.root, target, [("0002", "0000", self.form)], **kw)
+
+        with patch.object(inputs.Sprite, "read") as reader, patch.object(inputs, "_placed") as decode:
+            reader.return_value.extra.side_effect = lambda key: (
+                json.dumps(record) if key == "portrait-matte.json" else None)
+            decode.side_effect = lambda _: {"portrait": placed}
+            self.assertEqual(read(), [])
+            face, = read(include_reviewed=True)
+            np.testing.assert_array_equal(face["raw"], raw)
+            np.testing.assert_array_equal(face["normal"], normal)
+            record["drawings"] = []
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                read()
+            record["drawings"] = [entry, entry]
+            with self.assertRaisesRegex(ValueError, "unexpected review"):
+                read()
+            record["drawings"] = [entry]
+            shiny[1, 1, 3] -= 1
+            with self.assertRaisesRegex(ValueError, "previously reviewed portrait shiny"):
+                read()
+            shiny[1, 1, 3] += 1
+            self._image("0002/Normal.png", normal)
+            with self.assertRaisesRegex(ValueError, "PMD sources have changed"):
+                read(include_reviewed=True)
 
     def test_bulbasaur_retains_both_the_raw_and_recolored_pixels(self):
         raw = self._array((73, 153, 72))

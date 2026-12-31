@@ -620,9 +620,12 @@ def existing_entry(sprite, data, indexes):
 def land(args):
     batch = read(args.batch)
     provenance.check()
+    reviewer = getattr(args, "reviewer", None)
+    if reviewer is not None and (not args.said_good or not reviewer.strip() or not reviewer.isprintable()):
+        fail("--reviewer needs a public reviewer name and an explicit --said-good selection")
     if args.said_good:
-        # The owner called these good somewhere other than the queue's page (in conversation). Only
-        # they are filed; the rest of the batch stays as it is, still waiting to be looked at.
+        # Only the IDs approved outside the queue are filed. A named delegate
+        # is recorded separately so their review isn't attributed to the owner.
         unknown = [i for i in args.said_good if stem(i) not in {stem(s["id"]) for s in batch["sprites"]}]
         if unknown:
             fail(f'not in batch {args.batch}: {", ".join(unknown)}')
@@ -671,7 +674,7 @@ def land(args):
             continue
         target = base / sprite["file"]
         change = provenance.prepare(target, data, operation="approve",
-                                    origin=source.relative_to(ROOT).as_posix(), by="tools/batch.py",
+                                    origin=source.relative_to(ROOT).as_posix(), by=reviewer or "tools/batch.py",
                                     basis=source, review=args.review)
         codes = gaps(spu, [source])[0]
         if existing is not None:
@@ -734,6 +737,8 @@ def land(args):
     files = sorted(str(p.relative_to(ROOT)) for p in paths)
     git("add", "-A", "--", *files)
     how = " (called good outside the queue)" if args.said_good else ""
+    if reviewer:
+        how = f" (reviewed by {reviewer})"
     action = "updated in place" if args.in_place else "in the library"
     git("commit", "-q", "-m", f'Batch {args.batch}: {len(landed)} {action}{how}, {len(kept)} still in the batch',
         "--", *files)
@@ -852,7 +857,8 @@ def main():
     landing.add_argument("--in-place", action="store_true", help="update each exact Smeargle input in the library or sources, without promoting a source")
     landing.add_argument("--review", help="public reason to approve a change to released credits")
     landing.add_argument("--said-good", nargs="+", metavar="ID",
-                         help="file only these, which the owner called good somewhere other than the queue; the rest keep waiting")
+                         help="file only these IDs approved outside the queue and leave the rest waiting")
+    landing.add_argument("--reviewer", help="public reviewer for --said-good when the owner delegated review")
     landing.set_defaults(act=land)
     removing = commands.add_parser("remove", help="take one sprite back out of a batch")
     removing.add_argument("batch")

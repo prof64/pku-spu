@@ -1,0 +1,181 @@
+# Reviewing portrait cutouts
+
+Start with the original [PMD Sprite Collab](https://github.com/PMDCollab/SpriteCollab)
+PNGs. A previous cutout can be missing an eye highlight, tooth or entire limb.
+Using it as the only input would make that paint impossible to recover.
+
+The first full review uses `4492902b5df3232a4be51b1f1bfef91a422e2361`.
+The library records that revision, the form key and the artists in each sprite.
+Use the matching checkout with its tracker, portrait files and Git metadata.
+Python 3.12 with NumPy and Pillow is sufficient for proposals, previews and
+replay. Building files also needs Smeargle. Filing needs the `spu` command.
+
+## Scope and checks
+
+The active copy is the published sprite if there is one, otherwise the entry
+in `sources/`. A published sprite and its older source count once. Pending
+animation batches retain the exact files submitted for review. Start new
+edits from the active version so that earlier art and edit history survive.
+
+The full pass spans 1,025 official species, 1,438 entries and 16,529 drawings.
+There are 1,438 neutral portraits, 73 additional female portraits and 15,018
+other expressions. The regular and shiny results are checked separately even
+if an expression reuses the regular art for its shiny look.
+
+```sh
+python3 tools/portrait_review.py verify ../SpriteCollab --strict-code
+python3 tools/portrait_review.py verify ../SpriteCollab --only gen1/0005-charmeleon
+python3 tools/provenance.py check
+```
+
+Verification matches the upstream revision, drawing list, original PNG hashes,
+model and recipe, editor event and reviewer. It replays each reviewed mask
+and compares every saved RGBA pixel of both looks. With `--strict-code` the
+recorded tool sources must also match byte for byte. Replay can detect a file
+change. It cannot judge whether a particular spot belongs to a cheek or the
+sky. That takes visual review.
+
+### Reopening the full comparison
+
+Recreate the original gallery from a checkout of the reviewed release and
+the Git commit that held its inputs. The gallery reads the earlier files
+directly from Git and checks them against the input recorded for each sprite.
+
+```sh
+python3 tools/portrait_gallery.py ../SpriteCollab ../gallery --before 529bee22
+```
+
+Open `../gallery/index.html` in a browser. Add `--only gen1/0005-charmeleon`
+to build a smaller gallery. No temporary candidates are required.
+
+## Reviewing new drawings
+
+Use fresh output directories outside both repositories. These examples take
+`ID` from an unreviewed entry. Pass several IDs after `--only` for a batch.
+A completed review is protected from automatic replacement.
+
+```sh
+python3 tools/portrait_review.py propose ../SpriteCollab ../plan --only "$ID"
+python3 tools/portrait_gallery.py ../SpriteCollab ../preview --decisions ../plan/decisions.jsonl
+```
+
+Open `../preview/index.html` locally. Keep its `images/` folder with the page.
+Click a face for the original, current library crop and proposed result over
+dark and light backgrounds. Arrow keys step through its expressions. Switch
+palettes and check several backgrounds. Random sampling uses the national
+number and skips earlier neutral selections. Shuffling skips species already
+shown in that round, even when they have many forms.
+
+* Check eyes, highlights and bellies against the original. They may have the
+  exact same colors as the sky. A clear region enclosed in ink could also be a
+  real gap between a head and an arm.
+* Check curved strokes, colored antennae, tears and detached details on dark
+  and light backgrounds. The original background often contributes color at a
+  corner even when the outside row has already been removed.
+* Check repeated artwork across expressions. A shifted feature can remain
+  recognizable when the background and the expression change. Keep drawn
+  effects such as tears. Remove patterns that recur behind unrelated subjects.
+* The proposal gallery can mark uncertain pixels, openings, shared colors,
+  checkerboards, suspect background patches, thin colored tips and differences
+  between expressions. Pink marks are prompts for inspection. Open the detail
+  view to hide the marks. Check the unmarked drawings too.
+
+### Recording a decision
+
+Each line of `decisions.jsonl` describes one sprite. It binds every drawing to
+the input sprite, model and original regular and shiny pixels. Keep these
+bindings. Edit the two boolean masks in a copy of that file, leaving the
+original PNGs and sprites alone. Record a short public reason for corrections.
+For example, given a particular drawing record `item` and a verified point
+`(x, y)` shared by both looks, the following restores its source color.
+
+```python
+from tools.portrait_review import pack, unpack
+
+shape = unpack(item["foreground"])
+accent = unpack(item["accents"])
+shape[:, y, x] = True
+accent[:, y, x] = True
+item.update(foreground=pack(shape), accents=pack(accent))
+item["notes"].append("Restored a highlight visible in both original eyes.")
+```
+
+Each plane is 40 × 40 in row order, regular first and shiny second. Set the
+foreground alone to recover normal contour treatment. An accent also protects
+the original color from edge correction. Clear both bits for background.
+Use the individual plane when outlines differ. For translucent reflections,
+each region uses a source pixel from the same drawing and an opacity byte.
+The two looks may require different coverage.
+
+A prior neutral selection defaults to `preserve_selection=true`. Changing it
+requires a new review, setting the flag to false and recording the reason.
+The earlier selection and its attribution remain in `previous_matte`.
+
+### Saving, comparing and filing
+
+```sh
+python3 tools/portrait_review.py build ../SpriteCollab ../saved \
+  --decisions ../plan/decisions.jsonl --reviewer "$REVIEWER"
+python3 tools/portrait_gallery.py ../SpriteCollab ../comparison \
+  --manifest ../saved/manifest.json
+```
+
+Smeargle edits disposable copies. The editor verifies unrelated drawings,
+animation, lighting, existing palette entries, credits and history, then
+reopens the file and checks every rendered portrait. Inspect the saved
+comparison before filing. The gallery expects the original library as the
+comparison target and checks each candidate's digest.
+
+Each generation has a separate batch. Stage and land one batch at a time on
+a clean branch. Use the exact batch name and only the IDs approved for it.
+When review was delegated, name the actual reviewer. The ordinary owner
+approval path can omit `--reviewer`.
+
+```sh
+python3 tools/portrait_batch.py ../saved/manifest.json --batch "$BATCH" --spu "$SPU"
+python3 tools/batch.py land "$BATCH" --in-place --spu "$SPU" \
+  --reviewer "$REVIEWER" --said-good "$ID"
+python3 tools/portrait_review.py verify ../SpriteCollab --strict-code --only "$ID"
+```
+
+The batch tool commits and pushes when filing. An in-place portrait review
+keeps unfinished sources where they started. A stale input, changed credits
+or lost editor history needs investigation before filing.
+
+## How the model works
+
+`portrait_model.py` uses a compact residual convolutional network. It works at
+40 × 40 without resizing. The features include color, repeated background bands
+and the position of common colors in each expression. It compares both
+palettes when the drawings align. Independently drawn shinies are evaluated
+separately. The model has no species-ID rules.
+
+`portrait_cutout.py` treats shape and opacity separately. It estimates edge
+coverage from nearby paint and exposed background, using an actual ink color
+from the same drawing. It can follow repeated colors into an inside corner.
+New palette pairs are appended only where necessary. A sprite with extra
+linked palettes must be representable with its existing colors.
+
+The portable weights and recipe live in `tools/portrait_model.npz` and
+`tools/portrait_model.json`. The recipe excludes 172 complete species and
+every special expression from training. It uses 13,738 drawings and 12,000
+synthetic examples that deliberately reuse sky colors in foreground paint.
+Some held-out cases guided development. The final masks include visual
+corrections and are available directly from the receipts.
+
+Only retraining needs PyTorch. Use the original checkout and library revision
+for the recorded split and frozen labels. An earlier label that differs from
+the final one is stored in `training_foreground`. The recipe checks the digest
+of the training set before fitting. Hardware and numerical libraries may
+affect the trained weights. The shipped weights are sufficient for inference.
+
+```sh
+python3 tools/portrait_train.py ../SpriteCollab ../retrained.npz \
+  --recipe tools/portrait_model.json --device mps
+```
+
+For a new experiment use `--holdout ../species.json` instead of `--recipe`,
+with a JSON array of national numbers. This uses the latest reviewed labels.
+Measure changes on whole unseen species across both looks, then look at
+individual disagreements. One wrong eye can be a fraction of a percent of
+the pixels in a picture.

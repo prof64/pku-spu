@@ -5,9 +5,11 @@
 
 The manifest lists {id, name, file, batch, note} objects with absolute file
 paths. Include only candidates that passed the portrait and artwork checks.
+When supplied, the sha256 field must match the reviewed file exactly.
 Repeat --batch NAME to select a subset. Nothing is sent or approved here.
 """
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -38,6 +40,8 @@ def stage(rows, spu=None, *, batches=(), by=None):
         path = Path(row["file"])
         if not path.is_absolute() or not path.is_file():
             raise ValueError(f"Row {n} needs an existing absolute file path: {path}")
+        if "sha256" in row and sha256(path.read_bytes()).hexdigest() != row["sha256"]:
+            raise ValueError(f"Row {n} differs from the reviewed candidate: {row['id']}")
         selected.append(argparse.Namespace(**{k: row[k] for k in fields}, spu=spu, by=by,
                                            origin=None, review=None, title=None, about=None, as_is=False))
     missing = set(batches) - {r.batch for r in selected}

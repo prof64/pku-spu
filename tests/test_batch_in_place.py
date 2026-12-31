@@ -88,6 +88,23 @@ class InPlaceTests(unittest.TestCase):
                                       *(f"provenance/{sid}.jsonl" for sid in self.ids)})
         self.assertEqual(pushed, ("push", "-q", "origin", "HEAD"))
 
+    def test_attributes_delegated_decisions_to_the_actual_reviewer(self):
+        self.args.reviewer = "Codex (delegated portrait review)"
+        self.args.said_good = [self.ids[0]]
+        batch.land(self.args)
+        self.assertEqual(self.prepare.call_args.kwargs["by"], self.args.reviewer)
+        self.assertEqual(self.move.call_count, 1)
+        self.assertEqual(batch.read("faces")["sprites"], self.entries[1:])
+        self.assertIn(self.args.reviewer, self.git.call_args_list[-2].args[3])
+
+    def test_reviewer_name_is_never_an_approval(self):
+        self.args.said_good = []
+        self.args.reviewer = "Codex"
+        with self.assertRaises(SystemExit):
+            batch.land(self.args)
+        self.prepare.assert_not_called()
+        self.git.assert_not_called()
+
     def test_previously_tracked_batch_deletions_are_staged(self):
         self.git.return_value = "batches/faces/thumbs/gen9/0906-second.png"
         batch.land(self.args)

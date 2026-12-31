@@ -47,6 +47,13 @@ class PortraitBatchTests(unittest.TestCase):
             pb.stage(self.rows)
         self.assertFalse(self.calls.mock_calls)
 
+    def test_changed_candidate_blocks_the_whole_batch(self):
+        self.rows[-1]["sha256"] = "0" * 64
+        with patch.object(Path, "read_bytes", return_value=b"changed"):
+            with self.assertRaisesRegex(ValueError, "differs from the reviewed candidate"):
+                pb.stage(self.rows, "spu")
+        self.assertFalse(self.calls.mock_calls)
+
     def test_failed_add_stops_the_run_and_refreshes_prior_successes(self):
         self.calls.add.side_effect = [None, ValueError("missing attribution")]
         with self.assertRaisesRegex(ValueError, "missing attribution"):
