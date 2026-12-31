@@ -16,10 +16,10 @@ from pathlib import Path
 import numpy as np
 
 if __package__:
-    from . import portrait_review as review
+    from . import portrait_frame as frame, portrait_review as review
     from .spufile import Sprite, png_write
 else:
-    import portrait_review as review
+    import portrait_frame as frame, portrait_review as review
     from spufile import Sprite, png_write
 
 
@@ -699,8 +699,13 @@ def earlier(row, receipt, commit):
     if receipt.get("version") != review.VERSION or path not in (key, "sources/" + key):
         raise ValueError(f"{row['id']}: missing the original input path")
     data = review.provenance.git("cat-file", "blob", f"{commit}:{path}")
-    if review.digest(data) != receipt["input_sha256"]:
-        raise ValueError(f"{row['id']}: baseline differs from the recorded Smeargle input")
+    # A border revision retains the full original review. The comparison
+    # may select either exact input, never an arbitrary earlier version.
+    binding = review.digest(data)
+    while binding != receipt["input_sha256"]:
+        receipt = receipt.get("previous_review")
+        if not receipt or receipt.get("version") != review.VERSION or receipt["input"] != path:
+            raise ValueError(f"{row['id']}: baseline differs from the recorded Smeargle input")
     return review.inputs._placed(Sprite.parse(data))
 
 
@@ -790,6 +795,14 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None, form_gr
             flags[name] = [base64.b64encode(np.packbits(b).tobytes()).decode("ascii")
                            for b in review.unpack(bits)]
         flags.update(detail_flags(images[-1][0], new_mask, new[..., 3]))
+        if "frame_ink" in items[key]:
+            repaired = review.unpack(items[key]["frame_ink"])
+            flags["frame_ink"] = [np.flatnonzero(b).tolist() for b in repaired]
+        elif "paint" in f and len(sprite.palettes) == 2:
+            proposed = frame.corrections(f, items[key], new)
+            border = (proposed != new).any(3)
+            if border.any():
+                flags["opaque_border"] = [np.flatnonzero(b).tolist() for b in border]
         glints = review.consistency.glints(images[-1][0], new_mask)
         if glints.any():
             flags["glints"] = [np.flatnonzero(b).tolist() for b in glints]
