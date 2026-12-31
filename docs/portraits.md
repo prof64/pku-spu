@@ -88,6 +88,23 @@ Open a match in any of the three filters to see the other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 
+**Outline changes** compares expressions on the same pixel grid. When
+the visible paint mostly matches, it marks a region missing in one pose
+in green, or extra paint in pink. Most of the comparable poses must agree,
+with at least six marked pixels and very few changes in the other direction.
+The second panel shows the reference pose. This can catch a silhouette
+that lost a whole section to the background color. A raised hand or a
+different expression can also explain a change.
+
+**Gaps beside matching paint** narrows the small enclosed gaps to ones
+with matching foreground color within two pixels. Check for missing
+teeth, highlights and reflections before assuming these are openings.
+
+**Solid ends of soft edges** marks opaque pixels next to faded ones of
+the same original color. It checks small patches when the color also
+appears in the removed backdrop or mostly occurs on soft edges. Inspect
+for a strip of the original background trapped between two strokes.
+
 **Corners matching the sky** checks for an opaque pixel that matches a
 transparent neighbor diagonally. The tip of a narrow gap can be missed
 when two dark strokes almost touch. Look at the same spot in another pose

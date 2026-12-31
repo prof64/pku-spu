@@ -52,6 +52,19 @@ def small_regions(bits, limit=16):
     return result
 
 
+def interrupted_paint(code, mask, enclosed):
+    """Small sealed gaps within two pixels of the same source color."""
+    hit = np.zeros_like(mask)
+    if not enclosed.any():
+        return hit
+    for shade in np.unique(code[enclosed]):
+        ink = mask & (code == shade)
+        if ink.any():
+            nearby = review.consistency._windows(ink[None], 2)[0] > 0
+            hit |= enclosed & (code == shade) & nearby
+    return review.matte.flood(enclosed, hit) if hit.any() else hit
+
+
 def details(code, mask):
     """Inspect the final cut itself. Edits can invalidate the proposal's flags.
 
@@ -77,6 +90,7 @@ def details(code, mask):
         split[b] |= seam
     return {"tiny_gaps": holes & ~diagonal, "diagonal_gaps": diagonal, "flat_cuts": split,
             "edge_gaps": edge, "flecks": flecks,
+            "interrupted_paint": interrupted_paint(code, mask, holes & ~diagonal),
             "dither": review.consistency.checkerboard(code, mask)}
 
 
@@ -93,6 +107,28 @@ def corner_cuts(code, alpha):
         same = code[left] == code[right]
         hits[left] |= same & visible[left] & open_air[right]
         hits[right] |= same & visible[right] & open_air[left]
+    return hits
+
+
+def abrupt_rims(code, alpha):
+    """Find opaque ends of otherwise softened or cleared source swatches."""
+    soft = (alpha > 0) & (alpha < 170)
+    solid = alpha >= 221
+    hits = np.zeros_like(solid)
+    if not soft.any():
+        return hits
+    shades, counts = np.unique(code[soft], return_counts=True)
+    for shade, n in zip(shades, counts):
+        if n < 3:
+            continue
+        same = code == shade
+        ends = solid & same
+        # Avoid shading inside the body. The shade must be present in
+        # the sky or occur at least three times as often on a soft edge.
+        if ends.any() and (np.any(same & (alpha == 0)) or n >= 3 * ends.sum()):
+            seed = ends & review.matte.around(soft & same, True)
+            if seed.any():
+                hits |= small_regions(ends, 16) & seed
     return hits
 
 
@@ -114,6 +150,9 @@ def detail_flags(pair, masks, opacity=None):
                    for plane, alpha, marks in zip(code, opacity, (regular, shiny))]
         if any(m.any() for m in corners):
             flags["corner_cuts"] = [np.flatnonzero(m).tolist() for m in corners]
+        rims = [abrupt_rims(plane, alpha) for plane, alpha in zip(code, opacity)]
+        if any(m.any() for m in rims):
+            flags["abrupt_rims"] = [np.flatnonzero(m).tolist() for m in rims]
     return flags
 
 
@@ -485,6 +524,50 @@ def gradient_bands(pairs, opacity):
     return result
 
 
+def outline_changes(pictures, opacity):
+    """Find a large one-sided change between otherwise similar portraits.
+
+    Use the source for alignment and the reviewed alpha for the difference.
+    In particular, a shadow can share every shade with the backdrop in a
+    recolored pose. Its own colors need not match those of the reference.
+    """
+    result = [None] * len(pictures)
+    luma = pictures[..., :3] @ np.array([.25, .60, .15], "f")
+    for i, alpha in enumerate(opacity):
+        common = (opacity > 0) & (alpha > 0)
+        agree = common & (np.abs(luma - luma[i]) <= 10)
+        size = common.sum((1, 2))
+        matches = agree.sum((1, 2))
+        peers = (size >= 200) & (matches >= .83 * size)
+        peers[i] = False
+        if not peers.any():
+            continue
+        lost = (alpha == 0) & (opacity >= 192)
+        extra = (alpha >= 192) & (opacity == 0)
+        best = 0
+        for change, reverse in ((lost, extra), (extra, lost)):
+            mass = change.sum((1, 2))
+            candidates = peers & (mass >= 6) & (mass >= 8 * reverse.sum((1, 2)))
+            if not candidates.any():
+                continue
+            # A single unusual expression should not flag all its neighbors.
+            votes = change[peers].sum(0)
+            for j in np.flatnonzero(candidates):
+                pixels = change[j] & (2 * votes > peers.sum())
+                count = pixels.sum()
+                if count < 6 or count * 2 < mass[j]:
+                    continue
+                rim = common[j] & review.matte.around(pixels, True)
+                contact = (rim & agree[j]).sum()
+                if contact < min(10, count) or contact < .40 * rim.sum():
+                    continue
+                score = contact * matches[j] / size[j]
+                if score > best:
+                    best = score
+                    result[i] = (int(j), pixels, change is lost)
+    return result
+
+
 def compare_poses(images, drawings):
     """Evaluate each palette independently, including differently drawn poses."""
     if len(images) == 0:
@@ -501,6 +584,12 @@ def compare_poses(images, drawings):
             drawing["flags"]["changing_colors"] = [list(refs), list(refs)]
             drawing["shifts"] = refs
     for k in range(2):
+        changes = outline_changes(grid[:, 0, k], grid[:, 2, k, ..., 3])
+        for row, match in zip(drawings, changes):
+            if match is not None:
+                ref, bits, missing = match
+                row["flags"].setdefault("outline_changes", [[], []])[k] = np.flatnonzero(bits).tolist()
+                row.setdefault("outlines", [None, None])[k] = [ref, bool(missing)]
         for check, flag, field in ((matching_strokes, "matching_strokes", "matches"),
                                    (matching_gaps, "matching_gaps", "openings")):
             found = check(grid[:, 0, k], grid[:, 2, k, ..., 3])

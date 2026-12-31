@@ -301,6 +301,57 @@ class Gallery(unittest.TestCase):
         self.assertIn(41, flags["flat_cuts"][0])
         self.assertNotIn(41, flags["corner_cuts"][0])
 
+    def test_matching_paint_detects_a_whole_sealed_gap_without_wraparound(self):
+        color = np.arange(1600).reshape(40, 40)
+        mask = np.ones((40, 40), bool)
+        mask[8:10, 7] = mask[12, 39] = mask[6, 6] = False
+        color[8, 7] = color[7, 9]
+        color[12, 39] = color[12, 0]
+        flags = gallery.details(color, mask)
+        self.assertEqual(np.argwhere(flags["interrupted_paint"]).tolist(), [[8, 7], [9, 7]])
+        mask[:7, 6] = mask[7, 6] = False
+        self.assertFalse(gallery.details(color, mask)["interrupted_paint"].any())
+
+    def test_soft_rim_ignores_large_fills_and_checks_the_original_color(self):
+        shade = np.arange(1600).reshape(40, 40)
+        alpha = np.full_like(shade, 255, dtype=np.uint8)
+        alpha[9, 3:6] = 80
+        shade[9, 2:7] = 42
+        self.assertFalse(gallery.abrupt_rims(shade, alpha).any())
+        alpha[1, 2] = 0  # Same swatch used in the sky.
+        self.assertEqual(np.argwhere(gallery.abrupt_rims(shade, alpha)).tolist(), [[9, 2], [9, 6]])
+        shade[9, 6:25] = 42
+        self.assertEqual(np.argwhere(gallery.abrupt_rims(shade, alpha)).tolist(), [[9, 2]])
+        alpha[9, 4] = 190
+        self.assertFalse(gallery.abrupt_rims(shade, alpha).any())
+
+    def test_one_recolored_pose_missing_a_region_does_not_flag_the_rest(self):
+        art = np.full((4, 3, 2, 40, 40, 4), 255, np.uint8)
+        art[:, 0, :, 3:35, 3:35, :3] = 77
+        art[0, 0, 0, 3:12, 6:18, :3] = 255
+        art[:, 2, :, :3, :, 3] = 0
+        art[0, 2, 0, 3:12, 6:18, 3] = 0
+        rows = [{"flags": {}} for _ in art]
+        gallery.compare_poses(art, rows)
+        self.assertEqual(rows[0]["outlines"], [[1, True], None])
+        flags = rows[0]["flags"]["outline_changes"]
+        self.assertEqual(len(flags[0]), 108)
+        self.assertFalse(flags[1])
+        self.assertFalse(any("outlines" in r for r in rows[1:]))
+        # A changed pose with different surrounding art is insufficient.
+        art[0, 0, 0, :, :, :3] = 220
+        self.assertFalse(any(gallery.outline_changes(art[:, 0, 0], art[:, 2, 0, ..., 3])))
+
+    def test_solid_in_one_pose_needs_a_clear_asymmetry(self):
+        pics = np.full((3, 40, 40, 4), 90, np.uint8)
+        alpha = np.full((3, 40, 40), 255, np.uint8)
+        alpha[1:, 16:25, 5:7] = 0
+        hits = gallery.outline_changes(pics, alpha)
+        self.assertEqual((hits[0][0], hits[0][1].sum(), hits[0][2]), (1, 18, False))
+        self.assertFalse(any(hits[1:]))
+        alpha[0, 16:25, 25:27] = 0
+        self.assertFalse(any(gallery.outline_changes(pics, alpha)))
+
     def test_changed_candidate_is_rejected_before_reading_it(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, "changed.bin")

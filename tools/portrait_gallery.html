@@ -117,7 +117,8 @@ const selected = new Set(all.filter(({d}) => d.selected).map(o => o.e.dex));
 const names = {tiny_gaps:'Small enclosed gaps',diagonal_gaps:'Diagonal openings',flat_cuts:'Cuts within one color',
   matching_strokes:'Ink in another pose',matching_gaps:'Gap in another pose',changing_colors:'Changes with the sky',
   edge_gaps:'Gaps at the frame',flecks:'Detached pixels',gradient_bands:'Similar background colors',
-  corner_cuts:'Corners matching the sky',
+  corner_cuts:'Corners matching the sky',interrupted_paint:'Gaps beside matching paint',
+  abrupt_rims:'Solid ends of soft edges',outline_changes:'Outline changes',
   soft_edges:'Recovered soft edges',glints:'Drop highlights',form_differences:'Other forms',
   shared_paint:'Trapped paint',openings:'Enclosed gaps',dither:'Dither on edge',colored_tips:'Colored tips',
   uncertain:'Uncertain pixels',expression_conflicts:'Pose differences',backdrop_patches:'Background patches'};
@@ -157,7 +158,10 @@ function face(o, col, title, ground, overlay=false) {
   if (pixels.length) {
     const c=el('canvas'); c.width=c.height=40;
     const ctx=c.getContext('2d');
-    ctx.fillStyle=['tiny_gaps','diagonal_gaps','edge_gaps','matching_strokes','glints'].includes($('flags').value) ? '#00fa82' : '#ff2969';
+    const key=$('flags').value;
+    const missing=['tiny_gaps','diagonal_gaps','edge_gaps','matching_strokes','glints','interrupted_paint'].includes(key)
+      || (key==='outline_changes' && d.outlines?.[col%2]?.[1]);
+    ctx.fillStyle=missing ? '#00fa82' : '#ff2969';
     for (const p of pixels) ctx.fillRect(p%40,Math.floor(p/40),1,1);
     frame.append(c);
   }
@@ -188,7 +192,9 @@ function magnify(p, index=-1, compare=true) {
   const zoom=p!==undefined, scale=zoom?2:1;
   const origin=n=>zoom?Math.max(0,Math.min(20,n-10)):0;
   zoomIndex=index;
+  const outline=active.d.outlines?.[detailK];
   const match=index>=0 && (
+    ($('flags').value==='outline_changes' && outline && [outline[0],0,0]) ||
     ($('flags').value==='matching_strokes' && active.d.matches?.[detailK][p]) ||
     ($('flags').value==='matching_gaps' && active.d.openings?.[detailK][p]) ||
     ($('flags').value==='changing_colors' && active.d.shifts?.[p]));
