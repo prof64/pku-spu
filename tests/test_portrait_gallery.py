@@ -40,6 +40,42 @@ class Gallery(unittest.TestCase):
         self.assertEqual(np.argwhere(flags["diagonal_gaps"]).tolist(), [[3, 33]])
         self.assertFalse(flags["flat_cuts"].any())
 
+    def test_frame_gaps_never_join_the_opposite_edge(self):
+        ink = np.ones((40, 40), bool)
+        ink[12, 39] = False
+        ink[13:20, :10] = False
+        ink[30, 0] = False
+        code = np.ones((40, 40), int)
+        code[30, 0] = 2  # Never seen on the foreground.
+        flags = gallery.details(code, ink)
+        self.assertEqual(np.argwhere(flags["edge_gaps"]).tolist(), [[12, 39]])
+        self.assertFalse(flags["tiny_gaps"].any())
+
+    def test_flecks_exclude_the_tip_of_an_attached_stroke(self):
+        ink = np.eye(40, dtype=bool)
+        ink[10, 24] = ink[11, 23] = ink[20, 35] = True
+        flags = gallery.details(ink, ink)
+        self.assertEqual(np.argwhere(flags["flecks"]).tolist(), [[10, 24], [11, 23], [20, 35]])
+
+    def test_shifted_strokes_point_to_the_original_pose_only_in_the_matching_look(self):
+        art = np.full((2, 3, 2, 40, 40, 4), 255, np.uint8)
+        art[0, 0, :, 4:18, 4:18, :3] = 60
+        art[1, 0, :, 6:20, 3:17, :3] = 67
+        art[0, 0, :, 12, 11, :3] = 230
+        art[1, 0, 0, 14, 10, :3] = 233
+        art[0, 2, :, 12, 11, 3] = 0
+        # A matching area of empty light background offers no evidence.
+        art[0, 2, :, 27, 25, 3] = 0
+        rows = [{"flags": {}}, {"flags": {}}]
+        with patch.object(review.consistency, "_offsets", return_value=[(1, 2, -1)]):
+            gallery.compare_poses(art, rows)
+        self.assertEqual(rows[0]["flags"]["matching_strokes"], [[491], []])
+        self.assertEqual(rows[0]["matches"], [{491: [1, 2, -1]}, {}])
+        self.assertNotIn("matches", rows[1])
+        # A faint antialiased pixel is too weak a reference.
+        art[1, 2, 0, 14, 10, 3] = 55
+        self.assertFalse(gallery.matching_strokes(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
+
     def test_paired_color_prevents_a_false_seam_except_on_a_redrawn_shiny(self):
         ink = np.ones((2, 40, 40), bool)
         ink[:, 7, 4] = False

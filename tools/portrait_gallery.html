@@ -65,7 +65,7 @@ select{max-width:100%}
 #details.zoom .frame{cursor:zoom-out}
 #lens{margin-top:12px;font-size:13px;color:var(--dim)}
 #lens button{font-size:13px;padding:6px 10px}
-#flags{color:var(--a)}
+#flags{color:var(--a);flex-basis:190px}
 @media(max-width:940px){#details{--unit:160px}}
 @media(max-width:760px){#details{grid-template-columns:repeat(2,max-content);--unit:160px}nav{position:relative}main{padding:18px}}
 @media(max-width:430px){dialog{padding:14px}#details{--unit:120px}.filter,header,.toolbar{gap:8px}
@@ -99,7 +99,7 @@ select{max-width:100%}
 <div class="toolbar"><div><h2 id="title"></h2><p id="caption"></p></div><button id="close">Close ×</button></div>
 <div id="details"></div>
 <div class="toolbar"><div class="row"><button id="left" aria-label="Previous expression">←</button><select id="pose" aria-label="Choose expression"></select><button id="right" aria-label="Next expression">→</button></div><button id="swap">Show shiny</button></div>
-<div class="row" id="lens"><button id="zoom" aria-pressed="false">Zoom in</button><button id="another" hidden>Next detail →</button><span id="position"></span></div>
+<div class="row" id="lens"><button id="zoom" aria-pressed="false">Zoom in</button><button id="another" hidden>Next detail →</button><button id="compare" hidden>Compare pose</button><span id="position"></span></div>
 <p id="facts"></p>
 </dialog>
 <script id="database" type="application/json">__PORTRAIT_DATA__</script>
@@ -115,6 +115,7 @@ const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(
 const all = entries.flatMap(e => e.drawings.map((d,i) => ({e,d,i})));
 const selected = new Set(all.filter(({d}) => d.selected).map(o => o.e.dex));
 const names = {tiny_gaps:'Small enclosed gaps',diagonal_gaps:'Diagonal openings',flat_cuts:'Cuts within one color',
+  matching_strokes:'Ink in another pose',edge_gaps:'Gaps at the frame',flecks:'Detached pixels',
   shared_paint:'Trapped paint',openings:'Enclosed gaps',dither:'Dither on edge',colored_tips:'Colored tips',
   uncertain:'Uncertain pixels',expression_conflicts:'Pose differences',backdrop_patches:'Background patches'};
 const unique = arr => [...new Set(arr)];
@@ -153,7 +154,7 @@ function face(o, col, title, ground, overlay=false) {
   if (pixels.length) {
     const c=el('canvas'); c.width=c.height=40;
     const ctx=c.getContext('2d');
-    ctx.fillStyle=['tiny_gaps','diagonal_gaps'].includes($('flags').value) ? '#00fa82' : '#ff2969';
+    ctx.fillStyle=['tiny_gaps','diagonal_gaps','edge_gaps','matching_strokes'].includes($('flags').value) ? '#00fa82' : '#ff2969';
     for (const p of pixels) ctx.fillRect(p%40,Math.floor(p/40),1,1);
     frame.append(c);
   }
@@ -180,16 +181,27 @@ function card(o) {
   btn.onclick=()=>detail(o,k);
   return btn;
 }
-function magnify(p, index=-1) {
+function magnify(p, index=-1, compare=true) {
   const zoom=p!==undefined, scale=zoom?2:1;
   const origin=n=>zoom?Math.max(0,Math.min(20,n-10)):0;
-  const x=origin(p%40), y=origin(Math.floor(p/40));
   zoomIndex=index;
+  const match=index>=0 && $('flags').value==='matching_strokes' && active.d.matches?.[detailK][p];
+  const showing=compare && match;
+  $('compare').hidden=!match;
+  $('compare').textContent=showing?'Show before':'Compare pose';
+  $('compare').onclick=()=>magnify(p,index,!compare);
+  const second=$('details').children[1];
+  const [i,dy,dx]=showing || [active.i,0,0];
+  const other={e:active.e,d:active.e.drawings[i],i};
+  second.replaceWith(showing ? face(other,4+detailK,label(other.d),'dark')
+    : face(active,2+detailK,'Before','dark'));
   for(const frame of $('details').querySelectorAll('.frame')){
     const img=frame.firstChild;
+    const reference=frame.parentElement===$('details').children[1];
+    const x=origin(p%40+(reference?dx:0)), y=origin(Math.floor(p/40)+(reference?dy:0));
     img.style.width=600*scale+'%';
     img.style.left=-(+frame.dataset.column*100+x*2.5)*scale+'%';
-    img.style.top=-(active.i*100+y*2.5)*scale+'%';
+    img.style.top=-((reference?i:active.i)*100+y*2.5)*scale+'%';
     frame.onclick=event=>{
       if(zoom){magnify();return}
       const r=frame.getBoundingClientRect();
@@ -208,7 +220,7 @@ function detail(o,k) {
   const {e,d,i}=o, [restored,removed,edge]=d.counts[k];
   $('title').textContent=e.name+' '+dex(e);
   $('caption').textContent='Gen '+e.gen+' · '+look(k)+' · '+label(d);
-  $('details').replaceChildren(face(o,k,'Source',''),face(o,2+k,'Before','dark'),face(o,4+k,'Dark','dark'),face(o,4+k,'Light','light'));
+  $('details').replaceChildren(face(o,k,'Source',''),el('figure'),face(o,4+k,'Dark','dark'),face(o,4+k,'Light','light'));
   // One stop per small neighborhood. Every marked pixel must be in view.
   sites=[];
   for(const p of marks(d,k)) {

@@ -39,8 +39,11 @@ def small_regions(bits, limit=16):
     while remaining:
         cells = [remaining.pop()]
         for cell in cells:
-            # These regions are enclosed, so none can wrap through a frame edge.
-            for neighbor in (cell-40, cell-1, cell+1, cell+40):
+            # Left and right borders on consecutive rows are unrelated.
+            vertical = (cell-40, cell+40)
+            left = (cell-1,) if cell % 40 else ()
+            right = (cell+1,) if cell % 40 < 39 else ()
+            for neighbor in vertical + left + right:
                 if neighbor in remaining:
                     cells.append(neighbor)
                     remaining.remove(neighbor)
@@ -55,7 +58,14 @@ def details(code, mask):
     Motion between expressions and the shiny palette help distinguish eye
     highlights and tears from genuine openings. Never auto-fill an opening.
     """
-    holes = small_regions(review.enclosed(~mask))
+    enclosed = review.enclosed(~mask)
+    holes = small_regions(enclosed)
+    # A small cut at the border could be the end of a fin or a ribbon.
+    edge = small_regions(~mask & ~enclosed, 64) & np.isin(code, np.unique(code[mask]))
+    # Count a diagonal attachment as real. Reject short spurs that are still
+    # joined to a longer stroke, including the endpoints of a three-pixel line.
+    isolated = mask & (review.consistency._windows(mask[None], 1)[0] <= 2)
+    flecks = isolated & ~review.matte.around(mask & ~isolated, True)
     diagonal = holes & review.matte.flood(~mask, review.model.FRAME) if holes.any() else holes
     # A cut through a solid color can leave half a gap painted. Require
     # a shared side. Diagonal pairs are often deliberate dither.
@@ -65,7 +75,8 @@ def details(code, mask):
         seam = (code[a] == code[b]) & (mask[a] != mask[b])
         split[a] |= seam
         split[b] |= seam
-    return {"tiny_gaps": holes & ~diagonal, "diagonal_gaps": diagonal, "flat_cuts": split}
+    return {"tiny_gaps": holes & ~diagonal, "diagonal_gaps": diagonal, "flat_cuts": split,
+            "edge_gaps": edge, "flecks": flecks}
 
 
 def detail_flags(pair, masks):
@@ -81,6 +92,70 @@ def detail_flags(pair, masks):
     # Sparse coordinates keep the offline gallery small.
     return {key: [np.flatnonzero(plane[key]).tolist() for plane in (regular, shiny)]
             for key in regular if regular[key].any() or shiny[key].any()}
+
+
+def matching_strokes(pictures, opacity):
+    """Find cuts through ink that survives in another expression of the same form.
+
+    Return a reference pose and translation for each marked pixel. Look at the
+    artist's original color before unmixing. A similar sky alone is inadequate
+    evidence, so require nearby matching strokes and reject moving outlines.
+    """
+    result = [{} for _ in pictures]
+    if len(pictures) < 2:
+        return result
+    boxes = review.consistency._windows
+    rgb = pictures[..., :3].astype(np.int16)
+    luma = rgb @ np.array([.25, .6, .15], "f")
+    marks = list(review.consistency._landmarks(luma))
+    for i, alpha in enumerate(opacity):
+        if alpha.all():
+            continue
+        offsets = np.asarray(list(review.consistency._offsets(marks, i)), dtype="i")
+        j, dy, dx = (v[:, None, None] for v in offsets.T)
+        y, x = review.model.Y + dy, review.model.X + dx
+        valid = (0 <= y) & (y < 40) & (0 <= x) & (x < 40)
+        src = j, y.clip(0, 39), x.clip(0, 39)
+        solid = valid & (opacity[src] >= 192)
+        possible = solid & (alpha == 0)
+        if not possible.any():
+            continue
+        alike = np.ones_like(valid)
+        for c in np.moveaxis(rgb, -1, 0):
+            alike &= abs(c[i] - c[src]) <= 13
+        possible &= alike
+        if not possible.any():
+            continue
+        a, b = luma[i], luma[src]
+        common = alike & solid & (alpha >= 144)
+        near = boxes(common, 3)
+        dark = boxes(common & (a < 135), 4)
+        clash = valid & ((a < 112) != (b < 112)) & (abs(a - b) > 42)
+        mismatch = boxes(clash, 3)
+        strong = (dark >= 4) & (near >= 5) & (mismatch <= 1)
+        # A matching block of more than one shade can be meaningful even
+        # when the drawing uses a very light outline.
+        identical = (boxes(valid & ~alike, 3) == 0) & (near >= 9) & (dark >= 1)
+        votes = possible & (strong | identical)
+        if votes.any():
+            score = votes * (near + 2 * dark + 15 * identical - 6 * mismatch)
+            best = score.argmax(0).ravel()
+            for p in np.flatnonzero(votes.any(0)):
+                result[i][int(p)] = offsets[best[p]].tolist()
+    return result
+
+
+def compare_poses(images, drawings):
+    """Evaluate each palette independently, including differently drawn poses."""
+    if len(images) < 2:
+        return
+    grid = np.asarray(images)
+    for k in range(2):
+        matches = matching_strokes(grid[:, 0, k], grid[:, 2, k, ..., 3])
+        for row, refs in zip(drawings, matches):
+            if refs:
+                row["flags"].setdefault("matching_strokes", [[], []])[k] = list(refs)
+                row.setdefault("matches", [{}, {}])[k] = refs
 
 
 def candidate(path, record, row, faces, binding):
@@ -153,6 +228,7 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None):
                              counts=np.stack([b.sum((1, 2)) for b in changes], -1).tolist(),
                              selected=bool(previous.get("selection") and key == "portrait"),
                              preserved=bool(items[key]["preserve_selection"]), flags=flags))
+    compare_poses(images, drawings)
     filename.write_bytes(raster(images))
     return dict(id=row["id"], name=row["name"], dex=row["number"],
                 gen=int(row["id"].split("/")[0][3:]), file=filename.name, drawings=drawings)
