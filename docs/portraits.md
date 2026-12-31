@@ -48,6 +48,19 @@ python3 tools/portrait_gallery.py ../SpriteCollab ../gallery --before 529bee22
 Open `../gallery/index.html` in a browser. Add `--only gen1/0005-charmeleon`
 to build a smaller gallery. No temporary candidates are required.
 
+Use **Pixel checks** on saved drawings or proposals. Green marks show small
+transparent regions (up to 16 pixels). You can inspect fully enclosed gaps and
+gaps with only a diagonal path to the edge separately. Pink marks under **Cuts
+within one color** show where the mask splits a solid swatch. Aligned drawings
+use both palettes to distinguish swatches. A separately drawn shiny has its
+own checks. If just one palette has marks, the gallery shows it automatically.
+
+Open a marked portrait to zoom in without the marks. **Next detail** visits
+other marked areas. Click any enlarged view to see the whole drawing. Click
+again to enlarge that spot in all four views. Coordinates start at the upper
+left with x and y both zero. Many gaps are intentional. The checks leave the
+artwork untouched.
+
 ## Reviewing new drawings
 
 Use fresh output directories outside both repositories. These examples take

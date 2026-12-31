@@ -32,6 +32,57 @@ def raster(rows):
     return png_write(240, 40 * len(data), 6, 8, joined.tobytes())
 
 
+def small_regions(bits, limit=16):
+    """Keep complete four-connected regions up to the given size, including single pixels."""
+    result = np.zeros_like(bits)
+    remaining = set(np.flatnonzero(bits).tolist())
+    while remaining:
+        cells = [remaining.pop()]
+        for cell in cells:
+            # These regions are enclosed, so none can wrap through a frame edge.
+            for neighbor in (cell-40, cell-1, cell+1, cell+40):
+                if neighbor in remaining:
+                    cells.append(neighbor)
+                    remaining.remove(neighbor)
+        if len(cells) <= limit:
+            result.flat[cells] = True
+    return result
+
+
+def details(code, mask):
+    """Inspect the final cut itself. Edits can invalidate the proposal's flags.
+
+    Motion between expressions and the shiny palette help distinguish eye
+    highlights and tears from genuine openings. Never auto-fill an opening.
+    """
+    holes = small_regions(review.enclosed(~mask))
+    diagonal = holes & review.matte.flood(~mask, review.model.FRAME) if holes.any() else holes
+    # A cut through a solid color can leave half a gap painted. Require
+    # a shared side. Diagonal pairs are often deliberate dither.
+    split = np.zeros_like(mask)
+    for dy, dx in ((1, 0), (0, 1)):
+        a, b = np.s_[dy:, dx:], np.s_[:40-dy, :40-dx]
+        seam = (code[a] == code[b]) & (mask[a] != mask[b])
+        split[a] |= seam
+        split[b] |= seam
+    return {"tiny_gaps": holes & ~diagonal, "diagonal_gaps": diagonal, "flat_cuts": split}
+
+
+def detail_flags(pair, masks):
+    """Use paired swatches for aligned looks. Check a redrawn shiny independently."""
+    code = review.model.colors(pair)
+    independent = review.model.separate(pair)
+    if not independent:
+        joint = (code[0].astype(np.int64) << 24) | code[1]
+        code = (joint, joint)
+    regular = details(code[0], masks[0])
+    same = not independent and np.array_equal(masks[0], masks[1])
+    shiny = regular if same else details(code[1], masks[1])
+    # Sparse coordinates keep the offline gallery small.
+    return {key: [np.flatnonzero(plane[key]).tolist() for plane in (regular, shiny)]
+            for key in regular if regular[key].any() or shiny[key].any()}
+
+
 def candidate(path, record, row, faces, binding):
     """Read the actual Smeargle file and bind all six columns to its receipt."""
     data = path.read_bytes()
@@ -97,6 +148,7 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None):
         for name, bits in items[key].get("inspection", {}).items():
             flags[name] = [base64.b64encode(np.packbits(b).tobytes()).decode("ascii")
                            for b in review.unpack(bits)]
+        flags.update(detail_flags(images[-1][0], new_mask))
         drawings.append(dict(key=key, expression=f["expression"], female=key == "portrait-female",
                              counts=np.stack([b.sum((1, 2)) for b in changes], -1).tolist(),
                              selected=bool(previous.get("selection") and key == "portrait"),

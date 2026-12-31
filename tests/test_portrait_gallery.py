@@ -30,6 +30,30 @@ class Gallery(unittest.TestCase):
         with self.assertRaises(ValueError):
             gallery.raster(grid[:, :, :1])
 
+    def test_marks_separate_small_voids_from_diagonal_openings_and_the_edge(self):
+        ink = np.ones((40, 40), bool)
+        ink[3, 4] = ink[0, 15] = False
+        ink[22:26, 2:7] = False
+        ink[:3, 32] = ink[3, 33] = False
+        flags = gallery.details(np.arange(1600).reshape(40, 40), ink)
+        self.assertEqual(np.argwhere(flags["tiny_gaps"]).tolist(), [[3, 4]])
+        self.assertEqual(np.argwhere(flags["diagonal_gaps"]).tolist(), [[3, 33]])
+        self.assertFalse(flags["flat_cuts"].any())
+
+    def test_paired_color_prevents_a_false_seam_except_on_a_redrawn_shiny(self):
+        ink = np.ones((2, 40, 40), bool)
+        ink[:, 7, 4] = False
+        art = np.zeros((2, 40, 40, 4), np.uint8)
+        art[1, 7, 4, 1] = 233
+        flags = gallery.detail_flags(art, ink)
+        self.assertNotIn("flat_cuts", flags)
+        self.assertEqual(flags["tiny_gaps"], [[284], [284]])
+        with patch.object(review.model, "separate", return_value=True):
+            independent = gallery.detail_flags(art, ink)
+        self.assertEqual(independent["flat_cuts"], [[244, 283, 284, 285, 324], []])
+        ink[0] = True
+        self.assertEqual(gallery.detail_flags(art, ink)["tiny_gaps"], [[], [284]])
+
     def test_changed_candidate_is_rejected_before_reading_it(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, "changed.bin")
