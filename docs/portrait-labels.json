@@ -1,0 +1,1189 @@
+{
+  "version": 1,
+  "labels": {
+    "standard": {
+      "neutral": "Default face without an emotion selected.",
+      "happy": "A smile or a pleased reaction.",
+      "pain": "A wince or a reaction to being hurt.",
+      "angry": "An angry or hostile expression.",
+      "worried": "Unease, concern or apprehension.",
+      "sad": "A downcast or unhappy expression.",
+      "crying": "Open weeping or sobbing.",
+      "shouting": "A forceful yell.",
+      "teary-eyed": "Tears well up without open sobbing.",
+      "determined": "Resolve or concentration.",
+      "joyous": "Exuberant delight or laughter.",
+      "inspired": "Excitement or a sudden idea.",
+      "surprised": "A start or sudden reaction.",
+      "dizzy": "Disorientation or spinning eyes.",
+      "sigh": "A visible exhale of relief, frustration or weariness.",
+      "stunned": "Shock or a frozen reaction."
+    },
+    "expression": {
+      "affectionate": "Affection directed toward someone.",
+      "embarrassed": "A self-conscious or flustered reaction.",
+      "funny-face": "An exaggerated comic distortion of the face.",
+      "mischievous": "A sly look suggesting mischief.",
+      "playful": "A teasing or lighthearted expression.",
+      "smug": "A self-satisfied look.",
+      "unimpressed": "A flat or skeptical reaction."
+    },
+    "appearance": {
+      "ditto-face": "Simplified facial features resembling a Ditto imitation. Does not identify the character or imply other views exist.",
+      "disguised": "The subject takes on the appearance of something else."
+    },
+    "state": {
+      "powered-down": "The subject appears inactive with its usual powered features switched off.",
+      "powered-up": "Active energy markings or a visibly energized form.",
+      "extinguished": "A normally visible flame has gone out.",
+      "resting": "At rest, often with head down or eyes closed.",
+      "hiding": "The subject conceals itself behind a feature or object.",
+      "retracted": "A normally extended feature is pulled back.",
+      "unfurled": "A part opens, spreads or extends.",
+      "missing-part": "A normally visible component or accessory is absent.",
+      "color-change": "A change of body color within the same palette.",
+      "melting": "A normally solid feature is visibly melting.",
+      "flattened": "The subject appears compressed or squashed."
+    },
+    "face": {
+      "eyes-closed": "Eyes drawn shut. This alone does not establish a blink or sleep.",
+      "wink": "One eye deliberately closed while the other stays open.",
+      "glare": "A focused or confrontational stare.",
+      "wide-eyed": "Eyes unusually wide or round.",
+      "starry-eyed": "Star shapes in the eyes.",
+      "blush": "Patches of color on the cheeks.",
+      "tears": "Visible tears or wet eyes.",
+      "sweat": "A visible sweat drop.",
+      "drool": "Saliva at the mouth.",
+      "grin": "A broad or toothy smile.",
+      "open-mouth": "The mouth or beak is visibly open.",
+      "teeth-bared": "Exposed teeth in a grimace or snarl.",
+      "tongue-out": "Tongue extended or sticking out.",
+      "puffed-cheeks": "Cheeks inflated.",
+      "face-hidden": "The face or the eyes are obscured."
+    },
+    "pose": {
+      "pose": "A deliberate stance or gesture without a more specific action.",
+      "arms-crossed": "Arms folded in front.",
+      "raise-arms": "One or more arms, wings or paws held up.",
+      "holding": "Carries or presents something.",
+      "thumbs-up": "A raised thumb.",
+      "salute": "Hand or fin held at the brow.",
+      "curled-up": "Body drawn into a curl.",
+      "head-down": "Head bowed or chin lowered.",
+      "head-tilt": "Head tilted to one side.",
+      "look-up": "Head lifted or gaze directed upward.",
+      "upside-down": "The subject hangs or faces upside down."
+    },
+    "action": {
+      "sing": "Singing or musical performance.",
+      "howl": "A sustained upward call.",
+      "roar": "A forceful open-mouthed roar.",
+      "sound": "A vocalization without a more specific cue.",
+      "attack": "A striking or combat action.",
+      "shoot": "A blast or projectile released by the subject.",
+      "withdraw": "Body pulled into a shell, folded up or closed.",
+      "tumble": "Rolling or falling to one side.",
+      "wave": "A waving hand or limb.",
+      "sneeze": "A sudden nasal burst."
+    },
+    "view": {
+      "close-up": "A detail occupies most of the portrait.",
+      "other-head": "A secondary head or face takes focus.",
+      "front-view": "Face turned toward the viewer.",
+      "side-view": "Face or body in profile.",
+      "turned-away": "Back of the head or body facing the viewer.",
+      "turned": "A change of viewing angle without a more specific direction."
+    },
+    "effect": {
+      "shadowed": "Much of the subject is in deep shadow or silhouette.",
+      "dimmed": "The subject or a normally bright feature has faded.",
+      "glowing-eyes": "Light or a bright glint coming from the eyes.",
+      "glow": "Light emitted from the body or a nearby object.",
+      "sparkle": "A flash of reflected light or a star-shaped gleam.",
+      "electricity": "Electrical arcs or sparks.",
+      "flame": "A visible flame is a focus of the drawing.",
+      "smoke": "Visible smoke or a trail of fumes."
+    },
+    "detail": {
+      "music": "Musical notes drawn alongside the subject.",
+      "heart": "A visible heart shape.",
+      "flowers": "Flowers held or presented.",
+      "prop": "An object or accessory featured in the portrait."
+    }
+  },
+  "portraits": {
+    "gen1/0001-bulbasaur": {
+      "portrait-special-1": {"tags": ["eyes-closed", "head-down"], "note": "Head bowed with eyes shut"}
+    },
+    "gen1/0004-charmander": {
+      "portrait-special-0": {"tags": ["pain", "teeth-bared"], "note": "Winces with teeth bared"},
+      "portrait-special-1": {"tags": ["eyes-closed"], "note": "Eyes closed"},
+      "portrait-special-2": {"tags": ["arms-crossed", "angry"], "note": "Arms crossed and frowning"},
+      "portrait-special-3": {"tags": ["happy", "eyes-closed"], "note": "Smiles with eyes shut"}
+    },
+    "gen1/0006-charizard": {
+      "portrait-special-0": {"tags": ["happy", "eyes-closed"], "note": "Closed eyes and a slight smile"}
+    },
+    "gen1/0007-squirtle": {
+      "portrait-special-1": {"tags": ["eyes-closed"], "note": "Eyes closed"}
+    },
+    "gen1/0021-spearow": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0023-ekans": {
+      "portrait-special-1": {"tags": ["eyes-closed", "open-mouth"], "note": "Eyes closed"}
+    },
+    "gen1/0025-pikachu": {
+      "portrait-special-1": {"tags": ["happy", "eyes-closed"], "note": "Eyes shut and smiling"},
+      "portrait-special-2": {"tags": ["sad"], "note": "Drooping ears and frown"}
+    },
+    "gen1/0025-pikachu-libre": {
+      "portrait-special-0": {"tags": ["happy", "pose", "grin"], "note": "Grin with hands on hips"},
+      "portrait-special-1": {"tags": ["wink", "grin"], "note": "Winks with a grin"},
+      "portrait-special-2": {"tags": ["shouting", "raise-arms"], "note": "Shouts with paw raised"}
+    },
+    "gen1/0029-nidoran": {
+      "portrait-special-0": {"tags": ["glare"], "note": "Sideways glare"},
+      "portrait-special-1": {"tags": ["wink", "open-mouth"], "note": "Winks with mouth open"},
+      "portrait-special-2": {"tags": ["tongue-out", "eyes-closed"], "note": "Tongue out with eyes closed"}
+    },
+    "gen1/0031-nidoqueen": {
+      "portrait-special-0": {"tags": ["angry", "open-mouth"], "note": "Open mouth and narrowed eye"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0034-nidoking": {
+      "portrait-special-0": {"tags": ["angry", "open-mouth"], "note": "Leans forward with mouth open"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0038-ninetales": {
+      "portrait-special-0": {"tags": ["ditto-face"]},
+      "portrait-special-1": {"tags": ["front-view"], "note": "Turns toward viewer"},
+      "portrait-special-2": {"tags": ["glare"], "note": "Direct stare"}
+    },
+    "gen1/0039-jigglypuff": {
+      "portrait-special-0": {"tags": ["sing", "music", "eyes-closed"], "note": "Sings with a musical note"}
+    },
+    "gen1/0041-zubat": {
+      "portrait-special-0": {"tags": ["upside-down"], "note": "Hangs upside down"},
+      "portrait-special-1": {"tags": ["heart", "affectionate"], "note": "Heart above head"},
+      "portrait-special-2": {"tags": ["sweat", "worried"], "note": "Sweat drops"},
+      "portrait-special-3": {"tags": ["retracted"], "note": "Mouth shut with fangs out"}
+    },
+    "gen1/0052-meowth": {
+      "portrait-special-0": {"tags": ["happy", "open-mouth"], "note": "Points to itself and smiles"},
+      "portrait-special-1": {"tags": ["happy", "eyes-closed"], "note": "Eyes shut and smiling"},
+      "portrait-special-2": {"tags": ["angry", "glare"], "note": "Scowls"}
+    },
+    "gen1/0052-meowth-alola": {
+      "portrait-special-0": {"tags": ["surprised", "open-mouth"], "note": "Shrugs in disbelief"}
+    },
+    "gen1/0059-arcanine": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eyes shut"},
+      "portrait-special-1": {"tags": ["smug", "head-down", "grin"], "note": "Lowers head with a grin"}
+    },
+    "gen1/0060-poliwag": {
+      "portrait-special-0": {"tags": ["ditto-face"]}
+    },
+    "gen1/0078-rapidash-galar": {
+      "portrait-special-0": {"tags": ["glow"], "note": "Horn lights up"}
+    },
+    "gen1/0080-slowbro": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0081-magnemite": {
+      "portrait-special-0": {"tags": ["pain", "eyes-closed"], "note": "Eye squeezed shut"}
+    },
+    "gen1/0085-dodrio": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0090-shellder": {
+      "portrait-special-0": {"tags": ["withdraw"], "note": "Shell closes"},
+      "portrait-special-1": {"tags": ["tongue-out"], "note": "Tongue out"}
+    },
+    "gen1/0093-haunter": {
+      "portrait-special-0": {"tags": ["mischievous", "grin"], "note": "Reaches forward with a grin"},
+      "portrait-special-1": {"tags": ["tongue-out", "playful"], "note": "Leans in with tongue out"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0094-gengar": {
+      "portrait-special-0": {"tags": ["mischievous", "grin"], "note": "Lowers its head and grins"},
+      "portrait-special-1": {"tags": ["tongue-out", "grin"], "note": "Grins with tongue out"},
+      "portrait-special-2": {"tags": ["worried", "grin"], "note": "Slumped eyes and a strained grin"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0096-drowzee": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0098-krabby": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0101-electrode": {
+      "portrait-special-0": {"tags": ["funny-face", "puffed-cheeks"], "note": "Cheeks puffed out"},
+      "portrait-special-1": {"tags": ["sad", "dimmed"], "note": "Gray face and drooping eyes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0103-exeggutor-alola": {
+      "portrait-special-1": {"tags": ["other-head", "close-up"], "note": "Single head close-up"}
+    },
+    "gen1/0106-hitmonlee": {
+      "portrait-special-0": {"tags": ["smug", "grin", "pose"], "note": "Flexes with a grin"}
+    },
+    "gen1/0108-lickitung": {
+      "portrait-special-0": {"tags": ["retracted"], "note": "Tongue pulled in"}
+    },
+    "gen1/0109-koffing": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0112-rhydon": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0115-kangaskhan": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen1/0121-starmie-mega": {
+      "portrait-special-0": {"tags": ["pose"], "note": "Arms drawn to the sides"}
+    },
+    "gen1/0131-lapras-gigantamax": {
+      "portrait-special-1": {"tags": ["glow"], "note": "Pale blue glow"}
+    },
+    "gen1/0132-ditto": {
+      "portrait-special-0": {"tags": ["disguised", "prop"], "note": "Disguised as a chest"}
+    },
+    "gen1/0144-articuno-galar": {
+      "portrait-special-0": {"tags": ["glowing-eyes", "sparkle"], "note": "Eyes flash"},
+      "portrait-special-1": {"tags": ["sparkle"], "note": "Yellow flash"},
+      "portrait-special-2": {"tags": ["glare", "head-down"], "note": "Lowers head and glares"}
+    },
+    "gen1/0146-moltres-galar": {
+      "portrait-special-0": {"tags": ["glowing-eyes"], "note": "Blue glint in the eye"},
+      "portrait-special-2": {"tags": ["dimmed"], "note": "Eye and flame dim"},
+      "portrait-special-3": {"tags": [], "note": "Small change around the eye"}
+    },
+    "gen1/0147-dratini": {
+      "portrait-special-0": {"tags": ["glare"], "note": "Sideways glare"}
+    },
+    "gen1/0149-dragonite": {
+      "portrait-special-0": {"tags": [], "note": "Subtle change at the mouth"}
+    },
+    "gen1/0150-mewtwo": {
+      "portrait-special-0": {"tags": ["glowing-eyes"], "note": "Blue eye glow"}
+    },
+    "gen1/0150-mewtwo-mega-y": {
+      "portrait-special-0": {"tags": ["glowing-eyes", "glow"], "note": "Glowing hand and eyes"}
+    },
+    "gen2/0152-chikorita": {
+      "portrait-special-0": {"tags": ["resting", "eyes-closed", "head-down"], "note": "Head down on forelegs"},
+      "portrait-special-1": {"tags": ["happy", "eyes-closed"], "note": "Eyes shut and smiling"}
+    },
+    "gen2/0155-cyndaquil": {
+      "portrait-special-1": {"tags": ["eyes-closed", "look-up"], "note": "Eyes closed and head raised"},
+      "portrait-special-2": {"tags": ["eyes-closed", "head-down"], "note": "Eyes shut and head lowered"}
+    },
+    "gen2/0157-typhlosion-hisui": {
+      "portrait-special-1": {"tags": ["flame"], "note": "Neck flames appear"}
+    },
+    "gen2/0158-totodile": {
+      "portrait-special-1": {"tags": ["eyes-closed"], "note": "Eyes closed"}
+    },
+    "gen2/0161-sentret": {
+      "portrait-special-1": {"tags": ["sad"], "note": "Frowns with one ear down"},
+      "portrait-special-2": {"tags": ["grin"], "note": "Toothy grin"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0162-furret": {
+      "portrait-special-1": {"tags": ["happy"], "note": "Leans forward with bright eyes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0173-cleffa": {
+      "portrait-special-2": {"tags": ["ditto-face"]}
+    },
+    "gen2/0180-flaaffy": {
+      "portrait-special-0": {"tags": ["eyes-closed", "look-up"], "note": "Eyes shut and head tilted up"}
+    },
+    "gen2/0182-bellossom": {
+      "portrait-special-0": {"tags": ["happy"], "note": "Small smile"}
+    },
+    "gen2/0187-hoppip": {
+      "portrait-special-0": {"tags": ["happy", "grin"], "note": "Straightens its smile"}
+    },
+    "gen2/0191-sunkern": {
+      "portrait-special-1": {"tags": ["joyous", "sparkle", "open-mouth"], "note": "Sparkles and open mouth"}
+    },
+    "gen2/0194-wooper": {
+      "portrait-special-0": {"tags": ["happy", "eyes-closed"], "note": "Closed-eye smile"}
+    },
+    "gen2/0196-espeon": {
+      "portrait-special-0": {"tags": ["surprised", "wide-eyed", "open-mouth"], "note": "Round eyes and open mouth"}
+    },
+    "gen2/0199-slowking-galar": {
+      "portrait-special-0": {"tags": ["mischievous", "grin"], "note": "Hand raised under a toothy grin"}
+    },
+    "gen2/0203-girafarig": {
+      "portrait-special-0": {"tags": ["other-head", "close-up"], "note": "Tail head close-up"},
+      "portrait-special-1": {"tags": ["other-head", "close-up"], "note": "Tail head close-up"}
+    },
+    "gen2/0211-qwilfish-hisui": {
+      "portrait-special-0": {"tags": ["angry", "glare"], "note": "Glare with spines spread"}
+    },
+    "gen2/0214-heracross": {
+      "portrait-special-1": {"tags": ["teary-eyed", "eyes-closed"], "note": "Eyes shut with droplets on cheek"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0216-teddiursa": {
+      "portrait-special-0": {"tags": ["worried"], "note": "Paws to mouth"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0217-ursaring": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0222-corsola": {
+      "portrait-special-0": {"tags": ["crying", "tears", "open-mouth"], "note": "Tears and open mouth"},
+      "portrait-special-1": {"tags": ["heart", "affectionate"], "note": "Heart and smile"}
+    },
+    "gen2/0222-corsola-galar": {
+      "portrait-special-0": {"tags": ["missing-part"], "note": "Branches gone"}
+    },
+    "gen2/0229-houndoom": {
+      "portrait-special-0": {"tags": ["happy", "eyes-closed"], "note": "Eyes shut and smiling"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0232-donphan": {
+      "portrait-special-0": {"tags": ["sound", "look-up"], "note": "Trumpeting with trunk raised"},
+      "portrait-special-1": {"tags": ["withdraw", "curled-up"], "note": "Rolled up"},
+      "portrait-special-3": {"tags": [], "note": "Small change around the eye"}
+    },
+    "gen2/0235-smeargle": {
+      "portrait-special-0": {"tags": ["raise-arms"], "note": "Raises a paw"}
+    },
+    "gen2/0236-tyrogue": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0241-miltank": {
+      "portrait-special-0": {"tags": ["close-up", "funny-face"], "note": "Close-up of the udder"}
+    },
+    "gen2/0246-larvitar": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0249-lugia": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0250-ho-oh": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen2/0251-celebi": {
+      "portrait-special-0": {"tags": ["blush", "happy"], "note": "Blush and spread arms"},
+      "portrait-special-1": {"tags": ["color-change"], "note": "Eyes go black"}
+    },
+    "gen3/0252-treecko": {
+      "portrait-special-1": {"tags": ["happy", "eyes-closed"], "note": "Closed-eye smile"}
+    },
+    "gen3/0255-torchic": {
+      "portrait-special-1": {"tags": ["joyous", "eyes-closed"], "note": "Laughing with eyes shut"}
+    },
+    "gen3/0258-mudkip": {
+      "portrait-special-1": {"tags": ["eyes-closed"], "note": "Eyes shut"}
+    },
+    "gen3/0261-poochyena": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0262-mightyena": {
+      "portrait-special-0": {"tags": ["howl", "look-up"], "note": "Howls"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0266-silcoon": {
+      "portrait-special-0": {"tags": ["retracted"], "note": "Spikes retracted"}
+    },
+    "gen3/0267-beautifly": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eye shut"}
+    },
+    "gen3/0271-lombre": {
+      "portrait-special-0": {"tags": ["sad", "head-down"], "note": "Head bowed and lips jutting forward"}
+    },
+    "gen3/0273-seedot": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eye shut"}
+    },
+    "gen3/0275-shiftry": {
+      "portrait-special-0": {"tags": ["open-mouth"], "note": "Mouth open under the long nose"}
+    },
+    "gen3/0281-kirlia": {
+      "portrait-special-0": {"tags": ["eyes-closed", "look-up"], "note": "Head tilted up with eyes shut"},
+      "portrait-special-1": {"tags": ["determined", "pose"], "note": "Hands on hips"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0286-breloom": {
+      "portrait-special-1": {"tags": ["sound", "open-mouth"], "note": "Mouth open in a call"},
+      "portrait-special-2": {"tags": ["eyes-closed", "head-down"], "note": "Head bowed and eye shut"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0289-slaking": {
+      "portrait-special-0": {"tags": ["happy", "grin", "eyes-closed"], "note": "Broad smile with eyes closed"}
+    },
+    "gen3/0300-skitty": {
+      "portrait-special-1": {"tags": ["happy", "eyes-closed"], "note": "Closed-eye smile"}
+    },
+    "gen3/0306-aggron": {
+      "portrait-special-0": {"tags": ["teeth-bared", "raise-arms"], "note": "Raises a claw with teeth bared"}
+    },
+    "gen3/0315-roselia": {
+      "portrait-special-0": {"tags": ["smug"], "note": "Half-lidded smile"}
+    },
+    "gen3/0320-wailmer": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0334-altaria": {
+      "portrait-special-0": {"tags": ["ditto-face"]}
+    },
+    "gen3/0334-altaria-mega": {
+      "portrait-special-0": {"tags": ["ditto-face"]}
+    },
+    "gen3/0340-whiscash": {
+      "portrait-special-1": {"tags": ["surprised", "wide-eyed", "open-mouth"], "note": "Wide eyes and open mouth"},
+      "portrait-special-2": {"tags": ["surprised", "open-mouth"], "note": "Looks to the side with mouth open"}
+    },
+    "gen3/0342-crawdaunt": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0352-kecleon": {
+      "portrait-special-0": {"tags": ["color-change"], "note": "Color changes"}
+    },
+    "gen3/0353-shuppet": {
+      "portrait-special-0": {"tags": ["tongue-out", "playful"], "note": "Tongue out"}
+    },
+    "gen3/0356-dusclops": {
+      "portrait-special-0": {"tags": [], "note": "A small mark crosses the eye"}
+    },
+    "gen3/0358-chimecho": {
+      "portrait-special-0": {"tags": ["sing", "music"], "note": "Musical notes"},
+      "portrait-special-1": {"tags": ["tongue-out", "blush"], "note": "Tongue out"},
+      "portrait-special-2": {"tags": ["happy", "open-mouth"], "note": "Open smile"},
+      "portrait-special-3": {"tags": ["tongue-out"], "note": "Tongue out"}
+    },
+    "gen3/0359-absol-mega": {
+      "portrait-special-0": {"tags": ["determined", "look-up"], "note": "Chin up and eyes narrowed"}
+    },
+    "gen3/0361-snorunt": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0363-spheal": {
+      "portrait-special-0": {"tags": ["joyous", "eyes-closed"], "note": "Laughs with flippers up"}
+    },
+    "gen3/0375-metang": {
+      "portrait-special-3": {"tags": ["raise-arms"], "note": "Arm raised with a yellow streak"}
+    },
+    "gen3/0377-regirock": {
+      "portrait-special-2": {"tags": ["head-tilt"], "note": "Head tilted"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0378-regice": {
+      "portrait-special-1": {"tags": [], "note": "Slight change in face pattern"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0379-registeel": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0383-groudon": {
+      "portrait-special-1": {"tags": ["eyes-closed"], "note": "Eye shut"}
+    },
+    "gen3/0385-jirachi": {
+      "portrait-special-0": {"tags": ["eyes-closed", "head-down"], "note": "Bows its head with eyes shut"},
+      "portrait-special-1": {"tags": ["unimpressed"], "note": "Half-lidded stare"}
+    },
+    "gen3/0386-deoxys": {
+      "portrait-special-1": {"tags": ["shadowed", "glowing-eyes"], "note": "Shadow with glowing eyes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0715-deoxys-attack": {
+      "portrait-special-1": {"tags": ["shadowed", "glowing-eyes"], "note": "Shadow with glowing eyes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0716-deoxys-defense": {
+      "portrait-special-1": {"tags": ["shadowed", "glowing-eyes"], "note": "Shadow with glowing eyes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen3/0717-deoxys-speed": {
+      "portrait-special-1": {"tags": ["shadowed", "glowing-eyes"], "note": "Shadow with glowing eyes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0391-monferno": {
+      "portrait-special-1": {"tags": ["worried", "wide-eyed", "grin"], "note": "Bright round eyes and tense grin"}
+    },
+    "gen4/0396-starly": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0397-staravia": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0398-staraptor": {
+      "portrait-special-0": {"tags": ["side-view"], "note": "Head lifted to the side"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0405-luxray": {
+      "portrait-special-0": {"tags": ["glowing-eyes"], "note": "Glowing eyes"},
+      "portrait-special-3": {"tags": ["shadowed", "glowing-eyes"], "note": "Glowing eyes and dark face"}
+    },
+    "gen4/0406-budew": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eyes closed"}
+    },
+    "gen4/0407-roserade": {
+      "portrait-special-0": {"tags": ["side-view"], "note": "Turns to the side"},
+      "portrait-special-2": {"tags": ["color-change"], "note": "Eyes turn solid yellow"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0416-vespiquen": {
+      "portrait-special-0": {"tags": ["side-view"], "note": "Side view"},
+      "portrait-special-1": {"tags": ["raise-arms"], "note": "Arms spread"},
+      "portrait-special-2": {"tags": ["heart", "affectionate"], "note": "Hands form a heart"},
+      "portrait-special-3": {"tags": ["raise-arms"], "note": "Arms spread"}
+    },
+    "gen4/0419-floatzel": {
+      "portrait-special-1": {"tags": ["smug", "look-up", "grin"], "note": "Chin lifted with a grin"}
+    },
+    "gen4/0425-drifloon": {
+      "portrait-special-0": {"tags": [], "note": "A line across the mouth"},
+      "portrait-special-1": {"tags": [], "note": "Mouth changes shape"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0430-honchkrow": {
+      "portrait-special-0": {"tags": ["sound", "look-up"], "note": "Beak raised in a call"},
+      "portrait-special-1": {"tags": ["face-hidden", "head-down"], "note": "Hat pulled over eyes"},
+      "portrait-special-2": {"tags": ["glare", "look-up"], "note": "Chin up and eye narrowed"},
+      "portrait-special-3": {"tags": ["face-hidden"], "note": "Covers face with wing"}
+    },
+    "gen4/0431-glameow": {
+      "portrait-special-1": {"tags": ["eyes-closed"], "note": "Eyes shut"}
+    },
+    "gen4/0432-purugly": {
+      "portrait-special-0": {"tags": ["angry", "head-down"], "note": "Lowers head with teeth bared"}
+    },
+    "gen4/0433-chingling": {
+      "portrait-special-0": {"tags": ["happy", "open-mouth"], "note": "Big open smile"}
+    },
+    "gen4/0435-skuntank": {
+      "portrait-special-0": {"tags": ["tongue-out"], "note": "Tongue out"}
+    },
+    "gen4/0436-bronzor": {
+      "portrait-special-0": {"tags": ["turned"], "note": "Face at a different angle"},
+      "portrait-special-1": {"tags": ["turned-away"], "note": "Reverse side"}
+    },
+    "gen4/0443-gible": {
+      "portrait-special-0": {"tags": ["tongue-out", "open-mouth"], "note": "Tongue out"},
+      "portrait-special-2": {"tags": ["tongue-out"], "note": "Tongue out"}
+    },
+    "gen4/0445-garchomp": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0446-munchlax": {
+      "portrait-special-2": {"tags": ["wide-eyed", "drool", "open-mouth"], "note": "Wide eyes and drool"}
+    },
+    "gen4/0447-riolu": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0448-lucario": {
+      "portrait-special-0": {"tags": ["blush", "eyes-closed"], "note": "Cheek blush"},
+      "portrait-special-1": {"tags": ["howl", "look-up"], "note": "Howls"}
+    },
+    "gen4/0448-lucario-mega": {
+      "portrait-special-0": {"tags": ["angry", "teeth-bared"], "note": "Snarls over one shoulder"}
+    },
+    "gen4/0450-hippowdon": {
+      "portrait-special-0": {"tags": ["hiding"], "note": "Submerged in sand"},
+      "portrait-special-2": {"tags": ["retracted"], "note": "Mouth closed"}
+    },
+    "gen4/0461-weavile": {
+      "portrait-special-0": {"tags": ["pose"], "note": "Raises a claw to its face"},
+      "portrait-special-1": {"tags": ["mischievous", "grin"], "note": "Raised claw and grin"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0463-lickilicky": {
+      "portrait-special-0": {"tags": ["retracted"], "note": "Tongue pulled in"}
+    },
+    "gen4/0468-togekiss": {
+      "portrait-special-0": {"tags": ["angry", "open-mouth"], "note": "Eyes narrowed and mouth open"}
+    },
+    "gen4/0471-glaceon": {
+      "portrait-special-0": {"tags": ["eyes-closed", "look-up"], "note": "Eyes shut and chin up"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0474-porygon-z": {
+      "portrait-special-0": {"tags": ["ditto-face"]}
+    },
+    "gen4/0483-dialga": {
+      "portrait-special-2": {"tags": ["shadowed", "glow"], "note": "Blue outlines and dark shadows"},
+      "portrait-special-3": {"tags": [], "note": "Small change around the eye"}
+    },
+    "gen4/0487-giratina": {
+      "portrait-special-0": {"tags": ["shadowed", "glowing-eyes"], "note": "Shadowed face with two red eyes"},
+      "portrait-special-1": {"tags": ["shadowed", "glowing-eyes", "grin"], "note": "Shadowed face with a glowing grin"},
+      "portrait-special-2": {"tags": ["shadowed", "glowing-eyes", "grin", "head-down"], "note": "Shadowed face tilts down with a glowing grin"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen4/0488-cresselia": {
+      "portrait-special-0": {"tags": ["turned-away"], "note": "Head turned away"}
+    },
+    "gen4/0491-darkrai": {
+      "portrait-special-0": {"tags": ["arms-crossed"], "note": "Arms folded"},
+      "portrait-special-1": {"tags": ["glowing-eyes", "sparkle"], "note": "Eye flashes"},
+      "portrait-special-2": {"tags": ["face-hidden"], "note": "Face partly hidden"},
+      "portrait-special-3": {"tags": ["face-hidden"], "note": "Face hidden behind collar"}
+    },
+    "gen4/0491-darkrai-mega": {
+      "portrait-special-0": {"tags": ["glow", "close-up"], "note": "Pink energy flares"}
+    },
+    "gen4/0492-shaymin": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eyes closed"}
+    },
+    "gen4/0719-wormadam-trash-cloak": {
+      "portrait-special-1": {"tags": ["head-tilt"], "note": "Head tilted"}
+    },
+    "gen4/0731-shaymin-sky": {
+      "portrait-special-0": {"tags": ["wink"], "note": "Wink"},
+      "portrait-special-1": {"tags": ["eyes-closed", "head-down"], "note": "Eyes shut"}
+    },
+    "gen5/0494-victini": {
+      "portrait-special-0": {"tags": ["joyous", "pose"], "note": "Bright eyes and victory sign"}
+    },
+    "gen5/0496-servine": {
+      "portrait-special-0": {"tags": ["blush", "look-up"], "note": "Blush and lifted chin"}
+    },
+    "gen5/0497-serperior": {
+      "portrait-special-0": {"tags": ["blush", "look-up"], "note": "Blush and lifted chin"}
+    },
+    "gen5/0505-watchog": {
+      "portrait-special-0": {"tags": ["blush", "look-up"], "note": "Blush and lifted chin"},
+      "portrait-special-1": {"tags": ["joyous", "open-mouth"], "note": "Mouth open with dark patches over eyes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0508-stoutland": {
+      "portrait-special-0": {"tags": ["funny-face", "face-hidden"], "note": "Fur lifted over face"},
+      "portrait-special-1": {"tags": ["head-tilt"], "note": "Head tilted"}
+    },
+    "gen5/0513-pansear": {
+      "portrait-special-0": {"tags": ["smug", "grin"], "note": "Sideways grin"}
+    },
+    "gen5/0516-simipour": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0517-munna": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eye shut"}
+    },
+    "gen5/0518-musharna": {
+      "portrait-special-0": {"tags": ["resting", "curled-up"], "note": "Curled up"}
+    },
+    "gen5/0530-excadrill": {
+      "portrait-special-0": {"tags": ["withdraw"], "note": "Drills folded together"}
+    },
+    "gen5/0531-audino-mega": {
+      "portrait-special-0": {"tags": ["blush", "happy"], "note": "Blushing smile"},
+      "portrait-special-1": {"tags": ["resting"], "note": "Hand raised with eyes hidden"}
+    },
+    "gen5/0551-sandile": {
+      "portrait-special-0": {"tags": ["look-up"], "note": "Head tilted up"},
+      "portrait-special-2": {"tags": ["teary-eyed", "tears"], "note": "Watery eye"}
+    },
+    "gen5/0553-krookodile": {
+      "portrait-special-0": {"tags": ["roar", "look-up"], "note": "Roars upward"}
+    },
+    "gen5/0557-dwebble": {
+      "portrait-special-0": {"tags": ["hiding"], "note": "Peeks out of its shell"},
+      "portrait-special-1": {"tags": ["missing-part"], "note": "Rock removed"}
+    },
+    "gen5/0560-scrafty": {
+      "portrait-special-0": {"tags": ["mischievous", "grin"], "note": "Toothy grin"},
+      "portrait-special-2": {"tags": ["worried", "wide-eyed"], "note": "Wide eyes and mouth ajar"}
+    },
+    "gen5/0563-cofagrigus": {
+      "portrait-special-0": {"tags": ["unfurled"], "note": "Face projects out of the coffin"},
+      "portrait-special-1": {"tags": ["grin"], "note": "Broad grin with bright teeth"},
+      "portrait-special-2": {"tags": ["glowing-eyes", "close-up", "grin"], "note": "Glowing eyes in close-up"},
+      "portrait-special-3": {"tags": ["withdraw"], "note": "Face disappears"}
+    },
+    "gen5/0568-trubbish": {
+      "portrait-special-0": {"tags": ["ditto-face"]},
+      "portrait-special-2": {"tags": ["starry-eyed", "sparkle"], "note": "Starry eyes"},
+      "portrait-special-3": {"tags": ["starry-eyed", "sparkle"], "note": "Starry eyes"}
+    },
+    "gen5/0570-zorua": {
+      "portrait-special-0": {"tags": ["worried", "sweat"], "note": "Sweat drop and averted gaze"}
+    },
+    "gen5/0578-duosion": {
+      "portrait-special-0": {"tags": ["worried", "sweat"], "note": "Flushed with bubbles around the head"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0580-ducklett": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0582-vanillite": {
+      "portrait-special-3": {"tags": ["missing-part"], "note": "Snow cap gone"}
+    },
+    "gen5/0583-vanillish": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0589-escavalier": {
+      "portrait-special-2": {"tags": ["surprised"], "note": "Startled with an exclamation mark"}
+    },
+    "gen5/0593-jellicent": {
+      "portrait-special-0": {"tags": ["funny-face", "flattened"], "note": "Squashed flat"}
+    },
+    "gen5/0597-ferroseed": {
+      "portrait-special-0": {"tags": ["retracted"], "note": "Spikes withdrawn"}
+    },
+    "gen5/0598-ferrothorn": {
+      "portrait-special-0": {"tags": ["withdraw"], "note": "Curls up behind spikes"},
+      "portrait-special-1": {"tags": ["withdraw"], "note": "Curls up behind spikes"},
+      "portrait-special-2": {"tags": ["unfurled"], "note": "Vines outstretched"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0605-elgyem": {
+      "portrait-special-1": {"tags": ["glow"], "note": "Fingers light up"}
+    },
+    "gen5/0606-beheeyem": {
+      "portrait-special-1": {"tags": ["glow"], "note": "Fingers light up"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0607-litwick": {
+      "portrait-special-0": {"tags": ["dimmed"], "note": "Face and flame dim"},
+      "portrait-special-2": {"tags": ["extinguished", "head-down"], "note": "Flame out and head lowered"}
+    },
+    "gen5/0609-chandelure": {
+      "portrait-special-0": {"tags": ["glow"], "note": "Bright yellow light"},
+      "portrait-special-1": {"tags": ["shoot", "flame"], "note": "Blasts a purple flame"},
+      "portrait-special-2": {"tags": ["extinguished", "head-down"], "note": "Flames out with head lowered"},
+      "portrait-special-3": {"tags": ["extinguished", "smoke"], "note": "Flames out with smoke"}
+    },
+    "gen5/0610-axew": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0617-accelgor": {
+      "portrait-special-2": {"tags": ["grin"], "note": "Grinning under the hood"}
+    },
+    "gen5/0631-heatmor": {
+      "portrait-special-0": {"tags": ["flame"], "note": "Flame visible in front of the snout"}
+    },
+    "gen5/0633-deino": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0638-cobalion": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eyes shut"}
+    },
+    "gen5/0644-zekrom": {
+      "portrait-special-0": {"tags": ["glowing-eyes"], "note": "Red eye gleam"}
+    },
+    "gen5/0648-meloetta": {
+      "portrait-special-1": {"tags": ["sing", "music", "eyes-closed"], "note": "Sings with musical notes"}
+    },
+    "gen5/0741-tornadus-therian": {
+      "portrait-special-0": {"tags": ["turned"], "note": "Another angle on the face"}
+    },
+    "gen5/0743-kyurem-white": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0744-kyurem-black": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen5/0746-meloetta-pirouette": {
+      "portrait-special-1": {"tags": ["sing", "music", "eyes-closed"], "note": "Sings with musical notes"}
+    },
+    "gen6/0653-fennekin": {
+      "portrait-special-0": {"tags": ["holding", "prop"], "note": "Carries a stick in its mouth"},
+      "portrait-special-3": {"tags": ["happy", "grin"], "note": "Eyes narrowed in a grin"}
+    },
+    "gen6/0654-braixen": {
+      "portrait-special-0": {"tags": ["pose", "sparkle"], "note": "Poses with a sparkle"},
+      "portrait-special-1": {"tags": ["flame"], "note": "Flame raised near face"},
+      "portrait-special-2": {"tags": ["smug"], "note": "Sideways smirk"}
+    },
+    "gen6/0655-delphox": {
+      "portrait-special-2": {"tags": ["holding", "flame"], "note": "Holds a flaming wand"}
+    },
+    "gen6/0656-froakie": {
+      "portrait-special-0": {"tags": ["funny-face", "face-hidden"], "note": "Foam covers face"}
+    },
+    "gen6/0658-greninja": {
+      "portrait-special-0": {"tags": ["funny-face", "tongue-out"], "note": "Tongue stretched over face"},
+      "portrait-special-1": {"tags": ["missing-part"], "note": "Tongue scarf removed"}
+    },
+    "gen6/0675-pangoro": {
+      "portrait-special-0": {"tags": ["pose"], "note": "Paws raised to its mouth"}
+    },
+    "gen6/0676-furfrou": {
+      "portrait-special-3": {"tags": [], "note": "Eye obscured by fur"}
+    },
+    "gen6/0679-honedge": {
+      "portrait-special-0": {"tags": ["sparkle"], "note": "Blade glints"},
+      "portrait-special-1": {"tags": ["unfurled"], "note": "Sheath moves"}
+    },
+    "gen6/0683-aromatisse": {
+      "portrait-special-0": {"tags": ["wink", "affectionate"], "note": "Winks and leans forward"}
+    },
+    "gen6/0684-swirlix": {
+      "portrait-special-0": {"tags": ["wink", "heart", "affectionate"], "note": "Wink and a heart"}
+    },
+    "gen6/0689-barbaracle": {
+      "portrait-special-0": {"tags": ["other-head", "close-up"], "note": "Hand head in close-up"},
+      "portrait-special-1": {"tags": ["other-head", "close-up"], "note": "Hand head close-up"}
+    },
+    "gen6/0695-heliolisk": {
+      "portrait-special-0": {"tags": ["unfurled"], "note": "Frill unfurls"}
+    },
+    "gen6/0697-tyrantrum": {
+      "portrait-special-0": {"tags": ["roar", "open-mouth"], "note": "Open-jawed roar"}
+    },
+    "gen6/0700-sylveon": {
+      "portrait-special-0": {"tags": ["heart", "affectionate"], "note": "Heart above head"},
+      "portrait-special-1": {"tags": ["wink"], "note": "Wink"},
+      "portrait-special-2": {"tags": ["angry"], "note": "Narrows eyes and raises a feeler"}
+    },
+    "gen6/0701-hawlucha": {
+      "portrait-special-0": {"tags": ["look-up", "close-up"], "note": "Tips head far back"},
+      "portrait-special-1": {"tags": ["pose"], "note": "Raises a wing"},
+      "portrait-special-2": {"tags": ["pose"], "note": "Wing raised across face"}
+    },
+    "gen6/0705-sliggoo": {
+      "portrait-special-3": {"tags": ["worried"], "note": "Uneasy frown"}
+    },
+    "gen6/0713-avalugg-hisui": {
+      "portrait-special-1": {"tags": [], "note": "Subtle change at the jaw"}
+    },
+    "gen6/0715-noivern": {
+      "portrait-special-0": {"tags": ["angry", "open-mouth"], "note": "Mouth open and brow lowered"}
+    },
+    "gen6/0717-yveltal": {
+      "portrait-special-0": {"tags": ["front-view"], "note": "Turns toward viewer"},
+      "portrait-special-1": {"tags": ["shoot", "open-mouth"], "note": "Bright burst by open mouth"},
+      "portrait-special-2": {"tags": ["withdraw"], "note": "Cocoon form"},
+      "portrait-special-3": {"tags": ["shadowed", "glowing-eyes"], "note": "Dark silhouette with blue eye"}
+    },
+    "gen6/0718-zygarde-10": {
+      "portrait-special-0": {"tags": ["look-up"], "note": "Head lifted"}
+    },
+    "gen7/0722-rowlet": {
+      "portrait-special-0": {"tags": ["funny-face", "head-tilt"], "note": "Head rotated a quarter turn"}
+    },
+    "gen7/0724-decidueye": {
+      "portrait-special-0": {"tags": ["hiding"], "note": "Hood pulled over face"},
+      "portrait-special-1": {"tags": ["attack", "pose"], "note": "Draws a bow"},
+      "portrait-special-2": {"tags": ["hiding", "face-hidden"], "note": "Hides behind feathers"}
+    },
+    "gen7/0725-litten": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen7/0727-incineroar": {
+      "portrait-special-0": {"tags": ["roar", "teeth-bared"], "note": "Wide toothy roar"}
+    },
+    "gen7/0728-popplio": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen7/0729-brionne": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen7/0730-primarina": {
+      "portrait-special-1": {"tags": ["sing", "look-up"], "note": "Sings with head tilted up"}
+    },
+    "gen7/0735-gumshoos": {
+      "portrait-special-0": {"tags": ["shouting", "raise-arms"], "note": "Raises an arm and shouts"}
+    },
+    "gen7/0741-oricorio-sensu": {
+      "portrait-special-0": {"tags": ["holding", "prop"], "note": "Fan to face"}
+    },
+    "gen7/0744-rockruff": {
+      "portrait-special-0": {"tags": ["happy", "eyes-closed", "tongue-out"], "note": "Tongue out and eyes closed"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen7/0745-lycanroc-midnight": {
+      "portrait-special-0": {"tags": ["angry", "teeth-bared"], "note": "Bared teeth and raised paw"},
+      "portrait-special-1": {"tags": ["howl", "look-up"], "note": "Howls"}
+    },
+    "gen7/0746-wishiwashi": {
+      "portrait-special-0": {"tags": ["sparkle"], "note": "Eye sparkles"}
+    },
+    "gen7/0747-mareanie": {
+      "portrait-special-0": {"tags": ["hiding", "face-hidden"], "note": "Tentacles cover face"}
+    },
+    "gen7/0756-shiinotic": {
+      "portrait-special-0": {"tags": ["hiding", "face-hidden"], "note": "Cap lowered over face"},
+      "portrait-special-2": {"tags": ["glow"], "note": "Bright yellow glow"}
+    },
+    "gen7/0757-salandit": {
+      "portrait-special-0": {"tags": ["resting", "curled-up", "eyes-closed"], "note": "Curled up with eyes shut"}
+    },
+    "gen7/0758-salazzle": {
+      "portrait-special-2": {"tags": ["glowing-eyes", "sparkle"], "note": "Pink glint along the face"}
+    },
+    "gen7/0760-bewear": {
+      "portrait-special-1": {"tags": ["funny-face", "head-tilt"], "note": "Head turned sideways"}
+    },
+    "gen7/0763-tsareena": {
+      "portrait-special-0": {"tags": ["turned"], "note": "Turns away"}
+    },
+    "gen7/0764-comfey": {
+      "portrait-special-0": {"tags": ["eyes-closed"], "note": "Eye shut"},
+      "portrait-special-1": {"tags": ["blush", "happy", "open-mouth"], "note": "Blushing with mouth open"}
+    },
+    "gen7/0771-pyukumuku": {
+      "portrait-special-0": {"tags": ["thumbs-up"], "note": "Thumbs up"},
+      "portrait-special-1": {"tags": ["wave"], "note": "Waves"}
+    },
+    "gen7/0772-type-null": {
+      "portrait-special-0": {"tags": ["front-view"], "note": "Mask faces the viewer"},
+      "portrait-special-2": {"tags": ["front-view"], "note": "Mask facing forward"}
+    },
+    "gen7/0776-turtonator": {
+      "portrait-special-0": {"tags": ["turned-away"], "note": "Turns its back"}
+    },
+    "gen7/0777-togedemaru": {
+      "portrait-special-0": {"tags": ["tumble"], "note": "Rolls to one side"},
+      "portrait-special-1": {"tags": ["joyous", "eyes-closed"], "note": "Laughs with eyes shut"},
+      "portrait-special-2": {"tags": ["resting", "eyes-closed"], "note": "Eyes shut and paws to face"}
+    },
+    "gen7/0778-mimikyu": {
+      "portrait-special-0": {"tags": ["glowing-eyes", "sparkle"], "note": "Eyes sparkle under cloth"},
+      "portrait-special-3": {"tags": ["close-up"], "note": "Costume head close-up"}
+    },
+    "gen7/0779-bruxish": {
+      "portrait-special-0": {"tags": ["grin", "sparkle"], "note": "Wide grin"},
+      "portrait-special-1": {"tags": ["grin"], "note": "Wide grin"}
+    },
+    "gen7/0785-tapu-koko": {
+      "portrait-special-0": {"tags": ["withdraw"], "note": "Shell closes"}
+    },
+    "gen7/0792-lunala": {
+      "portrait-special-0": {"tags": ["front-view"], "note": "Front view"}
+    },
+    "gen7/0795-pheromosa": {
+      "portrait-special-0": {"tags": ["surprised", "look-up"], "note": "Startled upward glance"},
+      "portrait-special-1": {"tags": ["turned"], "note": "Turns chin to the side"},
+      "portrait-special-2": {"tags": ["tongue-out"], "note": "Tongue out"}
+    },
+    "gen7/0800-necrozma-dawn-wings": {
+      "portrait-special-0": {"tags": ["close-up"], "note": "Close-up from a different angle"}
+    },
+    "gen7/0801-magearna": {
+      "portrait-special-0": {"tags": ["powered-down"], "note": "Powered down"},
+      "portrait-special-1": {"tags": ["holding", "flowers"], "note": "Offers flowers"}
+    },
+    "gen7/0801-magearna-original": {
+      "portrait-special-0": {"tags": ["powered-down"], "note": "Powered down"},
+      "portrait-special-1": {"tags": ["holding", "flowers"], "note": "Offers flowers"}
+    },
+    "gen7/0802-marshadow": {
+      "portrait-special-0": {"tags": ["powered-up", "flame"], "note": "Head flames change color"}
+    },
+    "gen7/0805-stakataka": {
+      "portrait-special-0": {"tags": ["hiding"], "note": "Eye hidden in a wall of blocks"},
+      "portrait-special-1": {"tags": ["glowing-eyes"], "note": "Eye turns red"},
+      "portrait-special-2": {"tags": ["close-up"], "note": "One block in isolation"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen7/0807-zeraora": {
+      "portrait-special-0": {"tags": ["electricity", "attack"], "note": "Surrounded by electric arcs"}
+    },
+    "gen7/0808-meltan": {
+      "portrait-special-0": {"tags": ["missing-part"], "note": "Nut with an empty center"},
+      "portrait-special-1": {"tags": ["missing-part"], "note": "Nut removed"}
+    },
+    "gen7/0809-melmetal": {
+      "portrait-special-0": {"tags": ["head-tilt"], "note": "Nut knocked askew"},
+      "portrait-special-1": {"tags": ["blush"], "note": "Pink blush"},
+      "portrait-special-2": {"tags": ["withdraw"], "note": "Nut tilted over eye"},
+      "portrait-special-3": {"tags": ["withdraw"], "note": "Nut folds down"}
+    },
+    "gen8/0814-raboot": {
+      "portrait-special-0": {"tags": ["wink"], "note": "Winks"}
+    },
+    "gen8/0816-sobble": {
+      "portrait-special-0": {"tags": ["crying", "tears"], "note": "Tears streaming"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen8/0817-drizzile": {
+      "portrait-special-0": {"tags": ["blush", "embarrassed"], "note": "Blush with wide eyes"}
+    },
+    "gen8/0818-inteleon": {
+      "portrait-special-0": {"tags": ["pose", "sparkle"], "note": "Poses with a glint"}
+    },
+    "gen8/0821-rookidee": {
+      "portrait-special-1": {"tags": ["sing", "music"], "note": "Musical notes"}
+    },
+    "gen8/0823-corviknight": {
+      "portrait-special-0": {"tags": ["glowing-eyes"], "note": "Red eye flash"}
+    },
+    "gen8/0826-orbeetle": {
+      "portrait-special-1": {"tags": ["head-down"], "note": "Face seen from above"}
+    },
+    "gen8/0828-thievul": {
+      "portrait-special-0": {"tags": ["smug", "sparkle", "grin"], "note": "Grin and a glint"}
+    },
+    "gen8/0830-eldegoss": {
+      "portrait-special-0": {"tags": ["joyous", "eyes-closed"], "note": "Laughs with eyes shut"}
+    },
+    "gen8/0832-dubwool": {
+      "portrait-special-0": {"tags": ["hiding"], "note": "Peers out from wool"},
+      "portrait-special-1": {"tags": ["blush"], "note": "Cheek blush"},
+      "portrait-special-2": {"tags": ["hiding"], "note": "Eye disappears into wool"}
+    },
+    "gen8/0835-yamper": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen8/0837-rolycoly": {
+      "portrait-special-0": {"tags": ["dimmed"], "note": "Unlit coal"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen8/0845-cramorant": {
+      "portrait-special-1": {"tags": ["funny-face", "wide-eyed", "open-mouth"], "note": "Huge eye and open mouth"}
+    },
+    "gen8/0849-toxtricity": {
+      "portrait-special-1": {"tags": ["sing", "music"], "note": "Music notes"}
+    },
+    "gen8/0849-toxtricity-lowkey": {
+      "portrait-special-1": {"tags": ["sing", "music"], "note": "Music notes"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen8/0867-runerigus": {
+      "portrait-special-0": {"tags": ["close-up"], "note": "Close-up of rune"}
+    },
+    "gen8/0869-alcremie": {
+      "portrait-special-0": {"tags": ["pose"], "note": "Hands raised beside eyes"}
+    },
+    "gen8/0872-snom": {
+      "portrait-special-0": {"tags": ["ditto-face"]}
+    },
+    "gen8/0875-eiscue": {
+      "portrait-special-0": {"tags": ["funny-face", "melting"], "note": "Ice head melting"}
+    },
+    "gen8/0881-arctozolt": {
+      "portrait-special-0": {"tags": ["sneeze"], "note": "Sneezes"}
+    },
+    "gen8/0882-dracovish": {
+      "portrait-special-0": {"tags": ["funny-face", "head-tilt"], "note": "Face tipped sideways"}
+    },
+    "gen8/0887-dragapult": {
+      "portrait-special-0": {"tags": ["attack", "glow"], "note": "Energy streaks across the head"}
+    },
+    "gen8/0888-zacian": {
+      "portrait-special-3": {"tags": ["holding", "prop"], "note": "Sword in mouth"}
+    },
+    "gen8/0894-regieleki": {
+      "portrait-special-2": {"tags": ["turned"], "note": "Turned sideways"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen8/0895-regidrago": {
+      "portrait-special-0": {"tags": ["turned"], "note": "Head turned"},
+      "portrait-special-2": {"tags": ["turned"], "note": "Head turned"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen8/0901-ursaluna-bloodmoon": {
+      "portrait-special-1": {"tags": ["shadowed", "glow"], "note": "Dark face with red moon"}
+    },
+    "gen8/0903-sneasler": {
+      "portrait-special-0": {"tags": ["smug"], "note": "Smirks"}
+    },
+    "gen8/0904-overqwil": {
+      "portrait-special-3": {"tags": [], "note": "Change around eyes and mouth"}
+    },
+    "gen8/0905-enamorus": {
+      "portrait-special-0": {"tags": ["raise-arms"], "note": "Arms raised"}
+    },
+    "gen9/0907-floragato": {
+      "portrait-special-0": {"tags": ["determined", "head-down"], "note": "Chin lowered"}
+    },
+    "gen9/0909-fuecoco": {
+      "portrait-special-1": {"tags": ["eyes-closed"], "note": "Eyes shut"}
+    },
+    "gen9/0912-quaxly": {
+      "portrait-special-0": {"tags": ["funny-face", "face-hidden"], "note": "Hair fluffed over eyes"},
+      "portrait-special-1": {"tags": ["sound", "eyes-closed"], "note": "Beak open with eyes closed"}
+    },
+    "gen9/0917-tarountula": {
+      "portrait-special-0": {"tags": ["unfurled"], "note": "Silk unraveled"}
+    },
+    "gen9/0920-lokix": {
+      "portrait-special-0": {"tags": ["glowing-eyes"], "note": "Orange eye glow"}
+    },
+    "gen9/0921-pawmi": {
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen9/0926-fidough": {
+      "portrait-special-0": {"tags": ["head-tilt"], "note": "Head tipped to the side"}
+    },
+    "gen9/0937-ceruledge": {
+      "portrait-special-0": {"tags": ["glowing-eyes", "shadowed"], "note": "Eyes glow under a shadow"}
+    },
+    "gen9/0954-rabsca": {
+      "portrait-special-0": {"tags": ["glow", "close-up"], "note": "Pink orb glows"},
+      "portrait-special-1": {"tags": ["close-up"], "note": "Orb close-up"},
+      "portrait-special-3": {"tags": ["front-view", "close-up"], "note": "Orb facing forward"}
+    },
+    "gen9/0962-bombirdier": {
+      "portrait-special-0": {"tags": ["holding"], "note": "Holds out its apron"}
+    },
+    "gen9/0964-palafin-hero": {
+      "portrait-special-0": {"tags": ["salute"], "note": "Salutes"},
+      "portrait-special-1": {"tags": ["heart", "pose"], "note": "Heart on chest"},
+      "portrait-special-2": {"tags": ["shadowed", "glowing-eyes"], "note": "Glowing features in darkness"},
+      "portrait-special-3": {"tags": ["shouting", "open-mouth"], "note": "Mouth wide open"}
+    },
+    "gen9/0968-orthworm": {
+      "portrait-special-0": {"tags": ["sound", "open-mouth"], "note": "Mouth wide in a call"}
+    },
+    "gen9/0970-glimmora": {
+      "portrait-special-0": {"tags": ["unfurled"], "note": "Petals opened"},
+      "portrait-special-1": {"tags": ["side-view"], "note": "Viewed from the side"}
+    },
+    "gen9/0978-tatsugiri": {
+      "portrait-special-0": {"tags": ["look-up"], "note": "Head tilted back"},
+      "portrait-special-1": {"tags": ["unfurled"], "note": "Body stretched out"}
+    },
+    "gen9/0978-tatsugiri-droopy": {
+      "portrait-special-0": {"tags": ["look-up"], "note": "Head tilted back"},
+      "portrait-special-1": {"tags": ["unfurled"], "note": "Body stretched out"}
+    },
+    "gen9/0978-tatsugiri-stretchy": {
+      "portrait-special-0": {"tags": ["look-up"], "note": "Head tilted back"},
+      "portrait-special-1": {"tags": ["unfurled"], "note": "Body stretched out"}
+    },
+    "gen9/0981-farigiraf": {
+      "portrait-special-0": {"tags": ["other-head", "close-up"], "note": "Hood head close-up"},
+      "portrait-special-2": {"tags": ["other-head", "close-up"], "note": "Hood in close-up"}
+    },
+    "gen9/0985-scream-tail": {
+      "portrait-special-0": {"tags": ["shouting", "open-mouth"], "note": "Mouth open in a shout"}
+    },
+    "gen9/0991-iron-bundle": {
+      "portrait-special-2": {"tags": ["eyes-closed", "head-down"], "note": "Head bowed with eyes shut"},
+      "portrait-special-3": {"tags": ["ditto-face"]}
+    },
+    "gen9/0992-iron-hands": {
+      "portrait-special-1": {"tags": ["turned-away"], "note": "Head turned into the shoulder"}
+    },
+    "gen9/0995-iron-thorns": {
+      "portrait-special-0": {"tags": ["powered-up", "glow"], "note": "Bright spikes extend behind the head"},
+      "portrait-special-1": {"tags": ["powered-down", "withdraw"], "note": "Dark body with head tucked in"}
+    },
+    "gen9/0999-gimmighoul-roaming": {
+      "portrait-special-0": {"tags": ["missing-part"], "note": "Coin missing from its back"}
+    },
+    "gen9/1006-iron-valiant": {
+      "portrait-special-0": {"tags": ["powered-down"], "note": "Darkened armor with eye lights off"},
+      "portrait-special-1": {"tags": ["attack", "holding"], "note": "Brandishes a blade"},
+      "portrait-special-2": {"tags": ["electricity"], "note": "Electric arcs around head"}
+    },
+    "gen9/1017-ogerpon-hearthflame": {
+      "portrait-special-0": {"tags": ["holding", "prop"], "note": "Holds up a mask"}
+    },
+    "gen9/1019-hydrapple": {
+      "portrait-special-0": {"tags": ["other-head", "unfurled"], "note": "Extra heads emerge"},
+      "portrait-special-1": {"tags": ["look-up"], "note": "Head up"},
+      "portrait-special-2": {"tags": ["other-head", "unfurled"], "note": "Several heads emerge"}
+    },
+    "gen9/1023-iron-crown": {
+      "portrait-special-0": {"tags": ["powered-down"], "note": "Color drains from the head and horns"},
+      "portrait-special-1": {"tags": ["attack", "glow", "head-down"], "note": "Lowers head with horns alight"}
+    },
+    "gen9/1024-terapagos-terastal": {
+      "portrait-special-0": {"tags": ["sparkle"], "note": "Brighter facets on shell"}
+    },
+    "gen9/1025-pecharunt": {
+      "portrait-special-1": {"tags": ["close-up"], "note": "Inner face close-up"}
+    }
+  }
+}
