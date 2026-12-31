@@ -247,6 +247,34 @@ The batch tool commits and pushes when filing. An in-place portrait review
 keeps unfinished sources where they started. A stale input, changed credits
 or lost editor history needs investigation before filing.
 
+## Outlines against the picture border
+
+When an antialiased line touches the crop, its middle can be fully opaque
+even when both ends were softened. Check **Opaque pixels on a soft border**
+in the gallery. This compares both palettes on all four sides, using nearby
+sky and the ink directly behind the line. Bright highlights, protected
+accents, independent silhouettes and linked palettes need separate review.
+
+Run the first command for a read-only scan. The second creates disposable
+Smeargle candidates for the selected entries. The ordinary import and
+review commands still protect finished art.
+
+```sh
+python3 tools/portrait_frame.py ../SpriteCollab
+python3 tools/portrait_frame.py ../SpriteCollab --only "$ID" --output ../borders --reviewer "$REVIEWER"
+python3 tools/portrait_gallery.py ../SpriteCollab ../border-gallery --manifest ../borders/manifest.json
+```
+
+Compare **Repaired border pixels** in both looks against the previous
+version. Follow the same batch steps above with the generated manifest.
+The tool retains the original review under `previous_review` and records
+its own digest as `frame_tool_sha256`. The reviewed result uses the existing
+v7 translucency layers so it replays with the original renderer. Where
+a soft edge was present, both kinds of coverage are encoded in the same
+explicit layer. The tool checks that every pixel away from the repair
+stays identical. The gallery accepts either exact input recorded in this
+history when comparing a corrected entry.
+
 ## How the model works
 
 `portrait_model.py` uses a compact residual convolutional network. It works at

@@ -425,6 +425,10 @@ class Gallery(unittest.TestCase):
             self.assertEqual(gallery.earlier(row, receipt, "abc"), {"portrait": {}})
             git.assert_called_once_with("cat-file", "blob", "abc:sources/gen1/test.spu")
             placed.assert_called_once_with("old sprite")
+            border = dict(receipt, input_sha256=review.digest(b"later"), previous_review=receipt)
+            self.assertEqual(gallery.earlier(row, border, "abc"), {"portrait": {}})
+            with self.assertRaisesRegex(ValueError, "baseline differs"):
+                gallery.earlier(row, dict(border, previous_review=dict(receipt, input_sha256="wrong")), "abc")
             with self.assertRaisesRegex(ValueError, "baseline differs"):
                 gallery.earlier(row, dict(receipt, input_sha256="wrong"), "abc")
             with self.assertRaisesRegex(ValueError, "original input"):
