@@ -132,9 +132,31 @@ def abrupt_rims(code, alpha):
     return hits
 
 
+def soft_dither(code, alpha):
+    """Spot a bright backdrop band continuing just inside a translucent rim."""
+    edge = review.consistency.checkerboard(code, alpha >= 180)
+    if not edge.any():
+        return edge
+    sky = np.isin(code, np.unique(code[alpha == 0]))
+    if not (sky & edge).any():
+        return np.zeros_like(edge)
+    # Require two bright alternating tiles sharing a corner and a color
+    # exposed in this look. Single tiles abound on shaded outlines.
+    light = ((code >> 16) + 2 * ((code >> 8) & 255) + (code & 255)) >= 400
+    a, b = code[:-1, :-1], code[:-1, 1:]
+    tiles = (a == code[1:, 1:]) & (b == code[1:, :-1]) & (a != b)
+    tiles &= light[:-1, :-1] & light[:-1, 1:] & (sky[:-1, :-1] | sky[:-1, 1:])
+    spans = np.zeros_like(code, dtype=np.uint8)
+    for dy in (0, 1):
+        for dx in (0, 1):
+            spans[dy:dy + 39, dx:dx + 39] += tiles
+    near = review.consistency._windows((alpha == 0)[None], 2)[0] > 0
+    return edge & near & (spans > 1)
+
+
 def detail_flags(pair, masks, opacity=None):
     """Use paired swatches for aligned looks. Check a redrawn shiny independently."""
-    code = review.model.colors(pair)
+    palettes = code = review.model.colors(pair)
     independent = review.model.separate(pair)
     if not independent:
         joint = (code[0].astype(np.int64) << 24) | code[1]
@@ -146,6 +168,11 @@ def detail_flags(pair, masks, opacity=None):
     flags = {key: [np.flatnonzero(plane[key]).tolist() for plane in (regular, shiny)]
              for key in regular if regular[key].any() or shiny[key].any()}
     if opacity is not None:
+        # A shared mask can still expose a different pattern in the shiny.
+        dither = [marks["dither"] | soft_dither(plane, alpha)
+                  for plane, alpha, marks in zip(palettes, opacity, (regular, shiny))]
+        if any(m.any() for m in dither):
+            flags["dither"] = [np.flatnonzero(m).tolist() for m in dither]
         corners = [corner_cuts(plane, alpha) & ~marks["flat_cuts"]
                    for plane, alpha, marks in zip(code, opacity, (regular, shiny))]
         if any(m.any() for m in corners):

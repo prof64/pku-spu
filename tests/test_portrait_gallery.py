@@ -303,6 +303,28 @@ class Gallery(unittest.TestCase):
         ink[0] = True
         self.assertEqual(gallery.detail_flags(art, ink)["tiny_gaps"], [[], [284]])
 
+    def test_soft_edge_can_hide_a_bright_band_in_just_one_palette(self):
+        art = np.zeros((2, 40, 40, 4), np.uint8)
+        art[:, :, :, :3] = 230
+        art[0, 1:3, 1:4, :3] = np.array([[230, 185, 230], [185, 230, 185]])[..., None]
+        alpha = np.full((2, 40, 40), 255, np.uint8)
+        alpha[:, 2, 1:4] = 70
+        alpha[:, 3:, :] = 0
+        ink = alpha > 0
+        self.assertNotIn("dither", gallery.detail_flags(art, ink))
+        self.assertEqual(gallery.detail_flags(art, ink, alpha)["dither"], [[42], []])
+        self.assertEqual(gallery.detail_flags(art[::-1], ink, alpha)["dither"], [[], [42]])
+        # A distant matching background, unrelated sky color, or lone
+        # alternating square does not justify a mark at the soft rim.
+        alpha[:, 3:9] = 255
+        self.assertNotIn("dither", gallery.detail_flags(art, alpha > 0, alpha))
+        alpha[:, 3:9] = 0
+        art[:, 3:, :, :3] = 142
+        self.assertNotIn("dither", gallery.detail_flags(art, ink, alpha))
+        art[:, 3:, :, :3] = 230
+        art[0, 2, 3, :3] = 230
+        self.assertNotIn("dither", gallery.detail_flags(art, ink, alpha))
+
     def test_dither_at_the_frame_tracks_current_cut_and_palette(self):
         art = np.zeros((2, 40, 40, 4), np.uint8)
         art[:, 8:10, 38:, 0] = [[1, 2], [2, 1]]

@@ -111,8 +111,10 @@ when two dark strokes almost touch. Look at the same spot in another pose
 before removing a pixel. Tears and highlights can share the sky color.
 
 **Dither on edge** marks the visible part of a two-color checkerboard that
-crosses the current cut. Look for a patch of backdrop that continues past
-the outline. Alternating colors can also belong to intentional shading.
+crosses the current cut. It also checks each palette for repeating bright
+tiles that cross a translucent edge and share a color with the background.
+Look for a patch of backdrop that continues past the outline. Alternating
+colors can also belong to intentional shading.
 
 **Similar background colors** looks at the frame in both palettes. It can
 catch a gradient where one version nearly matches the removed sky and the
