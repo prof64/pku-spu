@@ -51,6 +51,27 @@ class Inference(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.features(face["paint"][:, :, :39], None)
 
+    def test_clipped_paint_must_have_matching_caps_and_solid_backing(self):
+        code = np.zeros((40, 40), np.int64)
+        code[-2:, 4:11] = 7
+        code[-1, 5:10] = [3, 3, 3, 1, 1]
+        p = np.where(code == 7, .99, .01)
+        p[-1, 5:10] = [.61, .37, .44, .81, .8]
+        expected = (code > 0) & (p < .5)
+        for k in range(4):
+            with self.subTest(quarter_turns=k):
+                prob = np.rot90(p, k)
+                fill = model._clipped_details(prob >= .5, np.rot90(code, k), prob)
+                np.testing.assert_array_equal(fill & (prob < .5), np.rot90(expected, k))
+        p[-2, 5] = .8
+        self.assertFalse(model._clipped_details(p >= .5, code, p).any())
+        p[-2, 5] = .99
+        code[-1, 10] = 5
+        self.assertFalse(model._clipped_details(p >= .5, code, p).any())
+        code[-1, 10] = 7
+        code[-1, 5:10] = 1
+        self.assertFalse(model._clipped_details(p >= .5, code, p).any())
+
     def test_independent_shiny_is_not_evidence_for_regular_art(self):
         face, mask = example()
         pair = face["paint"]

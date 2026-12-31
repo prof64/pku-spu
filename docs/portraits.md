@@ -61,8 +61,10 @@ own checks. If just one palette has marks, the gallery shows it automatically.
 transparent pixels where the original color and nearby strokes match a solid
 detail in another expression. **Gap in another pose** checks the reverse.
 It marks solid pixels that share a color with the removed background where
-another expression shows an opening beside the same lines. Compare the
-source to rule out moving details such as tears or flashes.
+another expression shows an opening beside the same lines. The gallery
+also compares 9 × 9 patches of dark strokes at offsets up to eight pixels
+to find features that shift independently from the rest of the face.
+Compare the source to rule out moving details such as tears or flashes.
 
 Open a match in either filter to see the other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
@@ -194,7 +196,9 @@ or lost editor history needs investigation before filing.
 40 × 40 without resizing. The features include color, repeated background bands
 and the position of common colors in each expression. It compares both
 palettes when the drawings align. Independently drawn shinies are evaluated
-separately. The model has no species-ID rules.
+separately. The model has no species-ID rules. At the frame, a short
+two-tone feature can resemble a gap. Preserve uncertain paint there only
+with solid backing, matching ends, and support from the model.
 
 `portrait_cutout.py` treats shape and opacity separately. It estimates edge
 coverage from nearby paint and exposed background, using an actual ink color

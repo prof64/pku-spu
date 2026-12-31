@@ -225,4 +225,33 @@ def _select(code, p):
     masks &= ~((dust & stripe & (sides == 4)) | ((p < .8) & adjacent & (sides >= 2)))
     # A rare edge shade with three solid neighbors can be part of the ink.
     masks |= (p >= .4) & (count < 6) & (sides <= 1) & ~FRAME
-    return masks
+    return masks | _clipped_details(masks, code, p)
+
+
+def _clipped_details(mask, code, p):
+    """Keep a short shaded feature where the portrait cuts through it.
+
+    A highlight or belly can reuse sky colors at the bottom edge. Require
+    matching end caps, solid backing, and at least two shades in the
+    clipped detail. A solid band is often actual sky between two outlines.
+    """
+    result = np.zeros_like(mask)
+    if not np.any(FRAME & ~mask & (p >= .35)):
+        return result
+    for edge, step in (((0, slice(None)), 40), ((-1, slice(None)), -40),
+                       ((slice(None), 0), 1), ((slice(None), -1), -1)):
+        if not ((~mask[edge]) & (p[edge] >= .35)).any():
+            continue
+        anchors = np.flatnonzero(mask[edge] & (p[edge] >= .93))
+        for lo, hi in zip(anchors, anchors[1:]):
+            if not 4 <= hi - lo <= 9 or code[edge][lo] != code[edge][hi]:
+                continue
+            cells = (Y[edge] * 40 + X[edge])[lo + 1:hi]
+            if mask.flat[cells].all() or np.ptp(code.flat[cells]) == 0:
+                continue
+            score = p.flat[cells]
+            if score.min() < .35 or score.mean() < .5 or score.max() < .7:
+                continue
+            if mask.flat[cells + step].all() and p.flat[cells + step].min() >= .93:
+                result.flat[cells] = True
+    return result

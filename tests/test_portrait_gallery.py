@@ -100,6 +100,24 @@ class Gallery(unittest.TestCase):
             art[1, 2, :, 14, 10, 3] = 64
             self.assertFalse(gallery.matching_gaps(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
 
+    def test_local_opening_moves_independently_of_whole_pose(self):
+        pictures = np.full((2, 40, 40, 4), 255, np.uint8)
+        alpha = np.zeros((2, 40, 40), np.uint8)
+        for i, y, x in ((0, 8, 9), (1, 10, 12)):
+            alpha[i, y - 2:y + 4, x - 2:x + 3] = 255
+            pictures[i, y - 2:y + 4, x - 2:x + 3, :3] = 32
+            pictures[i, y, x, :3] = 255
+        alpha[1, 10, 12] = 0
+        # Most of the face is stationary. Its offset misses the gap.
+        with patch.object(review.consistency, "_offsets", return_value=[(1, 0, 0)]):
+            found = gallery.matching_gaps(pictures, alpha)
+            self.assertEqual(found, [{329: [1, 2, 3]}, {}])
+            alpha[1, 10, 12] = 125
+            self.assertEqual(gallery.matching_gaps(pictures, alpha), [{}, {}])
+            alpha[1, 10, 12] = 0
+            pictures[1, 8:14, 10:15, :3] = 98
+            self.assertEqual(gallery.matching_gaps(pictures, alpha), [{}, {}])
+
     def test_same_pose_across_forms_finds_missing_paint_and_extra_sky(self):
         art = np.full((40, 40, 4), 255, np.uint8)
         art[9:25, 9:25, :3] = 30

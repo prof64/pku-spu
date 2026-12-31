@@ -1,7 +1,7 @@
 {
-  "training_sha256": "8175ee092a4aa19f87f767e72ab5dbffac40dcdced50cbc308568c08e850c3e1",
+  "training_sha256": "0e2213b36a4f64e878e513365e61c7386ee752e711a8ca105ccbd879edd2e2b6",
   "training_drawings": 13738,
-  "training_samples": 25779,
+  "training_samples": 25780,
   "synthetic": 12000,
   "seed": 20261231,
   "held_out": [
@@ -179,8 +179,8 @@
     1023
   ],
   "skipped": "Special*",
-  "epochs": 16,
+  "epochs": 18,
   "torch": "2.15.0",
   "device": "mps",
-  "weights_sha256": "bf4927a127a6fa6221f08df9cab2bd0334f2b4508a98c153c33fccb145e55c76"
+  "weights_sha256": "00ba47e3aedc8ffd681f7acc966fc506a4d8e8a01da8bbb7b0db341aca79ad93"
 }

@@ -150,15 +150,73 @@ def matching_strokes(pictures, opacity):
     return result
 
 
+def local_gaps(codes, luma, opacity):
+    """Let a small feature move independently from the rest of its pose.
+
+    Compare only dark contours. Each center must be opaque sky paint in
+    one drawing and transparent in the other. Keep a reference offset,
+    never any paint from the other expression.
+    """
+    result = [{} for _ in codes]
+    sky = np.zeros_like(codes, bool)
+    frequent = sky.copy()
+    for i, (plane, alpha) in enumerate(zip(codes, opacity)):
+        colors, index = np.unique(plane, return_inverse=True)
+        grid = index.reshape(40, 40)
+        cut = np.bincount(grid[alpha == 0], minlength=len(colors))
+        kept = np.bincount(grid[alpha >= 192], minlength=len(colors))
+        sky[i] = (cut >= 2)[grid]
+        frequent[i] = (cut / (cut + kept + 1) >= .3)[grid]
+    outline = (luma < 139) & (opacity >= 144) & ~sky
+    boxes = review.consistency._windows
+    near = (boxes(outline, 1) >= 2) & (boxes(outline, 3) >= 6)
+    i, y, x = np.nonzero(near & sky & frequent & (opacity >= 192))
+    j, v, u = np.nonzero(near & (opacity == 0))
+    if not len(i) or not len(j):
+        return result
+    lines = np.where(outline, codes, -1)
+    padded = np.pad(lines, ((0, 0), (4, 4), (4, 4)), constant_values=-1)
+    tiles = np.lib.stride_tricks.sliding_window_view(padded, (9, 9), axis=(1, 2))
+    centers = tiles[..., 3:6, 3:6]
+    # Avoid materializing the full set of 9x9 patch pairs for large sheets.
+    size = max(1, 65536 // len(j))
+    best = np.full(len(i), -np.inf)
+    for start in range(0, len(i), size):
+        part = slice(start, start + size)
+        nearby = (i[part, None] != j) & (abs(y[part, None] - v) <= 8) & (abs(x[part, None] - u) <= 8)
+        a, b = np.nonzero(nearby)
+        a += start
+        left, right = centers[i[a], y[a], x[a]], centers[j[b], v[b], u[b]]
+        agree = ((left >= 0) & (left == right)).sum((1, 2)) >= 2
+        a, b = a[agree], b[agree]
+        for lo in range(0, len(a), 4096):
+            s, t = a[lo:lo + 4096], b[lo:lo + 4096]
+            left, right = tiles[i[s], y[s], x[s]], tiles[j[t], v[t], u[t]]
+            match = (left >= 0) & (left == right)
+            wrong = (left != right)
+            inner = match[:, 2:7, 2:7].sum((1, 2))
+            clash = wrong[:, 2:7, 2:7].sum((1, 2))
+            outer, miss = match.sum((1, 2)), wrong.sum((1, 2))
+            valid = (inner >= 5) & (clash <= 3) & (outer >= 10) & (2 * miss <= outer + 9)
+            dy, dx = v[t] - y[s], u[t] - x[s]
+            score = 20 * (inner - clash) + 5 * outer - 4 * miss - 3 * (abs(dx) + abs(dy))
+            for k in np.flatnonzero(valid):
+                c = s[k]
+                if score[k] > best[c]:
+                    best[c] = score[k]
+                    result[i[c]][int(40 * y[c] + x[c])] = [int(j[t[k]]), int(dy[k]), int(dx[k])]
+    return result
+
+
 def matching_gaps(pictures, opacity):
     """Compare opaque sky colors to open areas next to the same strokes."""
-    result = [{} for _ in pictures]
     if len(pictures) < 2:
-        return result
+        return [{} for _ in pictures]
     boxes = review.consistency._windows
     codes = review.model.colors(pictures)
     rgb = pictures[..., :3].astype(np.int16)
     luma = rgb @ np.array([.25, .6, .15], "f")
+    result = local_gaps(codes, luma, opacity)
     marks = list(review.consistency._landmarks(luma))
     for i, alpha in enumerate(opacity):
         open_colors, n = np.unique(codes[i][alpha == 0], return_counts=True)
