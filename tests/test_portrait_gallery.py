@@ -76,6 +76,30 @@ class Gallery(unittest.TestCase):
         art[1, 2, 0, 14, 10, 3] = 55
         self.assertFalse(gallery.matching_strokes(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
 
+    def test_opening_in_a_shifted_pose_requires_sky_and_local_ink(self):
+        art = np.full((2, 3, 2, 40, 40, 4), 255, np.uint8)
+        art[0, 0, :, 4:18, 4:18, :3] = 60
+        art[1, 0, :, 6:20, 3:17, :3] = 67
+        # White ink is used in both looks. Only the regular color appears
+        # elsewhere as background in this drawing.
+        art[0, 0, :, 12, 11, :3] = 255
+        art[0, 0, 1, 12, 11, :3] = 245
+        art[1, 0, :, 14, 10, :3] = [148, 214, 220]
+        art[0, 2, :, 0, :, 3] = 0
+        art[1, 2, :, 14, 10, 3] = 0
+        art[1, 2, :, 24, 24, 3] = 0  # No matching ink here.
+        rows = [{"flags": {}}, {"flags": {}}]
+        with patch.object(review.consistency, "_offsets", return_value=[(1, 2, -1)]):
+            gallery.compare_poses(art, rows)
+            self.assertEqual(rows[0]["flags"]["matching_gaps"], [[491], []])
+            self.assertEqual(rows[0]["openings"], [{491: [1, 2, -1]}, {}])
+            self.assertNotIn("openings", rows[1])
+            art[0, 2, :, 12, 11, 3] = 64  # A soft edge.
+            self.assertFalse(gallery.matching_gaps(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
+            art[0, 2, :, 12, 11, 3] = 255
+            art[1, 2, :, 14, 10, 3] = 64
+            self.assertFalse(gallery.matching_gaps(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
+
     def test_same_pose_across_forms_finds_missing_paint_and_extra_sky(self):
         art = np.full((40, 40, 4), 255, np.uint8)
         art[9:25, 9:25, :3] = 30

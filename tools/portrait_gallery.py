@@ -94,6 +94,15 @@ def detail_flags(pair, masks):
             for key in regular if regular[key].any() or shiny[key].any()}
 
 
+def align_pose(marks, i):
+    """Coordinates outside the frame are safe to index, never counted as matches."""
+    offsets = np.asarray(list(review.consistency._offsets(marks, i)), dtype="i")
+    j, dy, dx = (v[:, None, None] for v in offsets.T)
+    y, x = review.model.Y + dy, review.model.X + dx
+    valid = (0 <= y) & (y < 40) & (0 <= x) & (x < 40)
+    return offsets, valid, (j, y.clip(0, 39), x.clip(0, 39))
+
+
 def matching_strokes(pictures, opacity):
     """Find cuts through ink that survives in another expression of the same form.
 
@@ -111,11 +120,7 @@ def matching_strokes(pictures, opacity):
     for i, alpha in enumerate(opacity):
         if alpha.all():
             continue
-        offsets = np.asarray(list(review.consistency._offsets(marks, i)), dtype="i")
-        j, dy, dx = (v[:, None, None] for v in offsets.T)
-        y, x = review.model.Y + dy, review.model.X + dx
-        valid = (0 <= y) & (y < 40) & (0 <= x) & (x < 40)
-        src = j, y.clip(0, 39), x.clip(0, 39)
+        offsets, valid, src = align_pose(marks, i)
         solid = valid & (opacity[src] >= 192)
         possible = solid & (alpha == 0)
         if not possible.any():
@@ -145,17 +150,62 @@ def matching_strokes(pictures, opacity):
     return result
 
 
+def matching_gaps(pictures, opacity):
+    """Compare opaque sky colors to open areas next to the same strokes."""
+    result = [{} for _ in pictures]
+    if len(pictures) < 2:
+        return result
+    boxes = review.consistency._windows
+    codes = review.model.colors(pictures)
+    rgb = pictures[..., :3].astype(np.int16)
+    luma = rgb @ np.array([.25, .6, .15], "f")
+    marks = list(review.consistency._landmarks(luma))
+    for i, alpha in enumerate(opacity):
+        open_colors, n = np.unique(codes[i][alpha == 0], return_counts=True)
+        sky = np.isin(codes[i], open_colors[n >= 2])
+        inspect = sky & (alpha >= 192)
+        if not inspect.any():
+            continue
+        offsets, valid, src = align_pose(marks, i)
+        other_alpha = opacity[src]
+        sites = inspect & valid & (other_alpha == 0)
+        if not sites.any():
+            continue
+        alike = valid.copy()
+        for c in np.moveaxis(rgb, -1, 0):
+            alike &= abs(c[i] - c[src]) <= 16
+        left, right = luma[i], luma[src]
+        common = alike & (other_alpha >= 144) & (alpha >= 144) & ~sky
+        outlines = common & (left <= 143)
+        near = boxes(common, 3)
+        ink = boxes(outlines, 4)
+        clash = valid & ((left < 112) != (right < 112)) & (abs(left - right) > 44)
+        wrong = boxes(clash, 3)
+        # Match outlines, rejecting nearby features that move. A droplet
+        # beside a matching cheek can also trigger review, so never auto-cut.
+        anchor = (near >= 7) & (ink >= 5) & (wrong <= 1) & (boxes(common, 1) >= 2)
+        matched = sites & anchor
+        if matched.any():
+            score = matched * (near + 2 * ink - 5 * wrong + 2 * ~alike)
+            best = score.argmax(0).ravel()
+            for p in np.flatnonzero(matched.any(0)):
+                result[i][int(p)] = offsets[best[p]].tolist()
+    return result
+
+
 def compare_poses(images, drawings):
     """Evaluate each palette independently, including differently drawn poses."""
     if len(images) < 2:
         return
     grid = np.asarray(images)
     for k in range(2):
-        matches = matching_strokes(grid[:, 0, k], grid[:, 2, k, ..., 3])
-        for row, refs in zip(drawings, matches):
-            if refs:
-                row["flags"].setdefault("matching_strokes", [[], []])[k] = list(refs)
-                row.setdefault("matches", [{}, {}])[k] = refs
+        for check, flag, field in ((matching_strokes, "matching_strokes", "matches"),
+                                   (matching_gaps, "matching_gaps", "openings")):
+            found = check(grid[:, 0, k], grid[:, 2, k, ..., 3])
+            for row, refs in zip(drawings, found):
+                if refs:
+                    row["flags"].setdefault(flag, [[], []])[k] = list(refs)
+                    row.setdefault(field, [{}, {}])[k] = refs
 
 
 def candidate(path, record, row, faces, binding):

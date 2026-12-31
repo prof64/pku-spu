@@ -59,7 +59,12 @@ own checks. If just one palette has marks, the gallery shows it automatically.
 
 **Ink in another pose** compares expressions within the same form. It finds
 transparent pixels where the original color and nearby strokes match a solid
-detail in another expression. Open a match to see that other pose in the
+detail in another expression. **Gap in another pose** checks the reverse.
+It marks solid pixels that share a color with the removed background where
+another expression shows an opening beside the same lines. Compare the
+source to rule out moving details such as tears or flashes.
+
+Open a match in either filter to see the other pose in the
 second panel, zoomed to the same feature even if it moved. **Show before**
 switches that panel back to the previous crop.
 
