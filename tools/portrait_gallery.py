@@ -16,10 +16,10 @@ from pathlib import Path
 import numpy as np
 
 if __package__:
-    from . import portrait_frame as frame, portrait_review as review
+    from . import portrait_frame as frame, portrait_openings as openings, portrait_review as review
     from .spufile import Sprite, png_write
 else:
-    import portrait_frame as frame, portrait_review as review
+    import portrait_frame as frame, portrait_openings as openings, portrait_review as review
     from spufile import Sprite, png_write
 
 
@@ -803,6 +803,13 @@ def entry(row, faces, plan, revision, saved, filename, *, baseline=None, form_gr
             border = (proposed != new).any(3)
             if border.any():
                 flags["opaque_border"] = [np.flatnonzero(b).tolist() for b in border]
+        if "opened_sky" in items[key]:
+            opened = review.unpack(items[key]["opened_sky"])
+            flags["opened_sky"] = [np.flatnonzero(b).tolist() for b in opened]
+        elif "mask_delta" in items[key] and len(sprite.palettes) == 2:
+            patch = openings.inspect(f, items[key], new)
+            if patch is not None:
+                flags["filled_sky"] = [np.flatnonzero(patch).tolist()] * 2
         glints = review.consistency.glints(images[-1][0], new_mask)
         if glints.any():
             flags["glints"] = [np.flatnonzero(b).tolist() for b in glints]
