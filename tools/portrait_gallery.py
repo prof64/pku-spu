@@ -103,6 +103,39 @@ def align_pose(marks, i):
     return offsets, valid, (j, y.clip(0, 39), x.clip(0, 39))
 
 
+def enclosed_strokes(offsets, valid, alpha, other, left, right, similar):
+    """Catch lost highlights and fills even when the palette changed.
+
+    A yellow sky can share a swatch with a yellow star. When the two
+    palettes differ, look for filled copies of the same small region.
+    Compare ink around it, without counting the region itself as a change.
+    """
+    holes = small_regions(review.enclosed(alpha == 0), 32)
+    if not holes.any():
+        return {}
+    boxes = review.consistency._windows
+    common = valid & (alpha >= 154) & (other >= 154) & (abs(left - right) < 22)
+    dark = boxes(common & (left < 140), 4)
+    local = boxes(common, 2)
+    shifted = valid & ~holes & ((left < 116) != (right < 116)) & (abs(left - right) > 38)
+    wrong = boxes(shifted, 3)
+    support = valid & holes & (dark >= 6) & (local >= 5) & (wrong <= 2)
+    support &= boxes(common, 1) >= 1
+    votes = support & (other >= 204)
+    if not votes.any():
+        return {}
+    starts = np.flatnonzero(np.r_[True, np.diff(offsets[:, 0]) != 0])
+    fills = np.logical_or.reduceat(votes, starts, axis=0).sum(0)
+    gaps = np.logical_or.reduceat(support & (other == 0), starts, axis=0).sum(0)
+    close = (votes & similar & (wrong == 0) & (local >= 9)).any(0)
+    check = (fills > gaps) & ((fills >= 2) | close)
+    if not check.any():
+        return {}
+    score = votes * (dark + 2 * local + 10 * similar - 4 * wrong)
+    best = score.argmax(0).ravel()
+    return {int(p): offsets[best[p]].tolist() for p in np.flatnonzero(check)}
+
+
 def matching_strokes(pictures, opacity):
     """Find cuts through ink that survives in another expression of the same form.
 
@@ -125,13 +158,16 @@ def matching_strokes(pictures, opacity):
         possible = solid & (alpha == 0)
         if not possible.any():
             continue
-        alike = np.ones_like(valid)
+        difference = np.zeros(valid.shape, dtype=np.int16)
         for c in np.moveaxis(rgb, -1, 0):
-            alike &= abs(c[i] - c[src]) <= 13
+            np.maximum(difference, abs(c[i] - c[src]), out=difference)
+        a, b = luma[i], luma[src]
+        result[i].update(enclosed_strokes(offsets, valid, alpha, opacity[src],
+                                          a, b, difference <= 36))
+        alike = difference <= 13
         possible &= alike
         if not possible.any():
             continue
-        a, b = luma[i], luma[src]
         common = alike & solid & (alpha >= 144)
         near = boxes(common, 3)
         dark = boxes(common & (a < 135), 4)

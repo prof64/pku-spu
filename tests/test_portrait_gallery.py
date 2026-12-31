@@ -76,6 +76,23 @@ class Gallery(unittest.TestCase):
         art[1, 2, 0, 14, 10, 3] = 55
         self.assertFalse(gallery.matching_strokes(art[:, 0, 0], art[:, 2, 0, ..., 3])[0])
 
+    def test_palette_changes_in_an_enclosed_detail_require_corroboration(self):
+        art = np.full((5, 40, 40, 4), 255, np.uint8)
+        art[:, 9:25, 9:25, :3] = 50
+        art[:, 15:18, 16:18, :3] = [245, 216, 99]
+        art[1:3, 15:18, 16:18, :3] = [127, 188, 210]
+        alpha = np.full((5, 40, 40), 255, np.uint8)
+        alpha[[0, 3, 4], 15:18, 16:18] = 0
+        found = gallery.matching_strokes(art[:3], alpha[:3])[0]
+        self.assertEqual(set(found), {616, 617, 656, 657, 696, 697})
+        self.assertTrue(all(ref[0] in (1, 2) for ref in found.values()))
+        self.assertFalse(gallery.matching_strokes(art, alpha)[0])
+        with patch.object(review.consistency, "_offsets", return_value=[(1, 0, 0)] * 2):
+            self.assertFalse(gallery.matching_strokes(art[:3], alpha[:3])[0])
+        # A recolored patch at the frame is not an enclosed detail.
+        alpha[:, :15, 16] = 0
+        self.assertFalse(gallery.matching_strokes(art[:3], alpha[:3])[0])
+
     def test_opening_in_a_shifted_pose_requires_sky_and_local_ink(self):
         art = np.full((2, 3, 2, 40, 40, 4), 255, np.uint8)
         art[0, 0, :, 4:18, 4:18, :3] = 60

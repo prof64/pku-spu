@@ -59,7 +59,11 @@ own checks. If just one palette has marks, the gallery shows it automatically.
 
 **Ink in another pose** compares expressions within the same form. It finds
 transparent pixels where the original color and nearby strokes match a solid
-detail in another expression. **Gap in another pose** checks the reverse.
+detail in another expression. For enclosed cuts up to 32 pixels the palette
+can change. A large color change requires at least two matching poses with
+solid ink and more votes for paint than for a gap. This reveals details like
+a yellow forehead marking that shares a color with a yellow background.
+**Gap in another pose** checks the reverse.
 It marks solid pixels that share a color with the removed background where
 another expression shows an opening beside the same lines. The gallery
 also compares 9 × 9 patches of dark strokes at offsets up to eight pixels
